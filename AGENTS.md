@@ -93,7 +93,7 @@ live under `Vehicles/Powertrain/`; vehicle-loading integration lives under `Vehi
 - `top_speed_net/Sounds/`, `top_speed_net/Tracks/`, `top_speed_net/Vehicles/` — checked-in game content.
 - `top_speed_net/languages/{client,server}/` — gettext `.pot` templates and per-locale `.po` translations.
 - `top_speed_net/scripts/build/` — per-platform release scripts (`windows.ps1`, `linux.sh`, `macos.sh`, `android.sh`, `verify_docs.py`).
-- `.github/workflows/release-build.yml` — CI release pipeline (Windows/Linux/macOS/Android/iOS); uses `.github/actions/setup-build-env` to provision .NET 10, Python 3, and (optionally) Java/Temurin.
+- `.github/workflows/release-build.yml` — CI release pipeline (Windows/Linux/macOS/Android/iOS); builds on `info.json` changes and on `v*` tag pushes, uploads per-platform workflow artifacts, and publishes them to a GitHub Release. Uses `.github/actions/setup-build-env` to provision .NET 10, Python 3, and (optionally) Java/Temurin.
 - `.github/workflows/{crowdin-sync,locale-auto-merge,discussion-telegram}.yml` — localization + community automation.
 - `.githooks/` — repo-managed git hooks (see [Git hooks](#git-hooks)).
 - `docs/` — player-facing guides (`game-guide.md`, `track-creation-guide.md`, `vehicle-physics-and-creation-guide.md`, `testing.md`, `changes.md`).
@@ -232,7 +232,9 @@ When you bump `ReleaseVersionInfo`, also bump `info.json#version` (and add a `ch
 - Version format is `YYYY.M.D.R` for both client and server (`R` is a same-day revision counter). The release workflow rejects any other format.
 - `info.json#changes` and `info.json#serverChanges` are arrays of human-readable bullets surfaced in release notes; keep them user-visible (no internal jargon).
 - `docs/changes.md` is the long-form changelog; keep new releases prepended at the top.
-- Pushing to `main`/`master` triggers `.github/workflows/release-build.yml`, which builds and uploads per-platform artifacts named `TopSpeed-<rid>-Release-v-<version>.{zip,apk,ipa}`.
+- Pushing to `main`/`master` with an `info.json` change triggers `.github/workflows/release-build.yml`, which derives the release tag from `info.json` (`v<game>-server-v<server>`), builds every platform, uploads repository-level workflow artifacts, and publishes the release.
+- Pushing a `v*` tag triggers the same pipeline for that exact tag. Version-shaped tags must match `info.json`; other `v*` tags are accepted as free-form release identifiers. GitHub does not evaluate path filters for tag pushes.
+- Release assets are named `TopSpeed-<rid>-Release-v-<version>.{zip,apk,ipa}`; the Windows build additionally ships `TopSpeed-windows-x64-Release-v-<version>.exe` next to the zip. Published releases are immutable; reruns only fill in drafts.
 
 ## Commit & pull request guidelines
 

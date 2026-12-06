@@ -1,8 +1,13 @@
 name: Release Build
 
+# Release pipeline triggers:
+#   * a push to main/master that changes info.json -> tag derived from info.json versions
+#   * a push of a v* tag -> release for that exact tag
+# GitHub does not evaluate path filters for tag pushes, so every v* tag runs the pipeline.
 on:
   push:
     branches: [ "main", "master" ]
+    tags: [ "v*" ]
     paths:
       - "info.json"
   workflow_dispatch:
@@ -17,7 +22,7 @@ concurrency:
 jobs:
   metadata:
     name: Release Metadata
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    if: github.ref_type == 'tag' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     outputs:
       should_release: ${{ steps.release_plan.outputs.should_release }}
@@ -26,6 +31,7 @@ jobs:
       version: ${{ steps.release_info.outputs.version }}
       server_version: ${{ steps.release_info.outputs.server_version }}
       game_zip_win: ${{ steps.release_info.outputs.game_zip_win }}
+      game_exe_win: ${{ steps.release_info.outputs.game_exe_win }}
       game_zip_linux: ${{ steps.release_info.outputs.game_zip_linux }}
       game_zip_mac_x64: ${{ steps.release_info.outputs.game_zip_mac_x64 }}
       game_zip_mac_arm64: ${{ steps.release_info.outputs.game_zip_mac_arm64 }}
@@ -34,7 +40,7 @@ jobs:
       changes_md: ${{ steps.release_info.outputs.changes_md }}
       server_changes_md: ${{ steps.release_info.outputs.server_changes_md }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: /info.json
           sparse-checkout-cone-mode: false
@@ -115,6 +121,7 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "server_version=$serverVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "game_zip_win=TopSpeed-windows-x64-Release-v-$version.zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "game_exe_win=TopSpeed-windows-x64-Release-v-$version.exe" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "game_zip_linux=TopSpeed-linux-x64-Release-v-$version.zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "game_zip_mac_x64=TopSpeed-mac-x64-Release-v-$version.zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "game_zip_mac_arm64=TopSpeed-mac-arm64-Release-v-$version.zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -129,15 +136,35 @@ jobs:
 
       - name: Check whether these versions need a release
         id: release_plan
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           VERSION: ${{ steps.release_info.outputs.version }}
           SERVER_VERSION: ${{ steps.release_info.outputs.server_version }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
         with:
           script: &release_plan |
             const version = process.env.VERSION;
             const serverVersion = process.env.SERVER_VERSION;
-            const tag = `v${version}-server-v${serverVersion}`;
+            const refType = process.env.REF_TYPE;
+            const refName = process.env.REF_NAME;
+            const autoTag = `v${version}-server-v${serverVersion}`;
+            // Tag pushes release that exact tag; branch runs derive the tag from info.json.
+            const tag = (refType === 'tag' ? refName : null) || process.env.RELEASE_TAG || autoTag;
+
+            if (refType === 'tag') {
+              // Version-shaped tags must describe the build they point at; other tags are free-form.
+              const combined = /^v(\d{4}\.\d{1,2}\.\d{1,2}\.\d{1,3})-server-v(\d{4}\.\d{1,2}\.\d{1,2}\.\d{1,3})$/u.exec(refName ?? '');
+              if (combined) {
+                if (combined[1] !== version || combined[2] !== serverVersion) {
+                  throw new Error(`Tag '${refName}' does not match info.json (game ${version}, server ${serverVersion}).`);
+                }
+              } else if (/^v\d{4}\.\d{1,2}\.\d{1,2}\.\d{1,3}$/u.test(refName ?? '') && refName !== `v${version}`) {
+                throw new Error(`Tag '${refName}' does not match info.json version '${version}'.`);
+              }
+              core.info(`Releasing pushed tag '${refName}' built from info.json game ${version} / server ${serverVersion}.`);
+            }
+
             const gameRuntimes = [
               ['windows-x64', 'zip'], ['linux-x64', 'zip'], ['mac-x64', 'zip'], ['mac-arm64', 'zip'],
               ['android-arm64', 'apk']
@@ -148,6 +175,7 @@ jobs:
             ];
             const expected = [
               ...gameRuntimes.map(([runtime, ext]) => `TopSpeed-${runtime}-Release-v-${version}.${ext}`),
+              `TopSpeed-windows-x64-Release-v-${version}.exe`,
               ...serverRuntimes.map(runtime => `TopSpeed.Server-${runtime}-Release-v-${serverVersion}.zip`)
             ];
             const complete = release => expected.every(name => (release.assets ?? []).some(
@@ -190,7 +218,9 @@ jobs:
             core.setOutput('should_release', shouldRelease);
             core.setOutput('release_tag', tag);
             core.setOutput('release_assets', JSON.stringify(expected));
-            const message = shouldRelease ? `Build ${tag}.` : 'Both versions are already released; skipping platform builds.';
+            const message = shouldRelease
+              ? `Build ${tag}.`
+              : `Release '${tag}' is already published and complete; skipping platform builds.`;
             core.info(message);
             await core.summary.addHeading('Release plan').addRaw(message).write();
 
@@ -203,7 +233,7 @@ jobs:
       run:
         working-directory: top_speed_net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: top_speed_net/languages
 
@@ -243,7 +273,7 @@ jobs:
           fi
 
       - name: Upload compiled translations
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: compiled-translations
           if-no-files-found: error
@@ -275,12 +305,12 @@ jobs:
       run:
         working-directory: top_speed_net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Download compiled translations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: compiled-translations
           path: top_speed_net/languages
@@ -311,10 +341,25 @@ jobs:
             dotnet test TopSpeed.Tests/TopSpeed.Tests.csproj --configuration Release --framework net10.0-windows --no-build --verbosity normal
             dotnet build TopSpeed/TopSpeed.csproj --configuration Release --framework net10.0-windows --runtime win-x64 --no-restore -p:SkipTranslationCompilation=true
 
+            $buildDir = "TopSpeed\bin\Release\net10.0\win-x64"
+            $builtExe = Join-Path $buildDir "TopSpeed.exe"
+            if (-not (Test-Path -LiteralPath $builtExe)) {
+              throw "Expected Windows executable '$builtExe' was not produced by the build."
+            }
+
             $zipName = "TopSpeed-windows-x64-Release-v-$env:VERSION.zip"
             if (Test-Path $zipName) { Remove-Item $zipName -Force }
-            Compress-Archive -Path "TopSpeed\bin\Release\net10.0\win-x64\*" -DestinationPath $zipName -CompressionLevel Optimal
+            Compress-Archive -Path "$buildDir\*" -DestinationPath $zipName -CompressionLevel Optimal
             python scripts/build/verify_docs.py --archive $zipName --prefix docs
+
+            $exeName = "TopSpeed-windows-x64-Release-v-$env:VERSION.exe"
+            if (Test-Path $exeName) { Remove-Item $exeName -Force }
+            Copy-Item -LiteralPath $builtExe -Destination $exeName
+            $exeLength = (Get-Item -LiteralPath $exeName).Length
+            if ($exeLength -le 0) { throw "Windows executable '$exeName' is empty." }
+            Write-Host "Packaged Windows executable: $exeName ($exeLength bytes)"
+
+            "exe_artifact_path=top_speed_net/$exeName" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           } elseif ($kind -eq "server") {
             dotnet restore TopSpeed.Server/TopSpeed.Server.csproj
             dotnet publish TopSpeed.Server/TopSpeed.Server.csproj --configuration Release -p:ServerPublishProfile=${{ matrix.publish_profile }} -p:UseNativeAotUpdater=false -p:UseTrimmedUpdater=false -p:SkipTranslationCompilation=true
@@ -331,11 +376,19 @@ jobs:
           "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           if-no-files-found: error
           path: ${{ steps.package_windows.outputs.artifact_paths }}
+
+      - name: Upload Windows executable artifact
+        if: matrix.kind == 'game'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-assets-game-win-x64-exe
+          if-no-files-found: error
+          path: ${{ steps.package_windows.outputs.exe_artifact_path }}
 
   build_mac:
     name: Build macOS ${{ matrix.target_name }}
@@ -374,12 +427,12 @@ jobs:
       run:
         working-directory: top_speed_net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Download compiled translations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: compiled-translations
           path: top_speed_net/languages
@@ -442,7 +495,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           if-no-files-found: error
@@ -502,12 +555,12 @@ jobs:
       run:
         working-directory: top_speed_net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Download compiled translations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: compiled-translations
           path: top_speed_net/languages
@@ -569,7 +622,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           if-no-files-found: error
@@ -593,12 +646,12 @@ jobs:
       run:
         working-directory: top_speed_net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Download compiled translations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: compiled-translations
           path: top_speed_net/languages
@@ -676,7 +729,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Upload Android artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           if-no-files-found: error
@@ -705,12 +758,12 @@ jobs:
       run:
         working-directory: top_speed_net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Download compiled translations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: compiled-translations
           path: top_speed_net/languages
@@ -917,7 +970,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Upload iOS build artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           if-no-files-found: error
@@ -925,7 +978,7 @@ jobs:
 
       - name: Upload iOS diagnostics artifact
         if: ${{ always() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ios-diagnostics-${{ matrix.target_name }}
           if-no-files-found: warn
@@ -977,8 +1030,10 @@ jobs:
       SERVER_VERSION: ${{ needs.metadata.outputs.server_version }}
       RELEASE_TAG: ${{ needs.metadata.outputs.release_tag }}
       RELEASE_ASSETS: ${{ needs.metadata.outputs.release_assets }}
+      REF_TYPE: ${{ github.ref_type }}
+      REF_NAME: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           sparse-checkout: /info.json
@@ -986,13 +1041,13 @@ jobs:
 
       - name: Recheck release before publishing
         id: release_plan
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: *release_plan
 
       - name: Download release artifacts
         if: steps.release_plan.outputs.should_release == 'true'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: release-assets-*
           path: release-assets
@@ -1001,7 +1056,7 @@ jobs:
       - name: Verify downloaded release artifacts
         id: verify_assets
         if: steps.release_plan.outputs.should_release == 'true'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
@@ -1025,7 +1080,7 @@ jobs:
           "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Create versioned tag without moving existing tags
-        if: steps.release_plan.outputs.should_release == 'true'
+        if: steps.release_plan.outputs.should_release == 'true' && github.ref_type != 'tag'
         shell: bash
         run: |
           set -euo pipefail
@@ -1047,12 +1102,17 @@ jobs:
           body: |
             Game version: ${{ needs.metadata.outputs.version }}
             Server version: ${{ needs.metadata.outputs.server_version }}
+            Release tag: `${{ needs.metadata.outputs.release_tag }}`
 
             ### Game Changes
             ${{ needs.metadata.outputs.changes_md }}
 
             ### Server Changes
             ${{ needs.metadata.outputs.server_changes_md }}
+
+            ### Downloads
+            * `TopSpeed-windows-x64-Release-v-${{ needs.metadata.outputs.version }}.zip` — complete Windows build.
+            * `TopSpeed-windows-x64-Release-v-${{ needs.metadata.outputs.version }}.exe` — Windows launcher; it needs the files from the Windows zip.
 
             ### Recent Commits
             ${{ steps.changelog.outputs.COMMIT_LOG }}
@@ -1066,7 +1126,7 @@ jobs:
 
       - name: Publish completed release as latest
         if: steps.release_plan.outputs.should_release == 'true'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           RELEASE_ID: ${{ steps.upload_release.outputs.id }}
         with:

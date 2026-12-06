@@ -13,7 +13,7 @@ The goal is a **reimagined** game with modern, well‑designed systems and expan
 
 ## Status
 The game is considered stable enough that it can be played on Windows and other platforms.
-Prebuilt test builds are generated automatically for each commit on GitHub and may break at any time.
+Prebuilt test builds are produced automatically on version bumps and `v*` tag pushes, and are published as GitHub releases; they may break at any time.
 
 ## Feedback & Testing
 If you want to help test or provide feedback, check the commit history for builds.
