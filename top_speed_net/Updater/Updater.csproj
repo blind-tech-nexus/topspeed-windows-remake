@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net472;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TopSpeed.Updater</RootNamespace>
+    <!-- The legacy updater skips its own filename; a new name lets it deliver this replacement. -->
+    <AssemblyName>TopSpeedUpdater</AssemblyName>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0' and '$(RuntimeIdentifier)' != ''">
+    <UseNativeAotUpdater Condition="'$(UseNativeAotUpdater)' == ''">false</UseNativeAotUpdater>
+    <UseTrimmedUpdater Condition="'$(UseTrimmedUpdater)' == ''">false</UseTrimmedUpdater>
+    <SelfContained Condition="'$(UseNativeAotUpdater)' != 'true'">true</SelfContained>
+    <PublishSingleFile Condition="'$(UseNativeAotUpdater)' != 'true'">true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract Condition="'$(UseNativeAotUpdater)' != 'true'">true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed Condition="'$(UseNativeAotUpdater)' != 'true' and '$(UseTrimmedUpdater)' != 'true'">false</PublishTrimmed>
+    <PublishTrimmed Condition="'$(UseTrimmedUpdater)' == 'true'">true</PublishTrimmed>
+    <TrimMode Condition="'$(UseTrimmedUpdater)' == 'true'">partial</TrimMode>
+    <InvariantGlobalization Condition="'$(UseTrimmedUpdater)' == 'true'">true</InvariantGlobalization>
+    <UseSystemResourceKeys Condition="'$(UseTrimmedUpdater)' == 'true'">true</UseSystemResourceKeys>
+    <PublishAot Condition="'$(UseNativeAotUpdater)' == 'true'">true</PublishAot>
+    <PublishTrimmed Condition="'$(UseNativeAotUpdater)' == 'true'">true</PublishTrimmed>
+    <StripSymbols Condition="'$(UseNativeAotUpdater)' == 'true'">true</StripSymbols>
+    <DebugType Condition="'$(UseNativeAotUpdater)' == 'true'">None</DebugType>
+    <InvariantGlobalization Condition="'$(UseNativeAotUpdater)' == 'true'">true</InvariantGlobalization>
+    <IlcOptimizationPreference Condition="'$(UseNativeAotUpdater)' == 'true'">Size</IlcOptimizationPreference>
+    <UseSystemResourceKeys Condition="'$(UseNativeAotUpdater)' == 'true'">true</UseSystemResourceKeys>
+    <DebuggerSupport Condition="'$(UseNativeAotUpdater)' == 'true'">false</DebuggerSupport>
+    <EventSourceSupport Condition="'$(UseNativeAotUpdater)' == 'true'">false</EventSourceSupport>
+    <MetadataUpdaterSupport Condition="'$(UseNativeAotUpdater)' == 'true'">false</MetadataUpdaterSupport>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0' and '$(RuntimeIdentifier)' != '' and $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('linux'))">
+    <UseNativeAotUpdater>false</UseNativeAotUpdater>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+</Project>

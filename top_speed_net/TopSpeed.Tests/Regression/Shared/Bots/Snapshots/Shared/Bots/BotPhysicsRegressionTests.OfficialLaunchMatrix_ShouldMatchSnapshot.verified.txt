@@ -1,0 +1,806 @@
+﻿[
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle1,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 102.34,
+    FinalGear: 3,
+    FinalPositionY: 100.62,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 2.12,
+        Gear: 1,
+        PositionY: 0.06,
+        Coupling: 0.94
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 22.77,
+        Gear: 1,
+        PositionY: 3.83,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 48.26,
+        Gear: 1,
+        PositionY: 13.92,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 67.13,
+        Gear: 2,
+        PositionY: 30.53,
+        Coupling: 0.48
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 81.44,
+        Gear: 2,
+        PositionY: 51.31,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 93.98,
+        Gear: 2,
+        PositionY: 75.91,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 102.34,
+        Gear: 3,
+        PositionY: 100.62,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle2,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 100.93,
+    FinalGear: 3,
+    FinalPositionY: 90.39,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 1.77,
+        Gear: 1,
+        PositionY: 0.05,
+        Coupling: 0.94
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 18.11,
+        Gear: 1,
+        PositionY: 3.05,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 35.05,
+        Gear: 1,
+        PositionY: 10.55,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 59.79,
+        Gear: 1,
+        PositionY: 23.97,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 74.67,
+        Gear: 2,
+        PositionY: 42.96,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 90.56,
+        Gear: 2,
+        PositionY: 66.17,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 100.93,
+        Gear: 3,
+        PositionY: 90.39,
+        Coupling: 0.48
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle3,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 40.27,
+    FinalGear: 2,
+    FinalPositionY: 35.94,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 1.08,
+        Gear: 1,
+        PositionY: 0.03,
+        Coupling: 1.0
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 7.83,
+        Gear: 1,
+        PositionY: 1.39,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 13.72,
+        Gear: 1,
+        PositionY: 4.46,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 22.92,
+        Gear: 1,
+        PositionY: 9.59,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 30.23,
+        Gear: 1,
+        PositionY: 17.18,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 35.59,
+        Gear: 2,
+        PositionY: 26.38,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 40.27,
+        Gear: 2,
+        PositionY: 35.94,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle4,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 76.84,
+    FinalGear: 2,
+    FinalPositionY: 81.8,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 2.68,
+        Gear: 1,
+        PositionY: 0.07,
+        Coupling: 1.0
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 26.02,
+        Gear: 1,
+        PositionY: 4.47,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 42.81,
+        Gear: 1,
+        PositionY: 14.43,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 53.85,
+        Gear: 2,
+        PositionY: 28.07,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 63.09,
+        Gear: 2,
+        PositionY: 44.48,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 70.9,
+        Gear: 2,
+        PositionY: 63.23,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 76.84,
+        Gear: 2,
+        PositionY: 81.8,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle5,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 83.8,
+    FinalGear: 2,
+    FinalPositionY: 75.04,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 1.57,
+        Gear: 1,
+        PositionY: 0.04,
+        Coupling: 1.0
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 15.78,
+        Gear: 1,
+        PositionY: 2.66,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 29.58,
+        Gear: 1,
+        PositionY: 9.15,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 47.52,
+        Gear: 1,
+        PositionY: 19.99,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 62.94,
+        Gear: 2,
+        PositionY: 35.69,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 74.87,
+        Gear: 2,
+        PositionY: 55.04,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 83.8,
+        Gear: 2,
+        PositionY: 75.04,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle6,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 48.73,
+    FinalGear: 3,
+    FinalPositionY: 36.65,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 0.91,
+        Gear: 1,
+        PositionY: 0.03,
+        Coupling: 0.58
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 5.51,
+        Gear: 1,
+        PositionY: 0.99,
+        Coupling: 0.36
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 9.89,
+        Gear: 1,
+        PositionY: 3.19,
+        Coupling: 0.372
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 18.98,
+        Gear: 1,
+        PositionY: 7.13,
+        Coupling: 0.869
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 31.68,
+        Gear: 2,
+        PositionY: 14.64,
+        Coupling: 0.96
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 42.67,
+        Gear: 2,
+        PositionY: 25.13,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 48.73,
+        Gear: 3,
+        PositionY: 36.65,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle7,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 86.19,
+    FinalGear: 2,
+    FinalPositionY: 64.07,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 1.17,
+        Gear: 1,
+        PositionY: 0.03,
+        Coupling: 0.94
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 11.99,
+        Gear: 1,
+        PositionY: 2.01,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 22.43,
+        Gear: 1,
+        PositionY: 6.95,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 33.56,
+        Gear: 1,
+        PositionY: 14.8,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 49.77,
+        Gear: 1,
+        PositionY: 26.45,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 73.01,
+        Gear: 1,
+        PositionY: 43.72,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 86.19,
+        Gear: 2,
+        PositionY: 64.07,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle8,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 76.87,
+    FinalGear: 3,
+    FinalPositionY: 73.78,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 1.88,
+        Gear: 1,
+        PositionY: 0.05,
+        Coupling: 0.58
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 14.03,
+        Gear: 1,
+        PositionY: 2.27,
+        Coupling: 0.661
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 36.76,
+        Gear: 2,
+        PositionY: 9.76,
+        Coupling: 0.96
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 49.79,
+        Gear: 2,
+        PositionY: 21.8,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 59.61,
+        Gear: 3,
+        PositionY: 37.29,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 69.35,
+        Gear: 3,
+        PositionY: 55.37,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 76.87,
+        Gear: 3,
+        PositionY: 73.78,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle9,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 48.3,
+    FinalGear: 4,
+    FinalPositionY: 49.74,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 1.81,
+        Gear: 1,
+        PositionY: 0.05,
+        Coupling: 0.64
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 13.79,
+        Gear: 1,
+        PositionY: 2.24,
+        Coupling: 0.712
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 25.03,
+        Gear: 2,
+        PositionY: 7.95,
+        Coupling: 0.96
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 32.5,
+        Gear: 3,
+        PositionY: 16.21,
+        Coupling: 0.77
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 39.23,
+        Gear: 3,
+        PositionY: 26.3,
+        Coupling: 0.96
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 44.68,
+        Gear: 3,
+        PositionY: 38.05,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 48.3,
+        Gear: 4,
+        PositionY: 49.74,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle10,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 116.58,
+    FinalGear: 2,
+    FinalPositionY: 114.4,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 3.83,
+        Gear: 1,
+        PositionY: 0.11,
+        Coupling: 1.0
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 34.31,
+        Gear: 1,
+        PositionY: 6.02,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 57.33,
+        Gear: 1,
+        PositionY: 19.22,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 74.55,
+        Gear: 1,
+        PositionY: 37.89,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 87.34,
+        Gear: 1,
+        PositionY: 60.64,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 101.85,
+        Gear: 2,
+        PositionY: 86.84,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 116.58,
+        Gear: 2,
+        PositionY: 114.4,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle11,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 113.63,
+    FinalGear: 2,
+    FinalPositionY: 117.25,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 3.9,
+        Gear: 1,
+        PositionY: 0.11,
+        Coupling: 1.0
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 35.35,
+        Gear: 1,
+        PositionY: 6.18,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 59.52,
+        Gear: 1,
+        PositionY: 19.84,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 77.93,
+        Gear: 1,
+        PositionY: 39.31,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 91.84,
+        Gear: 1,
+        PositionY: 63.17,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 102.3,
+        Gear: 1,
+        PositionY: 90.35,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 113.63,
+        Gear: 2,
+        PositionY: 117.25,
+        Coupling: 1.0
+      }
+    ]
+  },
+  {
+    Scenario: Launch,
+    Vehicle: Vehicle12,
+    Surface: Asphalt,
+    Steps: 60,
+    FinalSpeedKph: 114.73,
+    FinalGear: 2,
+    FinalPositionY: 113.74,
+    Samples: [
+      {
+        Step: 1,
+        TimeSeconds: 0.1,
+        SpeedKph: 3.83,
+        Gear: 1,
+        PositionY: 0.11,
+        Coupling: 1.0
+      },
+      {
+        Step: 11,
+        TimeSeconds: 1.1,
+        SpeedKph: 34.32,
+        Gear: 1,
+        PositionY: 6.02,
+        Coupling: 1.0
+      },
+      {
+        Step: 21,
+        TimeSeconds: 2.1,
+        SpeedKph: 57.36,
+        Gear: 1,
+        PositionY: 19.22,
+        Coupling: 1.0
+      },
+      {
+        Step: 31,
+        TimeSeconds: 3.1,
+        SpeedKph: 74.61,
+        Gear: 1,
+        PositionY: 37.91,
+        Coupling: 1.0
+      },
+      {
+        Step: 41,
+        TimeSeconds: 4.1,
+        SpeedKph: 87.43,
+        Gear: 1,
+        PositionY: 60.68,
+        Coupling: 1.0
+      },
+      {
+        Step: 51,
+        TimeSeconds: 5.1,
+        SpeedKph: 99.93,
+        Gear: 2,
+        PositionY: 86.65,
+        Coupling: 1.0
+      },
+      {
+        Step: 60,
+        TimeSeconds: 6.0,
+        SpeedKph: 114.73,
+        Gear: 2,
+        PositionY: 113.74,
+        Coupling: 1.0
+      }
+    ]
+  }
+]

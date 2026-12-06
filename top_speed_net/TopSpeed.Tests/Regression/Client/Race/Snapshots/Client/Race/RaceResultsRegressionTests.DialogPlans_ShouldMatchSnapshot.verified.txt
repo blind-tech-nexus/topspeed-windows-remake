@@ -1,0 +1,50 @@
+﻿[
+  {
+    PlayWin: true,
+    Dialog: {
+      Title: Congratulations! You have made it to the first position.,
+      Caption: The following are the details of all players.,
+      Items: [
+        {
+          Text: Alice: position 1, time 1 minute and 1 second.
+        },
+        {
+          Text: Bob: position 2, time 1 minute and 4 seconds.
+        },
+        {
+          Text: You crashed 5 times. The barriers are starting to recognize you.
+        }
+      ]
+    }
+  },
+  {
+    PlayWin: false,
+    Dialog: {
+      Title: Time trial complete.,
+      Caption: Summary of this run and your previous best:,
+      Items: [
+        {
+          Text: Your time: 1 minute and 1 second.
+        },
+        {
+          Text: Best time so far: 1 minute and 12 seconds.
+        },
+        {
+          Text: Average 3-lap time for this track: 1 minute and 6 seconds.
+        },
+        {
+          Text: Lap summary:
+        },
+        {
+          Text: Best lap this run: 20 seconds.
+        },
+        {
+          Text: Best lap for this track: 19 seconds.
+        },
+        {
+          Text: Average lap time for this track: 20 seconds.
+        }
+      ]
+    }
+  }
+]

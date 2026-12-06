@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TS.Audio</AssemblyName>
+    <RootNamespace>TS.Audio</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SoundFlow\Src\SoundFlow.csproj" />
+    <ProjectReference Include="..\SoundFlow\Codecs\SoundFlow.Codecs.FFMpeg\SoundFlow.Codecs.FFMpeg.csproj" />
+    <ProjectReference Include="..\SteamAudio.NET\Src\SteamAudio.NET.csproj" />
+  </ItemGroup>
+
+  <Target Name="CleanReferencedRuntimeArtifacts" AfterTargets="Build">
+    <RemoveDir Directories="$(OutDir)runtimes" Condition="Exists('$(OutDir)runtimes')" />
+    <RemoveDir Directories="$(OutDir)lib" Condition="Exists('$(OutDir)lib')" />
+  </Target>
+</Project>

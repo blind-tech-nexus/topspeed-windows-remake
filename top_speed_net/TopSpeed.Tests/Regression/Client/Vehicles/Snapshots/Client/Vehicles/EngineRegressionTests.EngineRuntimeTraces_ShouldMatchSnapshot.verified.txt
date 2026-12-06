@@ -1,0 +1,1240 @@
+﻿[
+  [
+    {
+      Vehicle: Nissan GT-R Nismo,
+      FirstKphRpm: 1127.1,
+      MaxRpmBeforeBand: 2876.4,
+      MinRpmInBand: 2931.8,
+      Samples: [
+        {
+          SpeedKph: 0.34,
+          Rpm: 967.2,
+          Coupling: 0.94,
+          Gear: 1
+        },
+        {
+          Step: 20,
+          SpeedKph: 6.97,
+          Rpm: 2196.3,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 40,
+          SpeedKph: 13.59,
+          Rpm: 3219.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 60,
+          SpeedKph: 20.12,
+          Rpm: 3190.6,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 80,
+          SpeedKph: 26.9,
+          Rpm: 4009.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 100,
+          SpeedKph: 35.43,
+          Rpm: 4867.1,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 120,
+          SpeedKph: 44.17,
+          Rpm: 5736.9,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 140,
+          SpeedKph: 51.93,
+          Rpm: 6505.1,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 160,
+          SpeedKph: 58.66,
+          Rpm: 7165.5,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 180,
+          SpeedKph: 64.42,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 200,
+          SpeedKph: 69.3,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 220,
+          SpeedKph: 73.8,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 240,
+          SpeedKph: 78.23,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 260,
+          SpeedKph: 82.57,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 280,
+          SpeedKph: 86.84,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 300,
+          SpeedKph: 91.02,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 320,
+          SpeedKph: 95.13,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 340,
+          SpeedKph: 99.17,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 360,
+          SpeedKph: 103.13,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 380,
+          SpeedKph: 107.01,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 400,
+          SpeedKph: 110.82,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 420,
+          SpeedKph: 114.56,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 440,
+          SpeedKph: 118.22,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 460,
+          SpeedKph: 121.82,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 480,
+          SpeedKph: 125.34,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 500,
+          SpeedKph: 128.79,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 519,
+          SpeedKph: 132.01,
+          Rpm: 7600.0,
+          Coupling: 1.0,
+          Gear: 1
+        }
+      ]
+    },
+    {
+      Vehicle: Porsche 911 GT3 RS,
+      FirstKphRpm: 1095.7,
+      MaxRpmBeforeBand: 2824.8,
+      MinRpmInBand: 2862.7,
+      Samples: [
+        {
+          SpeedKph: 0.28,
+          Rpm: 996.1,
+          Coupling: 0.94,
+          Gear: 1
+        },
+        {
+          Step: 20,
+          SpeedKph: 5.59,
+          Rpm: 1844.2,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 40,
+          SpeedKph: 10.87,
+          Rpm: 2945.7,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 60,
+          SpeedKph: 16.04,
+          Rpm: 2970.4,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 80,
+          SpeedKph: 21.08,
+          Rpm: 2989.4,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 100,
+          SpeedKph: 26.1,
+          Rpm: 3685.7,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 120,
+          SpeedKph: 31.84,
+          Rpm: 4482.3,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 140,
+          SpeedKph: 38.59,
+          Rpm: 5420.7,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 160,
+          SpeedKph: 46.56,
+          Rpm: 6488.8,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 180,
+          SpeedKph: 55.16,
+          Rpm: 7490.6,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 200,
+          SpeedKph: 62.23,
+          Rpm: 8278.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 220,
+          SpeedKph: 67.37,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 240,
+          SpeedKph: 71.61,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 260,
+          SpeedKph: 75.75,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 280,
+          SpeedKph: 79.77,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 300,
+          SpeedKph: 83.7,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 320,
+          SpeedKph: 87.52,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 340,
+          SpeedKph: 91.23,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 360,
+          SpeedKph: 94.85,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 380,
+          SpeedKph: 98.38,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 400,
+          SpeedKph: 101.81,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 420,
+          SpeedKph: 105.14,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 440,
+          SpeedKph: 108.39,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 460,
+          SpeedKph: 111.55,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 480,
+          SpeedKph: 114.62,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 500,
+          SpeedKph: 117.6,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 519,
+          SpeedKph: 120.36,
+          Rpm: 8500.0,
+          Coupling: 1.0,
+          Gear: 1
+        }
+      ]
+    },
+    {
+      Vehicle: Toyota Camry,
+      FirstKphRpm: 928.8,
+      MaxRpmBeforeBand: 2135.5,
+      MinRpmInBand: 2141.0,
+      Samples: [
+        {
+          SpeedKph: 0.23,
+          Rpm: 730.0,
+          Coupling: 0.904,
+          Gear: 1
+        },
+        {
+          Step: 20,
+          SpeedKph: 2.0,
+          Rpm: 1203.0,
+          Coupling: 0.36,
+          Gear: 1
+        },
+        {
+          Step: 40,
+          SpeedKph: 3.47,
+          Rpm: 1465.5,
+          Coupling: 0.36,
+          Gear: 1
+        },
+        {
+          Step: 60,
+          SpeedKph: 4.96,
+          Rpm: 1678.5,
+          Coupling: 0.398,
+          Gear: 1
+        },
+        {
+          Step: 80,
+          SpeedKph: 6.74,
+          Rpm: 1863.0,
+          Coupling: 0.499,
+          Gear: 1
+        },
+        {
+          Step: 100,
+          SpeedKph: 8.9,
+          Rpm: 2066.4,
+          Coupling: 0.611,
+          Gear: 1
+        },
+        {
+          Step: 120,
+          SpeedKph: 11.24,
+          Rpm: 2295.5,
+          Coupling: 0.623,
+          Gear: 1
+        },
+        {
+          Step: 140,
+          SpeedKph: 13.86,
+          Rpm: 2704.3,
+          Coupling: 0.721,
+          Gear: 1
+        },
+        {
+          Step: 160,
+          SpeedKph: 17.45,
+          Rpm: 3275.7,
+          Coupling: 0.855,
+          Gear: 1
+        },
+        {
+          Step: 180,
+          SpeedKph: 22.59,
+          Rpm: 4110.6,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 200,
+          SpeedKph: 28.03,
+          Rpm: 5000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 220,
+          SpeedKph: 32.78,
+          Rpm: 5000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 240,
+          SpeedKph: 37.3,
+          Rpm: 5000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 260,
+          SpeedKph: 41.76,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 280,
+          SpeedKph: 46.05,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 300,
+          SpeedKph: 50.15,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 320,
+          SpeedKph: 54.06,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 340,
+          SpeedKph: 57.79,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 360,
+          SpeedKph: 61.34,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 380,
+          SpeedKph: 64.73,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 400,
+          SpeedKph: 67.96,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 420,
+          SpeedKph: 71.04,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 440,
+          SpeedKph: 73.98,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 460,
+          SpeedKph: 76.77,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 480,
+          SpeedKph: 79.44,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 500,
+          SpeedKph: 81.98,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 519,
+          SpeedKph: 84.28,
+          Rpm: 5000.0,
+          Coupling: 1.0,
+          Gear: 1
+        }
+      ]
+    },
+    {
+      Vehicle: BMW 3 Series,
+      FirstKphRpm: 899.5,
+      MaxRpmBeforeBand: 2576.1,
+      MinRpmInBand: 2599.4,
+      Samples: [
+        {
+          SpeedKph: 0.47,
+          Rpm: 792.8,
+          Coupling: 0.904,
+          Gear: 1
+        },
+        {
+          Step: 20,
+          SpeedKph: 5.78,
+          Rpm: 2273.2,
+          Coupling: 0.715,
+          Gear: 1
+        },
+        {
+          Step: 40,
+          SpeedKph: 12.57,
+          Rpm: 2977.0,
+          Coupling: 0.666,
+          Gear: 1
+        },
+        {
+          Step: 60,
+          SpeedKph: 19.85,
+          Rpm: 3784.4,
+          Coupling: 0.938,
+          Gear: 1
+        },
+        {
+          Step: 80,
+          SpeedKph: 28.06,
+          Rpm: 4979.2,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 100,
+          SpeedKph: 34.66,
+          Rpm: 6000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 120,
+          SpeedKph: 40.07,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 140,
+          SpeedKph: 45.35,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 160,
+          SpeedKph: 50.43,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 180,
+          SpeedKph: 55.3,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 200,
+          SpeedKph: 59.99,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 220,
+          SpeedKph: 64.49,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 240,
+          SpeedKph: 68.82,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 260,
+          SpeedKph: 72.97,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 280,
+          SpeedKph: 76.96,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 300,
+          SpeedKph: 80.79,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 320,
+          SpeedKph: 84.47,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 340,
+          SpeedKph: 87.99,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 360,
+          SpeedKph: 91.38,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 380,
+          SpeedKph: 94.63,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 400,
+          SpeedKph: 97.74,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 420,
+          SpeedKph: 100.73,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 440,
+          SpeedKph: 103.6,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 460,
+          SpeedKph: 106.34,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 480,
+          SpeedKph: 108.98,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 500,
+          SpeedKph: 111.51,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 519,
+          SpeedKph: 113.81,
+          Rpm: 6000.0,
+          Coupling: 1.0,
+          Gear: 1
+        }
+      ]
+    },
+    {
+      Vehicle: Mercedes Sprinter,
+      FirstKphRpm: 710.6,
+      MaxRpmBeforeBand: 2357.2,
+      MinRpmInBand: 2405.3,
+      Samples: [
+        {
+          SpeedKph: 0.41,
+          Rpm: 634.9,
+          Coupling: 0.904,
+          Gear: 1
+        },
+        {
+          Step: 20,
+          SpeedKph: 4.55,
+          Rpm: 1838.4,
+          Coupling: 0.645,
+          Gear: 1
+        },
+        {
+          Step: 40,
+          SpeedKph: 10.56,
+          Rpm: 2530.7,
+          Coupling: 0.668,
+          Gear: 1
+        },
+        {
+          Step: 60,
+          SpeedKph: 15.49,
+          Rpm: 3400.7,
+          Coupling: 0.808,
+          Gear: 1
+        },
+        {
+          Step: 80,
+          SpeedKph: 19.85,
+          Rpm: 4000.0,
+          Coupling: 0.949,
+          Gear: 1
+        },
+        {
+          Step: 100,
+          SpeedKph: 23.3,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 120,
+          SpeedKph: 26.52,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 140,
+          SpeedKph: 29.56,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 160,
+          SpeedKph: 32.43,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 180,
+          SpeedKph: 35.13,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 200,
+          SpeedKph: 37.69,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 220,
+          SpeedKph: 40.11,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 240,
+          SpeedKph: 42.39,
+          Rpm: 4000.0,
+          Coupling: 0.96,
+          Gear: 1
+        },
+        {
+          Step: 260,
+          SpeedKph: 44.56,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 280,
+          SpeedKph: 46.67,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 300,
+          SpeedKph: 48.65,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 320,
+          SpeedKph: 50.52,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 340,
+          SpeedKph: 52.28,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 360,
+          SpeedKph: 53.93,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 380,
+          SpeedKph: 55.49,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 400,
+          SpeedKph: 56.95,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 420,
+          SpeedKph: 58.33,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 440,
+          SpeedKph: 59.62,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 460,
+          SpeedKph: 60.84,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 480,
+          SpeedKph: 61.99,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 500,
+          SpeedKph: 63.06,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        },
+        {
+          Step: 519,
+          SpeedKph: 64.02,
+          Rpm: 4000.0,
+          Coupling: 1.0,
+          Gear: 1
+        }
+      ]
+    }
+  ],
+  [
+    {
+      Vehicle: Kawasaki Ninja ZX-10R,
+      InitialRpm: 1100.0,
+      FinalRpm: 13500.0,
+      PeakRpm: 13500.0,
+      Samples: [
+        {
+          Rpm: 1507.8,
+          Horsepower: 8.13
+        },
+        {
+          Step: 4,
+          Rpm: 3450.8,
+          Horsepower: 24.58
+        },
+        {
+          Step: 8,
+          Rpm: 6055.1,
+          Horsepower: 58.16
+        },
+        {
+          Step: 12,
+          Rpm: 9590.0,
+          Horsepower: 125.45
+        },
+        {
+          Step: 16,
+          Rpm: 13500.0,
+          Horsepower: 105.95
+        },
+        {
+          Step: 20,
+          Rpm: 13500.0,
+          Horsepower: 47.66
+        },
+        {
+          Step: 24,
+          Rpm: 13500.0,
+          Horsepower: 47.66
+        }
+      ]
+    },
+    {
+      Vehicle: Ducati Panigale V4,
+      InitialRpm: 1200.0,
+      FinalRpm: 14500.0,
+      PeakRpm: 14500.0,
+      Samples: [
+        {
+          Rpm: 1678.0,
+          Horsepower: 9.9
+        },
+        {
+          Step: 4,
+          Rpm: 4114.0,
+          Horsepower: 35.61
+        },
+        {
+          Step: 8,
+          Rpm: 7763.0,
+          Horsepower: 101.47
+        },
+        {
+          Step: 12,
+          Rpm: 12751.3,
+          Horsepower: 179.59
+        },
+        {
+          Step: 16,
+          Rpm: 14500.0,
+          Horsepower: 56.3
+        },
+        {
+          Step: 20,
+          Rpm: 14500.0,
+          Horsepower: 56.3
+        },
+        {
+          Step: 24,
+          Rpm: 14500.0,
+          Horsepower: 56.3
+        }
+      ]
+    },
+    {
+      Vehicle: Yamaha YZF-R1,
+      InitialRpm: 1100.0,
+      FinalRpm: 14000.0,
+      PeakRpm: 14000.0,
+      Samples: [
+        {
+          Rpm: 1498.0,
+          Horsepower: 7.71
+        },
+        {
+          Step: 4,
+          Rpm: 3388.4,
+          Horsepower: 22.92
+        },
+        {
+          Step: 8,
+          Rpm: 5907.8,
+          Horsepower: 53.57
+        },
+        {
+          Step: 12,
+          Rpm: 9307.0,
+          Horsepower: 114.22
+        },
+        {
+          Step: 16,
+          Rpm: 13445.6,
+          Horsepower: 156.04
+        },
+        {
+          Step: 20,
+          Rpm: 14000.0,
+          Horsepower: 47.03
+        },
+        {
+          Step: 24,
+          Rpm: 14000.0,
+          Horsepower: 47.03
+        }
+      ]
+    }
+  ],
+  {
+    Scenario: DisengagedRevBlip,
+    Samples: [
+      {
+        Rpm: 1110.9,
+        Horsepower: 16.52
+      },
+      {
+        Step: 4,
+        Rpm: 2559.2,
+        Horsepower: 87.44
+      },
+      {
+        Step: 8,
+        Rpm: 5557.1,
+        Horsepower: 308.64
+      },
+      {
+        Step: 12,
+        Rpm: 7600.0,
+        Horsepower: 257.94
+      },
+      {
+        Step: 16,
+        Rpm: 7381.2
+      },
+      {
+        Step: 20,
+        Rpm: 6543.2
+      },
+      {
+        Step: 24,
+        Rpm: 5761.9
+      },
+      {
+        Step: 28,
+        Rpm: 5033.5
+      },
+      {
+        Step: 32,
+        Rpm: 4354.4
+      },
+      {
+        Step: 36,
+        Rpm: 3721.3
+      },
+      {
+        Step: 40,
+        Rpm: 3131.1
+      },
+      {
+        Step: 44,
+        Rpm: 2580.8
+      },
+      {
+        Step: 48,
+        Rpm: 2067.7
+      },
+      {
+        Step: 52,
+        Rpm: 1589.4
+      }
+    ]
+  },
+  {
+    Scenario: FreeRevShutdown,
+    Samples: [
+      {
+        Rpm: 1110.9,
+        Horsepower: 16.52
+      },
+      {
+        Step: 4,
+        Rpm: 2559.2,
+        Horsepower: 87.44
+      },
+      {
+        Step: 8,
+        Rpm: 5557.1,
+        Horsepower: 308.64
+      },
+      {
+        Step: 12,
+        Rpm: 7600.0,
+        Horsepower: 257.94
+      },
+      {
+        Step: 16,
+        Rpm: 7381.2
+      },
+      {
+        Step: 24,
+        Rpm: 5761.9
+      },
+      {
+        Step: 32,
+        Rpm: 4354.4
+      },
+      {
+        Step: 40,
+        Rpm: 3131.1
+      },
+      {
+        Step: 48,
+        Rpm: 2067.7
+      },
+      {
+        Step: 56,
+        Rpm: 1143.5
+      },
+      {
+        Step: 64,
+        Rpm: 316.7
+      },
+      {
+        Step: 68
+      }
+    ]
+  },
+  {
+    Scenario: BackDrivenCombustionOff,
+    Samples: [
+      {
+        Rpm: 1945.1,
+        DistanceMeters: 0.62
+      }
+    ]
+  }
+]
