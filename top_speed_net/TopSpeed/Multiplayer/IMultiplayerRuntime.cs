@@ -41,6 +41,7 @@ namespace TopSpeed.Core.Multiplayer
         void HandleRoomList(PacketRoomList roomList);
         void HandleRoomState(PacketRoomState roomState);
         void HandleRoomEvent(PacketRoomEvent roomEvent);
+        void HandleRoomJoinRequest(PacketRoomJoinRequest request);
         void HandleRoomRaceStateChanged(PacketRoomRaceStateChanged roomRaceStateChanged);
         void HandleTrackPackageUploadResult(PacketTrackPackageUploadResult result);
         void HandleTrackPackageCatalog(PacketTrackPackageCatalog catalog);

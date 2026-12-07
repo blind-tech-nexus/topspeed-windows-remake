@@ -53,6 +53,22 @@ dotnet publish TopSpeed/TopSpeed.csproj -c Release -f net10.0-windows -r win-x64
 Publish profiles select the server's runtime, bundled .NET runtime, updater, and package directory.
 Per-platform release scripts live in `top_speed_net/scripts/build/`.
 
+## Localization
+
+Translations are synced with Crowdin by `.github/workflows/crowdin-sync.yml`. The sync requires two
+Actions secrets and skips with a notice when neither is present, so forks without a Crowdin project
+stay green:
+
+- `CROWDIN_PROJECT_ID` — the numeric Crowdin project ID.
+- `CROWDIN_PERSONAL_TOKEN` — a Crowdin personal access token with project, source, and translation
+  scopes.
+
+Regenerate the source templates after changing translatable strings (requires GNU gettext):
+
+```powershell
+pwsh -NoLogo -NoProfile -File top_speed_net/languages/Generate-Templates.ps1
+```
+
 See [the testing guide](docs/testing.md) for verification and listening checks,
 [the game guide](docs/game-guide.md) for player instructions, and [AGENTS.md](AGENTS.md) for
 repository-specific engineering rules and platform publish commands.

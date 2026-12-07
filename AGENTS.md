@@ -94,7 +94,7 @@ live under `Vehicles/Powertrain/`; vehicle-loading integration lives under `Vehi
 - `top_speed_net/languages/{client,server}/` — gettext `.pot` templates and per-locale `.po` translations.
 - `top_speed_net/scripts/build/` — per-platform release scripts (`windows.ps1`, `linux.sh`, `macos.sh`, `android.sh`, `verify_docs.py`).
 - `.github/workflows/release-build.yml` — CI release pipeline (Windows/Linux/macOS/Android/iOS); builds on `info.json` changes and on `v*` tag pushes, uploads per-platform workflow artifacts, and publishes them to a GitHub Release. Uses `.github/actions/setup-build-env` to provision .NET 10, Python 3, and (optionally) Java/Temurin.
-- `.github/workflows/{crowdin-sync,locale-auto-merge,discussion-telegram}.yml` — localization + community automation.
+- `.github/workflows/{crowdin-sync,locale-auto-merge,discussion-telegram}.yml` — localization + community automation. Crowdin sync needs the `CROWDIN_PROJECT_ID` (numeric project ID) and `CROWDIN_PERSONAL_TOKEN` Actions secrets, and skips with a notice when neither is configured.
 - `.githooks/` — repo-managed git hooks (see [Git hooks](#git-hooks)).
 - `docs/` — player-facing guides (`game-guide.md`, `track-creation-guide.md`, `vehicle-physics-and-creation-guide.md`, `testing.md`, `changes.md`).
 - `installer/` — Inno Setup script (`TSPEED.ISS`) and installer art used by Windows release packaging.
