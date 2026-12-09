@@ -45,6 +45,10 @@ namespace TopSpeed.Server.Network
         public Dictionary<uint, PlayerLoadout> PendingLoadouts { get; } = new Dictionary<uint, PlayerLoadout>();
         // Join requests waiting on the host's decision, keyed by the requesting player id.
         public Dictionary<uint, RoomJoinRequest> PendingJoinRequests { get; } = new Dictionary<uint, RoomJoinRequest>();
+        // Players the room host banned from this room. Ids cover the live session;
+        // names keep the ban effective if the same person reconnects.
+        public HashSet<uint> BannedPlayerIds { get; } = new HashSet<uint>();
+        public HashSet<string> BannedPlayerNames { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<uint> PrepareSkips { get; } = new HashSet<uint>();
         public RoomRaceState RaceState { get; set; } = RoomRaceState.Lobby;
         public bool RacePaused { get; set; }

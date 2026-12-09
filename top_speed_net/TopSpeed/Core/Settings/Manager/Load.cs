@@ -16,6 +16,8 @@ namespace TopSpeed.Core.Settings
             var settings = new DriveSettings();
             var issues = new List<SettingsIssue>();
 
+            MigrateLegacySettingsIfNeeded();
+
             if (!File.Exists(_settingsPath))
             {
                 issues.Add(new SettingsIssue(

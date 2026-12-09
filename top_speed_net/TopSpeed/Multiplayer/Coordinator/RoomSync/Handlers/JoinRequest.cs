@@ -8,5 +8,10 @@ namespace TopSpeed.Core.Multiplayer
         {
             _roomsFlow.HandleRoomJoinRequest(request);
         }
+
+        public void HandleRoomJoinCancelled(PacketRoomJoinCancelled cancelled)
+        {
+            HandleRoomJoinCancelledCore(cancelled);
+        }
     }
 }

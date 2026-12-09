@@ -8,7 +8,8 @@ namespace TopSpeed.Network
         public static byte[] WriteRoomEvent(PacketRoomEvent evt)
         {
             var payload = 4 + 4 + 4 + 4 + 1 + 4 + 1 + 1 + 1 + 1 + 1 + 4 + 4 +
-                ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength
+                ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength +
+                ProtocolConstants.MaxPlayerNameLength
                 + MeasureTrackRef(NormalizeTrackRef(evt.Track, evt.TrackName));
             var buffer = WritePacketHeader(Command.RoomEvent, payload);
             var writer = new PacketWriter(buffer);
@@ -33,6 +34,7 @@ namespace TopSpeed.Network
             writer.WriteByte(evt.SubjectPlayerNumber);
             writer.WriteByte((byte)evt.SubjectPlayerState);
             writer.WriteFixedString(evt.SubjectPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
+            writer.WriteFixedString(evt.ActorPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
             return buffer;
         }
 

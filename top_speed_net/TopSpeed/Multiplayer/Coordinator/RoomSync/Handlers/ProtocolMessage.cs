@@ -18,6 +18,18 @@ namespace TopSpeed.Core.Multiplayer
                 return;
 
             var effects = new List<PacketEffect>();
+
+            // A pending join ends as soon as the server answers with anything other
+            // than success; the answer itself is announced below.
+            if (message.Code == ProtocolMessageCode.RoomJoinDeclined
+                || message.Code == ProtocolMessageCode.Failed
+                || message.Code == ProtocolMessageCode.RoomFull
+                || message.Code == ProtocolMessageCode.RoomNotFound
+                || message.Code == ProtocolMessageCode.NotInRoom)
+            {
+                CloseJoinPendingDialog();
+            }
+
             if (_state.RoomDrafts.RoomTrackTypeOpenPending && message.Code == ProtocolMessageCode.Failed)
             {
                 _state.RoomDrafts.RoomTrackTypeOpenPending = false;

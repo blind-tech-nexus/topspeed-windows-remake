@@ -99,6 +99,18 @@ namespace TopSpeed.Menu
 
         public bool HasActiveOverlayQuestion => _activeQuestion != null && _activeQuestion.OpenAsOverlay;
 
+        // Closes this question only while it is the active prompt. Used when a
+        // pending room join request is withdrawn and the host no longer has a
+        // decision to make.
+        public bool CloseIfActive(Question question)
+        {
+            if (question == null || !ReferenceEquals(_activeQuestion, question))
+                return false;
+
+            Complete(question, question.CloseResultId, null);
+            return true;
+        }
+
         public void Show(Question question)
         {
             if (question == null)

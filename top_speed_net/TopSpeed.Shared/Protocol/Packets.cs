@@ -242,6 +242,29 @@ namespace TopSpeed.Protocol
         public string RoomName = string.Empty;
     }
 
+    // Player -> server. Withdraws a pending join request.
+    public sealed class PacketRoomJoinCancel
+    {
+        public uint RoomId;
+    }
+
+    // Server -> room host. A pending request was withdrawn (or became invalid),
+    // so the host dismisses the matching prompt.
+    public sealed class PacketRoomJoinCancelled
+    {
+        public uint RoomId;
+        public uint PlayerId;
+        public string PlayerName = string.Empty;
+    }
+
+    // Room host -> server. Applies an administrative action to a member.
+    public sealed class PacketRoomPlayerAction
+    {
+        public uint RoomId;
+        public uint PlayerId;
+        public RoomMemberAction Action;
+    }
+
     public sealed class PacketRoomGetRequest
     {
         public uint RoomId;
@@ -353,6 +376,9 @@ namespace TopSpeed.Protocol
         public byte SubjectPlayerNumber;
         public PlayerState SubjectPlayerState;
         public string SubjectPlayerName = string.Empty;
+        // Room event actor (for example the admin who removed or banned a
+        // participant). Empty for events that have no actor.
+        public string ActorPlayerName = string.Empty;
     }
 
     public sealed class PacketRoomRaceStateChanged

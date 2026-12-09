@@ -93,6 +93,19 @@ namespace TopSpeed.Core.Multiplayer
                         }
                         break;
 
+                    case RoomEventKind.ParticipantRemoved:
+                    case RoomEventKind.ParticipantBanned:
+                        effects.Add(PacketEffect.PlaySound("room_leave.ogg"));
+                        effects.Add(PacketEffect.Speak(HistoryText.FromRoomEvent(roomEvent)));
+                        break;
+
+                    case RoomEventKind.HostChanged:
+                        // A promoted admin has a subject; the fallback host change
+                        // has none and is already reflected by the menu rebuild.
+                        if (roomEvent.SubjectPlayerId != 0)
+                            effects.Add(PacketEffect.Speak(HistoryText.FromRoomEvent(roomEvent)));
+                        break;
+
                     case RoomEventKind.BotAdded:
                         effects.Add(PacketEffect.PlaySound("room_join.ogg"));
                         effects.Add(PacketEffect.Speak(HistoryText.BotAdded(roomEvent)));
@@ -112,6 +125,8 @@ namespace TopSpeed.Core.Multiplayer
                         var renamedText = HistoryText.FromRoomEvent(roomEvent);
                         if (!string.IsNullOrWhiteSpace(renamedText))
                             effects.Add(PacketEffect.Speak(renamedText));
+                        effects.Add(PacketEffect.RebuildRoomOptions());
+                        effects.Add(PacketEffect.RebuildRoomControls());
                         break;
                 }
             }

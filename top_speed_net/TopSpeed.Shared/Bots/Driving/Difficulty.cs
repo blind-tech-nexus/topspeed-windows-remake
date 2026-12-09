@@ -48,14 +48,17 @@ namespace TopSpeed.Bots
 
         public static BotSkillProfile For(BotDrivingDifficulty difficulty)
         {
+            // Easy and Normal use a little more of the car's envelope than
+            // before. Hard already drives at the limit, so it stays unchanged;
+            // pushing it further only makes it reckless in traffic.
             switch (difficulty)
             {
                 case BotDrivingDifficulty.Easy:
-                    return new BotSkillProfile(0.80f, 0.75f, 0.35f, 1.8f, 0.30f, 0.90f, 0.55f);
+                    return new BotSkillProfile(0.84f, 0.80f, 0.32f, 1.70f, 0.33f, 0.92f, 0.57f);
                 case BotDrivingDifficulty.Hard:
                     return new BotSkillProfile(0.98f, 0.97f, 0.07f, 1.00f, 1.00f, 1.00f, 1.00f);
                 default:
-                    return new BotSkillProfile(0.90f, 0.88f, 0.18f, 1.30f, 0.70f, 0.96f, 0.80f);
+                    return new BotSkillProfile(0.93f, 0.92f, 0.16f, 1.22f, 0.75f, 0.98f, 0.83f);
             }
         }
     }

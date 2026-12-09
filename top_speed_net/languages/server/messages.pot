@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 23:28+0200\n"
+"POT-Creation-Date: 2026-12-08 06:54+0545\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -154,8 +154,21 @@ msgstr ""
 msgid "Bots can only be removed in race-with-bots rooms."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Broadcast sent to {0} players."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Session/Players/Core.cs
+msgid "Call sign cannot be empty."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Bots.cs
 msgid "Cannot add bots while race setup or race is active."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Session/Players/Core.cs
+msgid "Cannot change call sign while a race is starting or in progress."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/Rules.cs
@@ -311,6 +324,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Custom vehicles"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Disconnect a player by call sign, id, or listed number: kick <player>."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
@@ -519,6 +536,8 @@ msgid "Ford Mustang 1969"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/CreateJoin.cs
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
 msgid "Game room not found."
 msgstr ""
 
@@ -735,7 +754,9 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
 #, csharp-format
-msgid "Join decision ignored: room={0}, host={1}, player={2}, reason=no_pending_request."
+msgid ""
+"Join decision ignored: room={0}, host={1}, player={2}, "
+"reason=no_pending_request."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
@@ -750,7 +771,14 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
 #, csharp-format
-msgid "Join request cancelled: room={0} \"{1}\", player={2}, reason=room_unavailable."
+msgid "Join request cancelled by player: room={0} \"{1}\", player={2}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
+#, csharp-format
+msgid ""
+"Join request cancelled: room={0} \"{1}\", player={2}, "
+"reason=room_unavailable."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
@@ -817,6 +845,11 @@ msgstr ""
 msgid "Key '{0}' value {1} is outside allowed range {2} to {3}."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Kicked {0} from the server."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
 msgid "Lamborghini Aventador"
 msgstr ""
@@ -836,6 +869,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "List connected players and protocol versions."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "List game rooms, their state, and their members."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Runtime/Lifecycle.cs
@@ -967,6 +1004,15 @@ msgid "No changes were listed for this update."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "No connected player matches \"{0}\"."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "No game rooms are currently open."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "No languages are available."
 msgstr ""
 
@@ -980,6 +1026,7 @@ msgid "One-on-one rooms always allow a maximum of 2 players."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Access.cs
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
 msgid "Only host can do this."
 msgstr ""
 
@@ -1032,6 +1079,11 @@ msgstr ""
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Players/Core.cs
 #, csharp-format
 msgid "Player {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Players: {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
@@ -1234,11 +1286,22 @@ msgstr ""
 msgid "Room game-start numbers shuffled: room={0}, players={1}, bots={2}."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
+#, csharp-format
+msgid "Room host changed by admin: room={0} \"{1}\", actor={2}, newHost={3}."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/TrackSettings.cs
 #, csharp-format
 msgid ""
 "Room laps change denied: room={0}, player={1}, raceStarted={2}, "
 "preparing={3}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
+#, csharp-format
+msgid ""
+"Room member removed: room={0} \"{1}\", actor={2}, player={3}, banned={4}."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/Name.cs
@@ -1263,6 +1326,13 @@ msgid ""
 "Room remove-bot denied: room={0}, player={1}, raceStarted={2}, preparing={3}."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/Name.cs
+#, csharp-format
+msgid ""
+"Room renamed: room={0}, host={1}, previous=\"{2}\", current=\"{3}\", "
+"participants={4}."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/TrackSettings.cs
 #, csharp-format
 msgid ""
@@ -1270,9 +1340,9 @@ msgid ""
 "preparing={3}."
 msgstr ""
 
-#: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/Name.cs
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 #, csharp-format
-msgid "Room renamed: room={0}, host={1}, previous=\"{2}\", current=\"{3}\", participants={4}."
+msgid "Room {0} \"{1}\", {2}, {3} of {4} players."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
@@ -1340,6 +1410,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 msgid "Segment weather profile id cannot be empty."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Send a chat message to every connected player: broadcast <message>."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
@@ -1519,6 +1593,10 @@ msgstr ""
 msgid "Text chat is disabled on this server."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
+msgid "That player is not in your room."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Control.cs
 msgid "The current game is already paused."
 msgstr ""
@@ -1573,6 +1651,7 @@ msgid ""
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/CreateJoin.cs
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
 msgid "This game room is currently in progress."
 msgstr ""
 
@@ -1809,6 +1888,14 @@ msgstr ""
 msgid "Updater not found: {0}"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Usage: broadcast <message>"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Usage: kick <player name, id, or number>"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Commands/Input.cs
 msgid "Value cannot be empty."
 msgstr ""
@@ -1883,6 +1970,10 @@ msgstr ""
 msgid "Yamaha YZF-R1"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
+msgid "You are banned from this room."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Access.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Leave.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Messages.cs
@@ -1895,12 +1986,31 @@ msgid "You are not in this game room."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Leave.cs
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Lifecycle.cs
 msgid "You are now host of this room."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Ready.cs
 msgid "You are temporarily disconnected from this game room."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
+msgid "You cannot use that action on yourself."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
+#, csharp-format
+msgid "You were banned from this room by {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Runtime/Admin.cs
+msgid "You were kicked from the server by the host."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
+#, csharp-format
+msgid "You were removed from this room by {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Messages.cs
@@ -1977,6 +2087,10 @@ msgstr ""
 msgid "[room]: {0} says: {1}"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "aborted"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "all"
 msgstr ""
@@ -2002,6 +2116,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Policy/PolicyValidation.cs
 msgid "auto_upshift_rpm must be 0 or between idle_rpm and rev_limiter."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "completed"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/Rules.cs
@@ -2059,6 +2177,10 @@ msgstr ""
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Validation/Core.cs
 msgid ""
 "high_speed_steer_full_kph must be greater than high_speed_steer_start_kph."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "in lobby"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
@@ -2130,6 +2252,14 @@ msgstr ""
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Validation/Core.cs
 #, csharp-format
 msgid "pitch_curve_exponent must be between {0} and {1}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "preparing"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "racing"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Transmission/Modes.cs
@@ -2233,6 +2363,11 @@ msgstr ""
 msgid "{0} created game room {1}."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "{0} game rooms are open:"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Players/Announcements.cs
 #, csharp-format
 msgid "{0} has connected to the server."
@@ -2321,6 +2456,11 @@ msgstr ""
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Control.cs
 #, csharp-format
 msgid "{0} stopped the current game."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "{0}, host"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs

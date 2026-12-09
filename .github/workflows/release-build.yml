@@ -252,7 +252,15 @@ jobs:
           failed_catalogs=0
           while IFS= read -r -d '' po_file; do
             mo_file="${po_file%.po}.mo"
-            if ! msgfmt --output-file "$mo_file" "$po_file"; then
+            temp_mo="${mo_file}.tmp"
+            rm -f "$temp_mo"
+            if msgfmt --output-file "$temp_mo" "$po_file"; then
+              mv "$temp_mo" "$mo_file"
+            else
+              # Never ship a truncated catalog: msgfmt can leave a partial file
+              # behind when a .po is invalid, which the game reports as a
+              # corrupted .mo after installation.
+              rm -f "$temp_mo"
               echo "::warning::Failed to compile translation catalog '$po_file'."
               failed_catalogs=$((failed_catalogs + 1))
             fi
@@ -339,9 +347,9 @@ jobs:
             dotnet restore TopSpeed.Tests/TopSpeed.Tests.csproj
             dotnet build TopSpeed.Tests/TopSpeed.Tests.csproj --configuration Release --framework net10.0-windows --no-restore -p:SkipTranslationCompilation=true
             dotnet test TopSpeed.Tests/TopSpeed.Tests.csproj --configuration Release --framework net10.0-windows --no-build --verbosity normal
-            dotnet build TopSpeed/TopSpeed.csproj --configuration Release --framework net10.0-windows --runtime win-x64 --no-restore -p:SkipTranslationCompilation=true
+            dotnet publish TopSpeed/TopSpeed.csproj --configuration Release --framework net10.0-windows --runtime win-x64 --no-restore -p:SelfContained=true -p:SkipTranslationCompilation=true
 
-            $buildDir = "TopSpeed\bin\Release\net10.0\win-x64"
+            $buildDir = "TopSpeed\bin\Publish"
             $builtExe = Join-Path $buildDir "TopSpeed.exe"
             if (-not (Test-Path -LiteralPath $builtExe)) {
               throw "Expected Windows executable '$builtExe' was not produced by the build."
@@ -366,7 +374,7 @@ jobs:
 
             $zipName = "TopSpeed.Server-${{ matrix.server_tag }}-Release-v-$env:SERVER_VERSION.zip"
             if (Test-Path $zipName) { Remove-Item $zipName -Force }
-            Compress-Archive -Path "TopSpeed.Server\bin\Publish\${{ matrix.publish_dir }}\*" -DestinationPath $zipName -CompressionLevel Optimal
+            Compress-Archive -Path "TopSpeed.Server\bin\Publish\*" -DestinationPath $zipName -CompressionLevel Optimal
           } else {
             throw "Unknown Windows matrix kind '$kind'."
           }

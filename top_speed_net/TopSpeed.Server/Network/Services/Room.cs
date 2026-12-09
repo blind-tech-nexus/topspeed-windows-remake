@@ -49,6 +49,20 @@ namespace TopSpeed.Server.Network
                     else
                         _owner.PacketFail(endPoint, Command.RoomJoinDecision);
                 });
+                registry.Add("room", Command.RoomJoinCancel, (player, payload, endPoint) =>
+                {
+                    if (PacketSerializer.TryReadRoomJoinCancel(payload, out var cancel))
+                        CancelJoin(player, cancel);
+                    else
+                        _owner.PacketFail(endPoint, Command.RoomJoinCancel);
+                });
+                registry.Add("room", Command.RoomPlayerAction, (player, payload, endPoint) =>
+                {
+                    if (PacketSerializer.TryReadRoomPlayerAction(payload, out var action))
+                        ApplyMemberAction(player, action);
+                    else
+                        _owner.PacketFail(endPoint, Command.RoomPlayerAction);
+                });
                 registry.Add("room", Command.RoomSetName, (player, payload, endPoint) =>
                 {
                     if (PacketSerializer.TryReadRoomSetName(payload, out var setName))

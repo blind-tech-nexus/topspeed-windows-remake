@@ -224,6 +224,7 @@ namespace TopSpeed.Core.Settings
         [DataMember(Name = "menuAutoFocus")] public bool? MenuAutoFocus { get; set; }
         [DataMember(Name = "menuWrapNavigation")] public bool? MenuWrapNavigation { get; set; }
         [DataMember(Name = "menuSoundPreset")] public string? MenuSoundPreset { get; set; }
+        [DataMember(Name = "gameWindowTitle")] public string? GameWindowTitle { get; set; }
         [DataMember(Name = "menuNavigatePanning")] public bool? MenuNavigatePanning { get; set; }
         [DataMember(Name = "menuDigitActivation")] public bool? MenuDigitActivation { get; set; }
         [DataMember(Name = "playLogoAtStartup")] public bool? PlayLogoAtStartup { get; set; }

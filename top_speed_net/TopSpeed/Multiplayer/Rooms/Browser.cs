@@ -38,7 +38,8 @@ namespace TopSpeed.Core.Multiplayer
                 return;
 
             // Room host control: the host has to accept before this client is let in.
-            _speech.Speak(LocalizationService.Mark("Waiting for the room host to accept your request."));
+            // The pending dialog keeps the request cancellable until the host answers.
+            ShowJoinPendingDialog(roomId);
         }
 
         private void UpdateRoomBrowserMenu()

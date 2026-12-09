@@ -14,8 +14,15 @@ namespace TopSpeed.Server
 {
     internal static partial class Program
     {
+        // The installer checks these names before replacing files. Keeping the
+        // mutex objects alive for the process lifetime is what makes the check
+        // work.
+        private static readonly List<Mutex?> InstanceMutexes = new List<Mutex?>();
+
         private static int Main(string[] args)
         {
+            InstanceMutexes.Add(CreateInstanceMutex("TopSpeedServerMutex"));
+            InstanceMutexes.Add(CreateInstanceMutex(@"Global\TopSpeedServerMutex"));
             LocalizationBootstrap.Configure("en", LocalizationBootstrap.ServerCatalogGroup);
 
             if (IsHelpRequested(args))
@@ -55,7 +62,7 @@ namespace TopSpeed.Server
                 ConsoleSink.WriteLineFormat(LocalizationService.Mark("Protocol version: {0}"), ProtocolProfile.Current);
             }
 
-            var settingsPath = Path.Combine(AppContext.BaseDirectory, "settings.json");
+            var settingsPath = ServerDataPath.ResolveSettingsPath();
             var store = new ServerSettingsStore(settingsPath);
             var settings = store.LoadOrCreate(logger);
             LocalizationBootstrap.Configure(settings.Language, LocalizationBootstrap.ServerCatalogGroup);
@@ -111,6 +118,25 @@ namespace TopSpeed.Server
             else
                 ConsoleSink.WriteLine(LocalizationService.Mark("Server stopped."));
             return 0;
+        }
+
+        // The installer checks these names before replacing files. Keeping the
+        // mutex objects alive for the process lifetime is what makes the check
+        // work; the system releases them when the process exits.
+        private static Mutex? CreateInstanceMutex(string name)
+        {
+            try
+            {
+                return new Mutex(initiallyOwned: false, name);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return null;
+            }
+            catch (IOException)
+            {
+                return null;
+            }
         }
     }
 }

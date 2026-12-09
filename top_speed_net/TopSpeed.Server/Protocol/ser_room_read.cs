@@ -45,6 +45,32 @@ namespace TopSpeed.Server.Protocol
             return PacketValidation.IsValidRoomJoinDecision(packet);
         }
 
+        public static bool TryReadRoomJoinCancel(byte[] data, out PacketRoomJoinCancel packet)
+        {
+            packet = new PacketRoomJoinCancel();
+            if (data.Length < 2 + 4)
+                return false;
+            var reader = new PacketReader(data);
+            reader.ReadByte();
+            reader.ReadByte();
+            packet.RoomId = reader.ReadUInt32();
+            return PacketValidation.IsValidRoomJoinCancel(packet);
+        }
+
+        public static bool TryReadRoomPlayerAction(byte[] data, out PacketRoomPlayerAction packet)
+        {
+            packet = new PacketRoomPlayerAction();
+            if (data.Length < 2 + 4 + 4 + 1)
+                return false;
+            var reader = new PacketReader(data);
+            reader.ReadByte();
+            reader.ReadByte();
+            packet.RoomId = reader.ReadUInt32();
+            packet.PlayerId = reader.ReadUInt32();
+            packet.Action = (RoomMemberAction)reader.ReadByte();
+            return PacketValidation.IsValidRoomPlayerAction(packet);
+        }
+
         public static bool TryReadRoomSetName(byte[] data, out PacketRoomSetName packet)
         {
             packet = new PacketRoomSetName();
@@ -208,6 +234,7 @@ namespace TopSpeed.Server.Protocol
                 packet.SubjectPlayerNumber = reader.ReadByte();
                 packet.SubjectPlayerState = (PlayerState)reader.ReadByte();
                 packet.SubjectPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
+                packet.ActorPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
                 return PacketValidation.IsValidRoomEvent(packet);
             }
             catch (ArgumentOutOfRangeException)

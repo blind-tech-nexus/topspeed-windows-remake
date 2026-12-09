@@ -27,6 +27,11 @@ namespace TopSpeed.Menu
                     MenuAction.None,
                     onActivate: _settingsActions.ChangeLanguage,
                     hintProvider: HintSelectProvider(LocalizationService.Mark("Choose the language used for menu and spoken interface text."))),
+                new MenuItem(
+                    BuildGameWindowTitleText,
+                    MenuAction.None,
+                    onActivate: _settingsActions.EditGameWindowTitle,
+                    hintProvider: HintSelectProvider(LocalizationService.Mark("Change the title shown in the game window's title bar. The title can be up to 20 characters."))),
                 new CheckBox(LocalizationService.Mark("Include custom tracks in randomization"),
                     () => _settings.RandomCustomTracks,
                     value => _settingsActions.UpdateSetting(() => _settings.RandomCustomTracks = value),
@@ -102,6 +107,13 @@ namespace TopSpeed.Menu
             return LocalizationService.Format(
                 LocalizationService.Mark("Language: {0}"),
                 _settingsActions.GetLanguageName());
+        }
+
+        private string BuildGameWindowTitleText()
+        {
+            return LocalizationService.Format(
+                LocalizationService.Mark("Game Window title: {0}"),
+                _settings.GameWindowTitle);
         }
 
         private MenuItem BuildMenuSoundPresetItem()

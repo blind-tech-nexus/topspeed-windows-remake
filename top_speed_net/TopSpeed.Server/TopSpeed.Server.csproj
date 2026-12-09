@@ -14,12 +14,21 @@
     <SkipTranslationCompilation Condition="'$(SkipTranslationCompilation)' == ''">false</SkipTranslationCompilation>
   </PropertyGroup>
 
+  <!-- Any Windows x64 publish is a production package and must carry its own
+       runtime. This is what keeps the "dotnet is required" failure out of a
+       published folder even if the profile argument is forgotten. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(ServerPublishProfile)' == 'ReleaseWinX64'">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>false</PublishSingleFile>
     <PublishTrimmed>false</PublishTrimmed>
-    <PublishDir>bin/Publish/win-x64/</PublishDir>
+    <PublishDir>bin/Publish/</PublishDir>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(ServerPublishProfile)' == 'ReleaseLinuxX64'">
@@ -95,7 +104,7 @@
 
   <ItemGroup>
     <ServerTranslationPo Include="$(MSBuildThisFileDirectory)..\languages\server\**\messages.po" />
-    <Content Include="..\languages\server\**\*">
+    <Content Include="..\languages\server\**\*" Exclude="..\languages\server\**\*.mo">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <Link>languages\server\%(RecursiveDir)%(Filename)%(Extension)</Link>
@@ -106,16 +115,17 @@
   <Target
     Name="CompileServerTranslations"
     BeforeTargets="Build;Publish"
-    Condition="'@(ServerTranslationPo)' != '' and '$(SkipTranslationCompilation)' != 'true'"
-    Inputs="@(ServerTranslationPo)"
-    Outputs="@(ServerTranslationPo->'%(RootDir)%(Directory)messages.mo')">
+    Condition="'@(ServerTranslationPo)' != '' and '$(SkipTranslationCompilation)' != 'true'">
     <Message Importance="high" Text="Compiling server translations (.po -> .mo)." />
+    <!-- Remove the previous catalog first. msgfmt truncates its output, so a
+         failed run would otherwise leave a corrupted .mo in the output. -->
+    <Delete Files="%(ServerTranslationPo.RootDir)%(ServerTranslationPo.Directory)messages.mo" />
     <Exec
       Command="msgfmt --output-file &quot;%(ServerTranslationPo.RootDir)%(ServerTranslationPo.Directory)messages.mo&quot; &quot;%(ServerTranslationPo.FullPath)&quot;"
       ContinueOnError="WarnAndContinue" />
   </Target>
 
-  <Target Name="CopyServerCompiledTranslationsToOutput" BeforeTargets="Build" DependsOnTargets="CompileServerTranslations" Condition="'$(SkipTranslationCompilation)' != 'true'">
+  <Target Name="CopyServerCompiledTranslationsToOutput" BeforeTargets="Build" DependsOnTargets="CompileServerTranslations">
     <ItemGroup>
       <_CompiledServerMo Include="$(MSBuildThisFileDirectory)..\languages\server\**\messages.mo" />
     </ItemGroup>
@@ -127,7 +137,7 @@
       Condition="'@(_CompiledServerMo)' != ''" />
   </Target>
 
-  <Target Name="CopyServerCompiledTranslationsToPublish" AfterTargets="Publish" Condition="'$(SkipTranslationCompilation)' != 'true' and '$(PublishDir)' != ''">
+  <Target Name="CopyServerCompiledTranslationsToPublish" AfterTargets="Publish" Condition="'$(PublishDir)' != ''">
     <ItemGroup>
       <_CompiledPublishServerMo Include="$(MSBuildThisFileDirectory)..\languages\server\**\messages.mo" />
     </ItemGroup>
@@ -181,5 +191,23 @@
       <_ServerUpdaterPublishedFiles Include="$(_ServerUpdaterPublishStagingPath)\**\*" />
     </ItemGroup>
     <Copy SourceFiles="@(_ServerUpdaterPublishedFiles)" DestinationFiles="@(_ServerUpdaterPublishedFiles->'$(_ServerUpdaterPublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- The server's ordinary build is framework-dependent. Publishing without an
+       explicit runtime/profile used to produce an app that only starts on a
+       machine with the .NET runtime installed ("dotnet is required"). Fail
+       early instead of letting that folder be shipped. -->
+  <Target Name="RequireServerPublishRuntime" BeforeTargets="Publish" Condition="'$(RuntimeIdentifier)' == ''">
+    <Error Text="TopSpeed.Server must be published with -p:ServerPublishProfile=ReleaseWinX64 (or another explicit publish profile) so the output is self-contained." />
+  </Target>
+
+  <Target Name="VerifySelfContainedWindowsServerPublish" AfterTargets="Publish"
+          Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' == 'true'">
+    <Error Condition="!Exists('$(PublishDir)TopSpeed.Server.exe')"
+           Text="The self-contained publish is missing TopSpeed.Server.exe in '$(PublishDir)'." />
+    <Error Condition="!Exists('$(PublishDir)coreclr.dll')"
+           Text="The self-contained publish is missing coreclr.dll. Do not ship bin\\Release output; publish with the ReleaseWinX64 profile." />
+    <Error Condition="!Exists('$(PublishDir)hostfxr.dll')"
+           Text="The self-contained publish is missing hostfxr.dll. The target machine would require the .NET runtime." />
   </Target>
 </Project>

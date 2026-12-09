@@ -92,6 +92,7 @@ namespace TopSpeed.Core.Settings
                     MenuAutoFocus = settings.MenuAutoFocus,
                     MenuWrapNavigation = settings.MenuWrapNavigation,
                     MenuSoundPreset = settings.MenuSoundPreset,
+                    GameWindowTitle = settings.GameWindowTitle,
                     MenuNavigatePanning = settings.MenuNavigatePanning,
                     MenuDigitActivation = settings.MenuDigitActivation,
                     PlayLogoAtStartup = settings.PlayLogoAtStartup,

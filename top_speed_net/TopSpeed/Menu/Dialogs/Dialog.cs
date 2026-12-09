@@ -97,6 +97,18 @@ namespace TopSpeed.Menu
             Complete(_activeDialog, _activeDialog.CloseResultId, null);
         }
 
+        // Closes this dialog only when it is still the one on screen. Used to
+        // dismiss a request dialog that a server event made obsolete without
+        // disturbing an unrelated dialog the player opened since.
+        public bool CloseIfActive(Dialog dialog)
+        {
+            if (dialog == null || !ReferenceEquals(_activeDialog, dialog))
+                return false;
+
+            Complete(dialog, dialog.CloseResultId, null);
+            return true;
+        }
+
         public void Show(Dialog dialog)
         {
             if (dialog == null)

@@ -1,0 +1,101 @@
+Top Speed production publish commands (Windows x64)
+==================================================
+
+Why the server previously asked for "dotnet":
+- The server's ordinary build is framework-dependent (SelfContained=false).
+- `dotnet build` and `dotnet publish` without a server publish profile produce
+  an app that needs the .NET 10 runtime installed on the target machine.
+- Only a publish with a runtime identifier and SelfContained=true contains
+  hostfxr.dll / coreclr.dll and can run on a machine without .NET.
+
+These commands produce exactly two deployable folders:
+  top_speed_net\TopSpeed\bin\Publish            (game, self-contained)
+  top_speed_net\TopSpeed.Server\bin\Publish     (server, self-contained)
+
+Run every command from the top_speed_net directory. The projects now fail the
+publish if a Windows x64 self-contained output is missing, so this failure
+cannot silently ship again.
+
+-------------------------------------------------------------------------------
+1. Clean previous publish output
+-------------------------------------------------------------------------------
+Close the game and server first so no file is locked.
+Set-Location 'E:\top_speed\top_speed_net'
+Remove-Item -LiteralPath 'TopSpeed\bin\Publish' -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath 'TopSpeed.Server\bin\Publish' -Recurse -Force -ErrorAction SilentlyContinue
+
+-------------------------------------------------------------------------------
+2. Restore
+-------------------------------------------------------------------------------
+dotnet restore TopSpeed\TopSpeed.csproj -p:RuntimeIdentifier=win-x64
+dotnet restore TopSpeed.Server\TopSpeed.Server.csproj -p:ServerPublishProfile=ReleaseWinX64
+
+-------------------------------------------------------------------------------
+3. Optional quality gate (builds and runs all 655 tests)
+-------------------------------------------------------------------------------
+dotnet build TopSpeed.sln -c Debug
+dotnet test TopSpeed.Tests\TopSpeed.Tests.csproj -c Debug --no-build
+
+-------------------------------------------------------------------------------
+4. Publish the game (all game files go to TopSpeed\bin\Publish)
+-------------------------------------------------------------------------------
+dotnet publish TopSpeed\TopSpeed.csproj `
+  -c Release `
+  -f net10.0-windows `
+  -r win-x64 `
+  -p:SelfContained=true `
+  --no-restore
+
+-------------------------------------------------------------------------------
+5. Publish the server (all server files go to TopSpeed.Server\bin\Publish)
+-------------------------------------------------------------------------------
+dotnet publish TopSpeed.Server\TopSpeed.Server.csproj `
+  -c Release `
+  -p:ServerPublishProfile=ReleaseWinX64 `
+  -p:SelfContained=true `
+  --no-restore
+
+-------------------------------------------------------------------------------
+6. Verify self-contained output (must all exist)
+-------------------------------------------------------------------------------
+Test-Path 'TopSpeed\bin\Publish\TopSpeed.exe'
+Test-Path 'TopSpeed\bin\Publish\coreclr.dll'
+Test-Path 'TopSpeed\bin\Publish\hostfxr.dll'
+Test-Path 'TopSpeed\bin\Publish\Sounds'
+Test-Path 'TopSpeed\bin\Publish\Tracks'
+Test-Path 'TopSpeed\bin\Publish\Vehicles'
+Test-Path 'TopSpeed\bin\Publish\languages\client\cs\messages.mo'
+Test-Path 'TopSpeed.Server\bin\Publish\TopSpeed.Server.exe'
+Test-Path 'TopSpeed.Server\bin\Publish\coreclr.dll'
+Test-Path 'TopSpeed.Server\bin\Publish\hostfxr.dll'
+Test-Path 'TopSpeed.Server\bin\Publish\languages\server\pt-BR\messages.mo'
+
+If any of these are false, do NOT copy the folder; the publish is incomplete.
+
+-------------------------------------------------------------------------------
+7. Build the installer (optional, requires Inno Setup 6.3+)
+-------------------------------------------------------------------------------
+iscc /DSourceWin64="E:\top_speed\top_speed_net\TopSpeed\bin\Publish" `
+     /DSourceServer="E:\top_speed\top_speed_net\TopSpeed.Server\bin\Publish" `
+     E:\top_speed\installer\topspeed.iss
+
+If iscc is not on PATH, use the full path, for example:
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" E:\top_speed\installer\topspeed.iss
+
+The installer defaults already point at those two Publish folders, so the
+following also works:
+iscc E:\top_speed\installer\topspeed.iss
+
+-------------------------------------------------------------------------------
+Rules to avoid this bug in the future
+-------------------------------------------------------------------------------
+- Ship TopSpeed\bin\Publish, never TopSpeed\bin\Debug, TopSpeed\bin\Release,
+  or any obj folder.
+- Ship TopSpeed.Server\bin\Publish, never TopSpeed.Server\bin\Debug or
+  TopSpeed.Server\bin\Release.
+- Always pass -p:ServerPublishProfile=... when publishing the server.
+- Always pass -f net10.0-windows -r win-x64 when publishing the game.
+- If you add a new Windows server profile, keep SelfContained=true and make
+  sure the output directory is Publish, not a build directory.
+- The projects verify coreclr.dll and hostfxr.dll after a Windows x64 publish
+  and fail the command if either is missing.

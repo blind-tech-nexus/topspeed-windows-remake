@@ -37,6 +37,7 @@ namespace TopSpeed.Game
         IReadOnlyList<SpeechVoiceInfo> IMenuSettingsActions.GetSpeechVoices() => _speech.AvailableVoices;
         SpeechCapabilities IMenuSettingsActions.GetSpeechCapabilities() => _speech.ScreenReaderCapabilities;
         void IMenuSettingsActions.ChangeLanguage() => ChangeLanguage();
+        void IMenuSettingsActions.EditGameWindowTitle() => EditGameWindowTitle();
         void IMenuSettingsActions.ShowRestoreDefaultsDialog() => ShowRestoreDefaultsDialog();
         void IMenuSettingsActions.RestoreDefaults() => RestoreDefaults();
         void IMenuSettingsActions.RecalibrateScreenReaderRate() => StartCalibrationSequence("options_speech");

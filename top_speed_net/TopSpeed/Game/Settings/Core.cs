@@ -34,6 +34,7 @@ namespace TopSpeed.Game
             _menuRegistry.RefreshGeneralSettingsMenu();
             ApplyUpdateProxySettings();
             ApplyAudioSettings();
+            ApplyGameWindowTitle();
             SaveSettings();
             _speech.Speak(LocalizationService.Mark("Defaults restored."));
         }

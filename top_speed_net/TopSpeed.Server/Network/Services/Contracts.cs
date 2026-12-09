@@ -36,8 +36,11 @@ namespace TopSpeed.Server.Network
         bool TryGetHosted(PlayerConnection player, out GameRoom room);
         void HandleStateRequest(PlayerConnection player);
         void JoinPlayer(PlayerConnection player, GameRoom room);
-        void Leave(PlayerConnection player, bool notify);
-        void CancelPendingJoins(uint playerId);
+        void Leave(PlayerConnection player, bool notify,
+            RoomEventKind leaveKind = RoomEventKind.ParticipantLeft,
+            string actorName = "",
+            string? announcement = null);
+        void CancelPendingJoins(uint playerId, uint exceptRoomId = 0);
         void ExpireJoinRequests();
         void SetTrackData(GameRoom room, string trackName);
         bool SetTrackData(GameRoom room, TrackPackageRef track);
@@ -70,7 +73,7 @@ namespace TopSpeed.Server.Network
         void SendRoomGet(PlayerConnection player, GameRoom? room);
         void BroadcastRoomState(GameRoom room);
         void RoomLifecycle(GameRoom room, RoomEventKind kind);
-        void RoomParticipant(GameRoom room, RoomEventKind kind, uint playerId, byte playerNumber, PlayerState state, string name);
+        void RoomParticipant(GameRoom room, RoomEventKind kind, uint playerId, byte playerNumber, PlayerState state, string name, string actorName = "");
         void ReplayRoomEventsTo(PlayerConnection player, GameRoom room, uint afterSequence);
         void ToRoom(GameRoom room, byte[] payload, PacketStream stream);
         void ToRoom(GameRoom room, byte[] payload, PacketStream stream, PacketDeliveryKind delivery);
@@ -78,6 +81,8 @@ namespace TopSpeed.Server.Network
         void ToRoomExcept(GameRoom room, uint exceptPlayerId, byte[] payload, PacketStream stream, PacketDeliveryKind delivery);
         void ToAllExcept(uint exceptPlayerId, byte[] payload, PacketStream stream);
         void ToAllExcept(uint exceptPlayerId, byte[] payload, PacketStream stream, PacketDeliveryKind delivery);
+        void ToAll(byte[] payload, PacketStream stream);
+        void ToHost(GameRoom room, byte[] payload, PacketStream stream);
         void ToPlayer(PlayerConnection player, byte[] payload, PacketStream stream);
         void ToPlayer(PlayerConnection player, byte[] payload, PacketStream stream, PacketDeliveryKind delivery);
         void ProtocolToRoom(GameRoom room, string text);

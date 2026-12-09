@@ -54,6 +54,16 @@ namespace TopSpeed.Network
             return _sender.TrySend(ClientPacketSerializer.WriteRoomJoinDecision(roomId, playerId, accept), PacketStream.Room);
         }
 
+        public bool SendRoomJoinCancel(uint roomId)
+        {
+            return _sender.TrySend(ClientPacketSerializer.WriteRoomJoinCancel(roomId), PacketStream.Room);
+        }
+
+        public bool SendRoomPlayerAction(uint roomId, uint playerId, RoomMemberAction action)
+        {
+            return _sender.TrySend(ClientPacketSerializer.WriteRoomPlayerAction(roomId, playerId, action), PacketStream.Room);
+        }
+
         public bool SendRoomSetName(string roomName)
         {
             return _sender.TrySend(ClientPacketSerializer.WriteRoomSetName(roomName), PacketStream.Room);

@@ -13,6 +13,7 @@ namespace TopSpeed.Game
             {
                 _reg.Add("room", Command.PlayerJoined, HandlePlayerJoined);
                 _reg.Add("room", Command.RoomJoinRequest, HandleRoomJoinRequest);
+                _reg.Add("room", Command.RoomJoinCancelled, HandleRoomJoinCancelled);
                 _reg.Add("room", Command.LoadCustomTrack, HandleLoadCustomTrack);
                 _reg.Add("room", Command.TrackPackageUploadResult, HandleTrackPackageUploadResult);
                 _reg.Add("room", Command.TrackPackageCatalog, HandleTrackPackageCatalog);
@@ -44,6 +45,13 @@ namespace TopSpeed.Game
             {
                 if (ClientPacketSerializer.TryReadRoomJoinRequest(packet.Payload, out var request))
                     _owner._multiplayerCoordinator.HandleRoomJoinRequest(request);
+                return true;
+            }
+
+            private bool HandleRoomJoinCancelled(IncomingPacket packet)
+            {
+                if (ClientPacketSerializer.TryReadRoomJoinCancelled(packet.Payload, out var cancelled))
+                    _owner._multiplayerCoordinator.HandleRoomJoinCancelled(cancelled);
                 return true;
             }
 

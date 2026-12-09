@@ -11,6 +11,13 @@ namespace TopSpeed.Core.Multiplayer
         // They are queued so one prompt never replaces another unseen.
         private readonly Queue<PacketRoomJoinRequest> _joinRequestQueue = new Queue<PacketRoomJoinRequest>();
         private bool _joinRequestPromptOpen;
+        private PacketRoomJoinRequest? _activeJoinRequest;
+        private Question? _activeJoinRequestQuestion;
+
+        // Shown to the requester while the host decides. Cancelling it withdraws
+        // the request and tells the host to dismiss the matching prompt.
+        private Dialog? _joinPendingDialog;
+        private bool _closeJoinPendingSilently;
 
         // Room host control: the server asks the host to accept or decline every join request.
         internal void HandleRoomJoinRequestCore(PacketRoomJoinRequest request)
@@ -26,6 +33,60 @@ namespace TopSpeed.Core.Multiplayer
             ShowNextJoinRequest();
         }
 
+        // The server tells the host when a requester withdrew the request (or the
+        // request expired), so the prompt is dismissed instead of being answered
+        // for a player who is already gone.
+        internal void HandleRoomJoinCancelledCore(PacketRoomJoinCancelled cancelled)
+        {
+            if (cancelled == null || cancelled.RoomId == 0)
+                return;
+
+            var removedFromQueue = RemoveQueuedJoinRequest(cancelled.PlayerId);
+            var wasActive = _activeJoinRequest != null && _activeJoinRequest.PlayerId == cancelled.PlayerId;
+            if (wasActive)
+            {
+                var question = _activeJoinRequestQuestion;
+                _activeJoinRequest = null;
+                _activeJoinRequestQuestion = null;
+                if (question != null)
+                    _questions.CloseIfActive(question);
+            }
+
+            if (!removedFromQueue && !wasActive)
+                return;
+
+            var playerName = string.IsNullOrWhiteSpace(cancelled.PlayerName)
+                ? LocalizationService.Format(LocalizationService.Mark("Player {0}"), cancelled.PlayerId)
+                : cancelled.PlayerName;
+            _speech.Speak(LocalizationService.Format(
+                LocalizationService.Mark("{0} cancelled the request."),
+                playerName));
+        }
+
+        private bool RemoveQueuedJoinRequest(uint playerId)
+        {
+            if (_joinRequestQueue.Count == 0)
+                return false;
+
+            var kept = new List<PacketRoomJoinRequest>(_joinRequestQueue.Count);
+            var removed = false;
+            while (_joinRequestQueue.Count > 0)
+            {
+                var request = _joinRequestQueue.Dequeue();
+                if (request.PlayerId == playerId)
+                {
+                    removed = true;
+                    continue;
+                }
+
+                kept.Add(request);
+            }
+
+            for (var i = 0; i < kept.Count; i++)
+                _joinRequestQueue.Enqueue(kept[i]);
+            return removed;
+        }
+
         private void ShowNextJoinRequest()
         {
             if (_joinRequestPromptOpen || _joinRequestQueue.Count == 0)
@@ -34,7 +95,9 @@ namespace TopSpeed.Core.Multiplayer
             var request = _joinRequestQueue.Dequeue();
             var playerName = ResolveRequestPlayerName(request);
             _joinRequestPromptOpen = true;
-            _questions.Show(new Question(
+            _activeJoinRequest = request;
+            Question? question = null;
+            question = new Question(
                 LocalizationService.Format(
                     LocalizationService.Mark("{0} wants to join your room."),
                     playerName),
@@ -43,6 +106,12 @@ namespace TopSpeed.Core.Multiplayer
                 result =>
                 {
                     _joinRequestPromptOpen = false;
+                    if (ReferenceEquals(_activeJoinRequestQuestion, question))
+                    {
+                        _activeJoinRequest = null;
+                        _activeJoinRequestQuestion = null;
+                    }
+
                     if (result == QuestionId.Yes)
                         AnswerRoomJoinRequest(request, playerName, accepted: true);
                     else if (result == QuestionId.No)
@@ -52,7 +121,9 @@ namespace TopSpeed.Core.Multiplayer
                     ShowNextJoinRequest();
                 },
                 new QuestionButton(QuestionId.Yes, LocalizationService.Mark("Accept")),
-                new QuestionButton(QuestionId.No, LocalizationService.Mark("Decline"))));
+                new QuestionButton(QuestionId.No, LocalizationService.Mark("Decline")));
+            _activeJoinRequestQuestion = question;
+            _questions.Show(question);
         }
 
         private static string ResolveRequestPlayerName(PacketRoomJoinRequest request)
@@ -80,16 +151,77 @@ namespace TopSpeed.Core.Multiplayer
 
         // Drops anything still queued or on screen when the connection ends, so a later session does
         // not inherit prompts for a room that no longer exists.
-        private void ResetJoinRequests()
+        private void ResetJoinRequests(bool closePendingDialog = true)
         {
             _joinRequestQueue.Clear();
             _joinRequestPromptOpen = false;
+            _activeJoinRequest = null;
+            var question = _activeJoinRequestQuestion;
+            _activeJoinRequestQuestion = null;
+            if (question != null)
+                _questions.CloseIfActive(question);
+
+            if (closePendingDialog)
+                CloseJoinPendingDialog();
+        }
+
+        // Shown while waiting for the host's decision. Escape and the Cancel
+        // button both withdraw the request instead of leaving the player stuck.
+        private void ShowJoinPendingDialog(uint roomId)
+        {
+            CloseJoinPendingDialog();
+            Dialog? dialog = null;
+            dialog = new Dialog(
+                LocalizationService.Mark("Join request pending"),
+                null,
+                QuestionId.Cancel,
+                new[] { new DialogItem(LocalizationService.Mark("Please wait, the request is pending.")) },
+                result => HandleJoinPendingDialogClosed(dialog!, roomId),
+                new DialogButton(QuestionId.Cancel, LocalizationService.Mark("Cancel"), null, DialogButtonFlags.Default));
+            _joinPendingDialog = dialog;
+            _dialogs.Show(dialog);
+        }
+
+        private void HandleJoinPendingDialogClosed(Dialog dialog, uint roomId)
+        {
+            if (!ReferenceEquals(_joinPendingDialog, dialog))
+                return;
+
+            _joinPendingDialog = null;
+            var silent = _closeJoinPendingSilently;
+            _closeJoinPendingSilently = false;
+            if (silent)
+                return;
+
+            var session = SessionOrNull();
+            if (session != null)
+                TrySend(session.SendRoomJoinCancel(roomId), LocalizationService.Mark("join request cancellation"));
+            _speech.Speak(LocalizationService.Mark("Join request cancelled."));
+        }
+
+        // Dismisses the pending dialog without withdrawing the request. Used when
+        // the host accepted, declined, or the request otherwise ended.
+        private void CloseJoinPendingDialog()
+        {
+            var dialog = _joinPendingDialog;
+            if (dialog == null)
+                return;
+
+            _closeJoinPendingSilently = true;
+            _dialogs.CloseIfActive(dialog);
+            if (ReferenceEquals(_joinPendingDialog, dialog))
+            {
+                _joinPendingDialog = null;
+                _closeJoinPendingSilently = false;
+            }
         }
 
         // Shown to a requester whose join was declined: the answer arrives as a dialog with an OK
         // button instead of a line that scrolls past.
         private void ShowJoinDeclinedDialog(string text)
         {
+            CloseJoinPendingDialog();
+
             var message = string.IsNullOrWhiteSpace(text)
                 ? LocalizationService.Mark("The room host didn't accept you.")
                 : text;

@@ -36,7 +36,7 @@ namespace TopSpeed.Protocol
 
         public static bool IsValidRoomEventKind(RoomEventKind kind)
         {
-            return kind >= RoomEventKind.None && kind <= RoomEventKind.RoomNameChanged;
+            return kind >= RoomEventKind.None && kind <= RoomEventKind.ParticipantBanned;
         }
 
         public static bool IsValidRoomRaceControlAction(RoomRaceControlAction action)
@@ -80,6 +80,27 @@ namespace TopSpeed.Protocol
             return packet != null
                 && packet.RoomName != null
                 && packet.RoomName.Length <= ProtocolConstants.MaxRoomNameLength;
+        }
+
+        public static bool IsValidRoomJoinCancel(PacketRoomJoinCancel packet)
+        {
+            return packet != null && IsValidRoomId(packet.RoomId);
+        }
+
+        public static bool IsValidRoomJoinCancelled(PacketRoomJoinCancelled packet)
+        {
+            return packet != null
+                && IsValidRoomId(packet.RoomId)
+                && IsValidPlayerId(packet.PlayerId);
+        }
+
+        public static bool IsValidRoomPlayerAction(PacketRoomPlayerAction packet)
+        {
+            return packet != null
+                && IsValidRoomId(packet.RoomId)
+                && IsValidPlayerId(packet.PlayerId)
+                && packet.Action >= RoomMemberAction.MakeAdmin
+                && packet.Action <= RoomMemberAction.Ban;
         }
 
         public static bool IsValidRoomGetRequest(PacketRoomGetRequest packet)

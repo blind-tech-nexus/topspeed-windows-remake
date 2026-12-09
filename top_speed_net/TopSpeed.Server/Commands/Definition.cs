@@ -4,9 +4,14 @@ namespace TopSpeed.Server.Commands
 {
     internal sealed class CommandDefinition
     {
-        private readonly Action _execute;
+        private readonly Action<string> _execute;
 
         public CommandDefinition(string name, string description, Action execute)
+            : this(name, description, _ => execute())
+        {
+        }
+
+        public CommandDefinition(string name, string description, Action<string> execute)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Command name is required.", nameof(name));
@@ -21,9 +26,9 @@ namespace TopSpeed.Server.Commands
         public string Name { get; }
         public string Description { get; }
 
-        public void Execute()
+        public void Execute(string arguments)
         {
-            _execute();
+            _execute(arguments ?? string.Empty);
         }
     }
 }

@@ -12,10 +12,11 @@ namespace TopSpeed.Menu
         {
             var items = new List<MenuItem>();
 
-            for (var i = 0; i < VehicleCatalog.VehicleCount; i++)
+            var order = VehicleCatalogOrdering.IndicesFastestFirst();
+            for (var i = 0; i < order.Count; i++)
             {
-                var index = i;
-                var name = VehicleCatalog.Vehicles[i].Name;
+                var index = order[i];
+                var name = VehicleCatalogOrdering.BuildDisplayName(index);
                 items.Add(new MenuItem(name, MenuAction.None, onActivate: () => CompleteVehicleSelection(mode, () => _selection.SelectVehicle(index))));
             }
 

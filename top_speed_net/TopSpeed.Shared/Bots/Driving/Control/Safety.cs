@@ -10,7 +10,7 @@ namespace TopSpeed.Bots
     /// </summary>
     internal static class BotSafety
     {
-        private const float LateralMarginM = 0.35f;
+        private const float LateralMarginM = 0.8f;
         private const float OffRoadHorizonSeconds = 0.8f;
         private const float OffRoadTrigger = 1.05f;
 

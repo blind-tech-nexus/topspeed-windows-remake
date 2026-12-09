@@ -12,7 +12,7 @@ namespace TopSpeed.Bots
     {
         private const float HorizonSeconds = 3.0f;
         private const int PredictionSteps = 6;
-        private const float LateralMarginM = 0.60f;
+        private const float LateralMarginM = 1.4f;
         private const float LongitudinalMarginM = 2.5f;
 
         private const float CollisionWeight = 22f;
@@ -56,10 +56,14 @@ namespace TopSpeed.Bots
             var egoHalfWidth = input.WidthM * 0.5f;
             var egoHalfLength = input.LengthM * 0.5f;
 
-            // How long a lane change to this candidate would take.
+            // How long a lane change to this candidate would take. It can be several
+            // seconds at low speed, so the prediction horizon must cover the whole
+            // maneuver; a fixed 3 second window would start avoiding a stopped car
+            // too late for the car to actually get around it.
             var maxLateralMps = Math.Max(0.6f, egoSpeedMps * BotCornerLimit.MaxDriftRatio(input.SpeedKph, input.Capabilities.HighSpeedStability) * 0.6f);
             var shift = Math.Abs(candidateOffset - currentOffset);
-            var moveSeconds = BotMath.Clamp(shift / maxLateralMps, 0.25f, 2.0f);
+            var moveSeconds = BotMath.Clamp(shift / maxLateralMps, 0.25f, 8.0f);
+            var horizonSeconds = Math.Max(HorizonSeconds, moveSeconds + 1.0f);
 
             var collision = 0f;
             var leaderGap = float.PositiveInfinity;
@@ -87,7 +91,7 @@ namespace TopSpeed.Bots
 
                 for (var s = 1; s <= PredictionSteps; s++)
                 {
-                    var t = HorizonSeconds * s / PredictionSteps;
+                    var t = horizonSeconds * s / PredictionSteps;
                     var egoAt = currentOffset + ((candidateOffset - currentOffset) * Math.Min(1f, t / moveSeconds));
                     var otherAt = otherOffset + (otherLaneChangeMps * t);
                     var dy = dy0 + ((otherSpeedMps - egoSpeedMps) * t);
@@ -100,7 +104,7 @@ namespace TopSpeed.Bots
                         continue;
 
                     // Sooner conflicts hurt more than distant ones.
-                    var urgency = 1f - (t / (HorizonSeconds + 1f));
+                    var urgency = 1f - (t / (horizonSeconds + 1f));
                     collision += CollisionWeight * overlapX * overlapY * urgency * yield / PredictionSteps;
                 }
 

@@ -13,7 +13,7 @@ namespace TopSpeed.Core.Multiplayer
             {
                 new MenuItem(LocalizationService.Mark("Create a new game room"), MenuAction.None, onActivate: OpenCreateRoomMenu),
                 new MenuItem(LocalizationService.Mark("Join an existing game"), MenuAction.None, onActivate: OpenRoomBrowser),
-                new MenuItem(LocalizationService.Mark("Who is online"), MenuAction.None, onActivate: OpenOnlinePlayersMenu),
+                new MenuItem(LocalizationService.Mark("View Players"), MenuAction.None, onActivate: OpenOnlinePlayersMenu),
                 new MenuItem(LocalizationService.Mark("Options"), MenuAction.None, nextMenuId: "options_main"),
                 new MenuItem(LocalizationService.Mark("Disconnect from server"), MenuAction.None, flags: MenuItemFlags.Close)
             };
@@ -40,7 +40,7 @@ namespace TopSpeed.Core.Multiplayer
             if (_state.Rooms.CurrentRoom.IsHost && _state.Rooms.CurrentRoom.RoomType == GameRoomType.BotsRace)
                 items.Add(new MenuItem(LocalizationService.Mark("Remove a bot"), MenuAction.None, onActivate: RemoveLastBotFromRoom));
             items.Add(new MenuItem(LocalizationService.Mark("View game rules"), MenuAction.None, onActivate: AnnounceCurrentRoomGameRules));
-            items.Add(new MenuItem(LocalizationService.Mark("Who is currently present in this game room"), MenuAction.None, onActivate: OpenRoomPlayersMenu));
+            items.Add(new MenuItem(LocalizationService.Mark("View Players"), MenuAction.None, onActivate: OpenRoomPlayersMenu));
             items.Add(new MenuItem(LocalizationService.Mark("Leave this game room"), MenuAction.None, flags: MenuItemFlags.Close));
             _menu.UpdateItems(MultiplayerMenuKeys.RoomControls, items);
         }

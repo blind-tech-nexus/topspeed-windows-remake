@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using TopSpeed.Localization;
 using TopSpeed.Protocol;
@@ -49,6 +50,9 @@ namespace TopSpeed.Server.Commands
                 new CommandDefinition("help", LocalizationService.Mark("Show available server commands."), ExecuteHelp),
                 new CommandDefinition("options", LocalizationService.Mark("Open server options menu."), ExecuteOptions),
                 new CommandDefinition("players", LocalizationService.Mark("List connected players and protocol versions."), ExecutePlayers),
+                new CommandDefinition("rooms", LocalizationService.Mark("List game rooms, their state, and their members."), ExecuteRooms),
+                new CommandDefinition("kick", LocalizationService.Mark("Disconnect a player by call sign, id, or listed number: kick <player>."), ExecuteKick),
+                new CommandDefinition("broadcast", LocalizationService.Mark("Send a chat message to every connected player: broadcast <message>."), ExecuteBroadcast),
                 new CommandDefinition("version", LocalizationService.Mark("Display server and protocol versions."), ExecuteVersion),
                 new CommandDefinition("update", LocalizationService.Mark("Manually check for server updates."), ExecuteUpdate),
                 new CommandDefinition("shutdown", LocalizationService.Mark("Shutdown the server."), ExecuteShutdown)
@@ -106,7 +110,7 @@ namespace TopSpeed.Server.Commands
 
                 try
                 {
-                    command.Execute();
+                    command.Execute(ParseCommandArguments(input));
                 }
                 catch (Exception ex)
                 {
@@ -140,6 +144,82 @@ namespace TopSpeed.Server.Commands
                 var player = players[i];
                 ConsoleSink.WriteLineFormat(LocalizationService.Mark("{0}, using protocol version {1}"), player.Name, player.ProtocolVersion);
             }
+        }
+
+        private void ExecuteRooms()
+        {
+            var rooms = _server.GetRoomSnapshots();
+            if (rooms.Length == 0)
+            {
+                ConsoleSink.WriteLine(LocalizationService.Mark("No game rooms are currently open."));
+                return;
+            }
+
+            ConsoleSink.WriteLineFormat(LocalizationService.Mark("{0} game rooms are open:"), rooms.Length);
+            for (var i = 0; i < rooms.Length; i++)
+            {
+                var room = rooms[i];
+                ConsoleSink.WriteLineFormat(
+                    LocalizationService.Mark("Room {0} \"{1}\", {2}, {3} of {4} players."),
+                    room.RoomId,
+                    room.Name,
+                    FormatRoomState(room.RaceState),
+                    room.Players.Length,
+                    room.PlayersToStart);
+
+                if (room.Players.Length == 0)
+                    continue;
+
+                var members = string.Join(
+                    ", ",
+                    room.Players.Select(player => player.IsHost
+                        ? LocalizationService.Format(LocalizationService.Mark("{0}, host"), player.Name)
+                        : player.Name));
+                ConsoleSink.WriteLineFormat(LocalizationService.Mark("Players: {0}"), members);
+            }
+        }
+
+        private void ExecuteKick(string arguments)
+        {
+            var query = (arguments ?? string.Empty).Trim();
+            if (query.Length == 0)
+            {
+                ConsoleSink.WriteLine(LocalizationService.Mark("Usage: kick <player name, id, or number>"));
+                return;
+            }
+
+            if (_server.KickPlayer(query, out var name))
+            {
+                ConsoleSink.WriteLineFormat(LocalizationService.Mark("Kicked {0} from the server."), name);
+                return;
+            }
+
+            ConsoleSink.WriteLineFormat(LocalizationService.Mark("No connected player matches \"{0}\"."), query);
+        }
+
+        private void ExecuteBroadcast(string arguments)
+        {
+            var message = (arguments ?? string.Empty).Trim();
+            if (message.Length == 0)
+            {
+                ConsoleSink.WriteLine(LocalizationService.Mark("Usage: broadcast <message>"));
+                return;
+            }
+
+            var recipients = _server.BroadcastToAll(message);
+            ConsoleSink.WriteLineFormat(LocalizationService.Mark("Broadcast sent to {0} players."), recipients);
+        }
+
+        private static string FormatRoomState(TopSpeed.Protocol.RoomRaceState state)
+        {
+            return state switch
+            {
+                TopSpeed.Protocol.RoomRaceState.Racing => LocalizationService.Translate(LocalizationService.Mark("racing")),
+                TopSpeed.Protocol.RoomRaceState.Preparing => LocalizationService.Translate(LocalizationService.Mark("preparing")),
+                TopSpeed.Protocol.RoomRaceState.Completed => LocalizationService.Translate(LocalizationService.Mark("completed")),
+                TopSpeed.Protocol.RoomRaceState.Aborted => LocalizationService.Translate(LocalizationService.Mark("aborted")),
+                _ => LocalizationService.Translate(LocalizationService.Mark("in lobby"))
+            };
         }
 
         private void ExecuteShutdown()
@@ -494,6 +574,14 @@ namespace TopSpeed.Server.Commands
             if (index < 0)
                 return input.Trim();
             return input.Substring(0, index).Trim();
+        }
+
+        private static string ParseCommandArguments(string input)
+        {
+            var index = input.IndexOf(' ');
+            if (index < 0)
+                return string.Empty;
+            return input.Substring(index + 1).Trim();
         }
 
         private static string FormatMotd(string motd)

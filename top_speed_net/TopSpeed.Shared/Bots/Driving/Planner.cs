@@ -198,7 +198,10 @@ namespace TopSpeed.Bots
                     continue;
 
                 var otherOffset = other.PositionX - BotRoadGeometry.CenterAt(in input, dy);
-                var requiredX = egoHalfWidth + (other.WidthM * 0.5f) + 0.45f;
+                // Keep treating a slower car as a leader until the pass has real lateral
+                // clearance. Using the bare body width here lets the bot accelerate as soon as
+                // it twitches off the centre line, before it is actually past the car.
+                var requiredX = egoHalfWidth + (other.WidthM * 0.5f) + 1.4f;
                 if (Math.Abs(otherOffset - egoOffset) >= requiredX)
                     continue;
 

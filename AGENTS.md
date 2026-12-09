@@ -127,7 +127,7 @@ dotnet publish top_speed_net/TopSpeed.Server/TopSpeed.Server.csproj \
     -c Release -p:ServerPublishProfile=ReleaseWinX64
 ```
 
-Supported `ServerPublishProfile` values (defined in `TopSpeed.Server.csproj`): `ReleaseWinX64`, `ReleaseLinuxX64`, `ReleaseLinuxArm64`, `ReleaseLinuxArm32`, `ReleaseLinuxMuslX64`, `ReleaseLinuxMuslArm64`, `ReleaseLinuxX86FrameworkDependent`, `ReleaseMacX64`, `ReleaseMacArm64`. Output goes to `TopSpeed.Server/bin/Publish/<rid>/`.
+Supported `ServerPublishProfile` values (defined in `TopSpeed.Server.csproj`): `ReleaseWinX64`, `ReleaseLinuxX64`, `ReleaseLinuxArm64`, `ReleaseLinuxArm32`, `ReleaseLinuxMuslX64`, `ReleaseLinuxMuslArm64`, `ReleaseLinuxX86FrameworkDependent`, `ReleaseMacX64`, `ReleaseMacArm64`. Windows x64 output goes to `TopSpeed.Server/bin/Publish/`; the other profiles publish under `TopSpeed.Server/bin/Publish/<rid>/`. Every profile is self-contained except `ReleaseLinuxX86FrameworkDependent`, and the project fails the publish if a Windows x64 output is missing its bundled runtime.
 
 ### Publish — desktop client
 
@@ -139,6 +139,8 @@ dotnet publish top_speed_net/TopSpeed/TopSpeed.csproj -c Release -f net10.0     
 # macOS (arm64)
 dotnet publish top_speed_net/TopSpeed/TopSpeed.csproj -c Release -f net10.0          -r osx-arm64 -p:UseNativeAotUpdater=true
 ```
+
+The Windows publish is self-contained and lands in `TopSpeed/bin/Publish/` (the whole folder is the game package). Linux and macOS publish under `TopSpeed/bin/Publish/<rid>/`. A publish that would require the .NET runtime on the target machine fails instead of producing an incomplete package.
 
 `-p:UseTrimmedUpdater=true` and `-p:UseNativeAotUpdater=true` toggle which updater build is shipped with the client; release scripts in `top_speed_net/scripts/build/` document the per-platform combinations.
 

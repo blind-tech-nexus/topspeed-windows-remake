@@ -27,6 +27,8 @@ namespace TopSpeed.Core.Multiplayer
                 case RoomEventKind.RoomNameChanged:
                 case RoomEventKind.ParticipantJoined:
                 case RoomEventKind.ParticipantLeft:
+                case RoomEventKind.ParticipantRemoved:
+                case RoomEventKind.ParticipantBanned:
                 case RoomEventKind.BotAdded:
                 case RoomEventKind.BotRemoved:
                 case RoomEventKind.PlayersToStartChanged:
@@ -114,6 +116,8 @@ namespace TopSpeed.Core.Multiplayer
                     break;
 
                 case RoomEventKind.ParticipantLeft:
+                case RoomEventKind.ParticipantRemoved:
+                case RoomEventKind.ParticipantBanned:
                 case RoomEventKind.BotRemoved:
                     RemoveCurrentRoomParticipant(roomEvent.SubjectPlayerId);
                     break;

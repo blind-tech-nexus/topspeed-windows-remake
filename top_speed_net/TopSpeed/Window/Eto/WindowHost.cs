@@ -148,6 +148,12 @@ namespace TopSpeed.Windowing.Eto
             _window.Dispose();
         }
 
+        public void SetTitle(string title)
+        {
+            var resolved = string.IsNullOrWhiteSpace(title) ? "Top Speed" : title.Trim();
+            InvokeOnUi(() => _window.Title = resolved);
+        }
+
         internal void ShowTextInput(string? initialText)
         {
             lock (_textInputLock)

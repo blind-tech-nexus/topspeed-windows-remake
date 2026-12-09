@@ -46,6 +46,14 @@ namespace TopSpeed.Windowing
             Controls.Add(_inputBox);
         }
 
+        public void SetTitle(string title)
+        {
+            RunOnUiThread(() =>
+            {
+                Text = string.IsNullOrWhiteSpace(title) ? "Top Speed" : title.Trim();
+            });
+        }
+
         public void ShowTextInput(string? initialText)
         {
             lock (_textInputLock)

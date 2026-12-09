@@ -9,7 +9,10 @@ namespace TopSpeed.Server.Network
     {
         private sealed partial class Room
         {
-            public void Leave(PlayerConnection player, bool notify)
+            public void Leave(PlayerConnection player, bool notify,
+                RoomEventKind leaveKind = RoomEventKind.ParticipantLeft,
+                string actorName = "",
+                string? announcement = null)
             {
                 if (!player.RoomId.HasValue)
                 {
@@ -68,11 +71,14 @@ namespace TopSpeed.Server.Network
                     var disconnectPayload = PacketSerializer.WritePlayer(Command.PlayerDisconnected, player.Id, oldNumber);
                     _owner._notify.ToRoom(room, disconnectPayload, PacketStream.RaceEvent);
                     _owner._notify.ToRoom(room, disconnectPayload, PacketStream.Room);
-                    _owner._notify.ProtocolToRoom(
-                        room,
-                        LocalizationService.Format(
-                            LocalizationService.Mark("{0} has left the game."),
-                            leftName));
+                    // A null announcement keeps the default leave line; an empty one
+                    // lets a caller (admin remove/ban) suppress it because its own
+                    // room event already explains what happened.
+                    var leaveText = announcement ?? LocalizationService.Format(
+                        LocalizationService.Mark("{0} has left the game."),
+                        leftName);
+                    if (!string.IsNullOrWhiteSpace(leaveText))
+                        _owner._notify.ProtocolToRoom(room, leaveText);
                 }
 
                 _owner._notify.SendRoomState(player, null);
@@ -92,7 +98,7 @@ namespace TopSpeed.Server.Network
                         _owner._race.TryStartAfterLoadout(room);
                     CompactNumbers(room);
                     TouchVersion(room);
-                    _owner._notify.RoomParticipant(room, RoomEventKind.ParticipantLeft, player.Id, oldNumber, PlayerState.NotReady, leftName);
+                    _owner._notify.RoomParticipant(room, leaveKind, player.Id, oldNumber, PlayerState.NotReady, leftName, actorName);
                     if (previousHostId != room.HostId)
                     {
                         if (_owner._players.TryGetValue(room.HostId, out var newHost))
@@ -101,6 +107,8 @@ namespace TopSpeed.Server.Network
                     }
                     _owner._notify.RoomLifecycle(room, RoomEventKind.RoomSummaryUpdated);
                     _owner._notify.BroadcastRoomState(room);
+                    if (previousHostId != room.HostId)
+                        NotifyHostPendingJoins(room);
                 }
 
                 _owner._logger.Info(LocalizationService.Format(

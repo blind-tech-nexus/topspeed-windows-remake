@@ -63,6 +63,12 @@ namespace TopSpeed.Core.Multiplayer.Chat
                         NormalizeRoomName(roomEvent.RoomName));
 
                 case RoomEventKind.HostChanged:
+                    // A promotion names the new admin; a host who simply left
+                    // (the server's fallback) has no subject name.
+                    if (!string.IsNullOrWhiteSpace(roomEvent.SubjectPlayerName))
+                        return LocalizationService.Format(
+                            LocalizationService.Mark("{0} is the new admin for this room."),
+                            roomEvent.SubjectPlayerName.Trim());
                     return LocalizationService.Mark("Room host changed.");
 
                 case RoomEventKind.TrackChanged:
@@ -85,6 +91,18 @@ namespace TopSpeed.Core.Multiplayer.Chat
 
                 case RoomEventKind.ParticipantLeft:
                     return ParticipantLeft(roomEvent);
+
+                case RoomEventKind.ParticipantRemoved:
+                    return LocalizationService.Format(
+                        LocalizationService.Mark("{0} removed {1} from this room."),
+                        ResolveActorName(roomEvent),
+                        ResolvePlayerName(roomEvent));
+
+                case RoomEventKind.ParticipantBanned:
+                    return LocalizationService.Format(
+                        LocalizationService.Mark("{0} banned {1} from this room."),
+                        ResolveActorName(roomEvent),
+                        ResolvePlayerName(roomEvent));
 
                 case RoomEventKind.ParticipantStateChanged:
                     return LocalizationService.Format(
@@ -119,7 +137,7 @@ namespace TopSpeed.Core.Multiplayer.Chat
 
                 case RoomEventKind.RoomNameChanged:
                     return LocalizationService.Format(
-                        LocalizationService.Mark("The room is now called {0}."),
+                        LocalizationService.Mark("Room name changed to {0}."),
                         NormalizeRoomName(roomEvent.RoomName));
 
                 case RoomEventKind.RacePaused:
@@ -131,6 +149,13 @@ namespace TopSpeed.Core.Multiplayer.Chat
                 default:
                     return string.Empty;
             }
+        }
+
+        private static string ResolveActorName(RoomEventInfo roomEvent)
+        {
+            if (!string.IsNullOrWhiteSpace(roomEvent.ActorPlayerName))
+                return roomEvent.ActorPlayerName.Trim();
+            return LocalizationService.Translate(LocalizationService.Mark("The room admin"));
         }
 
         private static string ResolvePlayerName(RoomEventInfo roomEvent)

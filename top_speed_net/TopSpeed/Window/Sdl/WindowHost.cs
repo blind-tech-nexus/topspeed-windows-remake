@@ -20,6 +20,7 @@ namespace TopSpeed.Windowing.Sdl
         private readonly TouchZoneRouter _touchZoneRouter;
         private readonly Queue<TextInputResult> _textResults;
         private readonly StringBuilder _textInputBuffer;
+        private string _windowTitle = ResolveWindowTitle();
         private IntPtr _window;
         private uint _windowId;
         private bool _initialized;
@@ -77,6 +78,13 @@ namespace TopSpeed.Windowing.Sdl
         {
             _closeRequested = true;
             _running = false;
+        }
+
+        public void SetTitle(string title)
+        {
+            _windowTitle = string.IsNullOrWhiteSpace(title) ? "Top Speed" : title.Trim();
+            if (_window != IntPtr.Zero)
+                SdlWindow.SetTitle(_window, _windowTitle);
         }
 
         public void SetTouchZones(IReadOnlyList<TouchZone> zones)
@@ -189,7 +197,7 @@ namespace TopSpeed.Windowing.Sdl
                 throw new InvalidOperationException($"Unable to initialize SDL runtime: {SdlRuntime.GetError()}");
 
             _window = SdlWindow.Create(
-                ResolveWindowTitle(),
+                _windowTitle,
                 width: 640,
                 height: 360,
                 SdlWindowFlags.Resizable | SdlWindowFlags.HighPixelDensity);

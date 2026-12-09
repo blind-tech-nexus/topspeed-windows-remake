@@ -11,10 +11,11 @@ namespace TopSpeed.Core.Multiplayer
         private void RebuildLoadoutVehicleMenu()
         {
             var items = new List<MenuItem>();
-            for (var i = 0; i < VehicleCatalog.VehicleCount; i++)
+            var order = VehicleCatalogOrdering.IndicesFastestFirst();
+            for (var i = 0; i < order.Count; i++)
             {
-                var vehicleIndex = i;
-                var vehicleName = VehicleCatalog.Vehicles[i].Name;
+                var vehicleIndex = order[i];
+                var vehicleName = VehicleCatalogOrdering.BuildDisplayName(vehicleIndex);
                 items.Add(new MenuItem(vehicleName, MenuAction.None, onActivate: () => CompleteLoadoutVehicleSelection(vehicleIndex)));
             }
 

@@ -73,6 +73,11 @@ namespace TopSpeed.Menu
             return EmptyBackMenu("multiplayer_room_players", LocalizationService.Mark("Players in room"));
         }
 
+        private MenuScreen BuildMultiplayerRoomPlayerActionsMenu()
+        {
+            return EmptyBackMenu("multiplayer_room_player_actions", LocalizationService.Mark("Player options"));
+        }
+
         private MenuScreen BuildMultiplayerOnlinePlayersMenu()
         {
             return EmptyBackMenu("multiplayer_online_players", LocalizationService.Mark("Online players"));

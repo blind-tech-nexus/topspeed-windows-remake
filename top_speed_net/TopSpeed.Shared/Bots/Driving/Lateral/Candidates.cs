@@ -12,8 +12,10 @@ namespace TopSpeed.Bots
         public const int CandidateCount = 11;
         private const float RoadMarginM = 0.35f;
 
-        /// <summary>A new lane must beat the committed one by this much before the driver commits.</summary>
-        private const float SwitchMargin = 0.45f;
+        /// <summary>A new lane must beat the committed one by this much before the driver commits.
+        /// Kept small: holding a lane that has started to overlap a slower car is worse than a
+        /// little line hunting.</summary>
+        private const float SwitchMargin = 0.10f;
 
         public static void Choose(
             in BotDrivingInput input,
@@ -28,6 +30,17 @@ namespace TopSpeed.Bots
             var currentOffset = input.PositionX - road.Center;
             var order = ResolveTrafficOrder(in input, ref state, out var trafficCount);
             var lineOffset = BotRacingLine.Offset(in input, in skill, usableHalfWidth) + state.LaneBiasM;
+
+            // Do not cross the road for the racing line while a slower car is directly
+            // ahead: a pass has to finish in the lane the car is already on, or the
+            // driver runs out of room and clips the car it meant to go around.
+            if (HasSlowerCarAhead(in input, order, trafficCount, currentOffset))
+            {
+                if (currentOffset > 0.5f)
+                    lineOffset = Math.Max(lineOffset, 0f);
+                else if (currentOffset < -0.5f)
+                    lineOffset = Math.Min(lineOffset, 0f);
+            }
 
             if (state.RecoverySecondsRemaining > 0f)
                 lineOffset = 0f;
@@ -73,6 +86,34 @@ namespace TopSpeed.Bots
             state.Maneuver = delta < -0.35f
                 ? BotManeuver.PassLeft
                 : delta > 0.35f ? BotManeuver.PassRight : BotManeuver.Follow;
+        }
+
+        private static bool HasSlowerCarAhead(
+            in BotDrivingInput input,
+            int[] order,
+            int trafficCount,
+            float currentOffset)
+        {
+            var egoHalfWidth = input.WidthM * 0.5f;
+            for (var k = 0; k < trafficCount; k++)
+            {
+                var other = input.Traffic[order[k]];
+                if (other.Id == input.VehicleId)
+                    continue;
+
+                var dy = other.PositionY - input.PositionY;
+                if (dy <= 0f || dy > 80f)
+                    continue;
+                if (other.SpeedKph >= input.SpeedKph - 1f)
+                    continue;
+
+                var otherOffset = other.PositionX - BotRoadGeometry.CenterAt(in input, dy);
+                var lateral = Math.Abs(otherOffset - currentOffset);
+                if (lateral < egoHalfWidth + (other.WidthM * 0.5f) + 3f)
+                    return true;
+            }
+
+            return false;
         }
 
         /// <summary>

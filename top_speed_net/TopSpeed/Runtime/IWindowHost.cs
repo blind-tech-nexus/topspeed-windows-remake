@@ -9,6 +9,7 @@ namespace TopSpeed.Runtime
 
         IntPtr NativeHandle { get; }
 
+        void SetTitle(string title);
         void Run();
         void RequestClose();
     }

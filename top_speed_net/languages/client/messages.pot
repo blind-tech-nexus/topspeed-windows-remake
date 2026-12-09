@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 23:28+0200\n"
+"POT-Creation-Date: 2026-12-08 06:53+0545\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,14 +66,14 @@ msgstr ""
 msgid "About"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+msgid "Accept"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Options/Audio.cs
 msgid ""
 "Accessibility option for clearer left-right cues with HRTF. It attenuates "
 "the opposite ear for your own car sounds only."
-msgstr ""
-
-#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
-msgid "Accept"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Drive/Map/Actions.cs
@@ -312,6 +312,15 @@ msgstr ""
 msgid "Backspace"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "Ban for this room"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+#, csharp-format
+msgid "Ban {0} from this room?"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/TrackList.cs
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
 msgid "Belgium"
@@ -448,7 +457,23 @@ msgid "Button 9"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
 msgid "Call sign cannot be empty."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
+#, csharp-format
+msgid "Call sign cannot exceed {0} characters."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
+#, csharp-format
+msgid "Call sign changed to {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
+#, csharp-format
+msgid "Call sign is already {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Setup.cs
@@ -459,6 +484,7 @@ msgstr ""
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 #: top_speed_net/TopSpeed/Menu/Dialogs/Choice.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/TrackPackages/UploadProgress.cs
 msgid "Cancel"
 msgstr ""
@@ -475,6 +501,10 @@ msgstr ""
 msgid "Cancel room creation"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
+msgid "Cannot change call sign while a race is starting or in progress."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Caps Lock"
 msgstr ""
@@ -488,7 +518,14 @@ msgid "Change log file"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Menus.cs
-msgid "Change the name of this room. Players who already joined stay in the room."
+msgid ""
+"Change the name of this room. Players who already joined stay in the room."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
+msgid ""
+"Change the title shown in the game window's title bar. The title can be up "
+"to 20 characters."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Menus.cs
@@ -1353,6 +1390,11 @@ msgstr ""
 msgid "Enter the default server port used for manual connections."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Game/Settings/WindowTitle.cs
+#, csharp-format
+msgid "Enter the game window title, up to {0} characters."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 msgid "Enter the new room name."
 msgstr ""
@@ -1379,6 +1421,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Coordinator/Chat/Input.cs
 msgid "Enter your global chat message."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
+msgid "Enter your new call sign."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Coordinator/Chat/Input.cs
@@ -1565,6 +1611,11 @@ msgstr ""
 msgid "GB"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
+#, csharp-format
+msgid "Game Window title: {0}"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
 msgid "Game guide"
 msgstr ""
@@ -1584,6 +1635,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Game/Menu/About.cs
 #, csharp-format
 msgid "Game version: {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Game/Settings/WindowTitle.cs
+#, csharp-format
+msgid "Game window title set to {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
@@ -1623,6 +1679,7 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Runtime/Screen/Core.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/Race/Runtime.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 msgid "Go back"
 msgstr ""
 
@@ -1880,7 +1937,15 @@ msgid "Join an existing game"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+msgid "Join request cancelled."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 msgid "Join request declined"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+msgid "Join request pending"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
@@ -2216,6 +2281,10 @@ msgid ""
 "press repeats the current usage hint."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "Make room admin"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
 msgid "Malformed line. Expected '[section]' or 'key = value'."
 msgstr ""
@@ -2421,6 +2490,14 @@ msgstr ""
 msgid "Music volume is not a valid number and was reset to default."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Data/VehicleCatalogOrdering.cs
+msgid "Needs automatic gear apply"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Data/VehicleCatalogOrdering.cs
+msgid "Needs manual gear apply"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/TrackList.cs
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
 msgid "Netherlands"
@@ -2479,6 +2556,7 @@ msgstr ""
 #: top_speed_net/TopSpeed/Game/Settings/Input.cs
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Session.cs
 msgid "No"
 msgstr ""
@@ -2631,14 +2709,17 @@ msgid "Not a clean run, but still recoverable."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Ping.cs
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
 #: top_speed_net/TopSpeed/Multiplayer/Coordinator/Chat/Input.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Loadout.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/LoadoutExit.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Browser.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Create.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Draft.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/TrackPackages/Catalog.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/VehiclePackages/LoadoutCatalog.cs
 msgid "Not connected to a server."
@@ -2692,6 +2773,7 @@ msgstr ""
 #: top_speed_net/TopSpeed/Game/Updates/Dialog.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 msgid "OK"
 msgstr ""
 
@@ -2758,6 +2840,12 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 msgid "Open room chat"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
+msgid ""
+"Opens a text box to change your call sign while connected and before a race "
+"starts."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
@@ -2900,6 +2988,11 @@ msgstr ""
 msgid "Player "
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "Player options"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Session/Systems/PlayerInfo.cs
 #: top_speed_net/TopSpeed/Drive/Single/Session/Format.cs
 #: top_speed_net/TopSpeed/Drive/TimeTrial/Session/Format.cs
@@ -2907,10 +3000,16 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Coordinator/State/Rooms/Store.cs
 #: top_speed_net/TopSpeed/Multiplayer/Racing/Session/Network/Participants.cs
 #: top_speed_net/TopSpeed/Multiplayer/Racing/Session/Runtime/Results.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
 #, csharp-format
 msgid "Player {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+#, csharp-format
+msgid "Player: {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
@@ -2923,6 +3022,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Updates/Install.cs
 msgid "Please restart the game and try again."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+msgid "Please wait, the request is pending."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Discovery.cs
@@ -3259,6 +3362,15 @@ msgstr ""
 msgid "Remove a bot"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+#, csharp-format
+msgid "Remove {0} from this room?"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
+msgid "Rename call sign"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 msgid "Replace mine with the downloaded one"
 msgstr ""
@@ -3437,6 +3549,11 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 msgid "Room name cannot be empty."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+#, csharp-format
+msgid "Room name changed to {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Create.cs
@@ -4254,6 +4371,20 @@ msgstr ""
 msgid "The game could not check for updates."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Game/Settings/WindowTitle.cs
+msgid "The game window title cannot be empty."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Game/Settings/WindowTitle.cs
+#, csharp-format
+msgid "The game window title remains {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Core/Settings/Manager/Apply/RaceUi.cs
+#, csharp-format
+msgid "The game window title was shortened to {0} characters."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/Settings/Manager/Apply/Core.cs
 msgid "The input section is missing. Defaults were used for input settings."
 msgstr ""
@@ -4305,17 +4436,17 @@ msgstr ""
 msgid "The requested help file could not be opened."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+msgid "The room admin"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 msgid "The room already has that name."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/RoomTexts.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 msgid "The room host didn't accept you."
-msgstr ""
-
-#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
-#, csharp-format
-msgid "The room is now called {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/TrackPackages/Build/Errors.cs
@@ -4389,6 +4520,11 @@ msgstr ""
 msgid "The speech section is missing. Defaults were used for speech settings."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Game/Settings/WindowTitle.cs
+#, csharp-format
+msgid "The title is limited to {0} characters. Game window title set to {1}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 msgid "The track gave you several chances, and you used them creatively."
 msgstr ""
@@ -4438,9 +4574,19 @@ msgstr ""
 msgid "There was commitment, just not to staying on the road."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "This cannot be undone."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Dialogs/Choice.cs
 #: top_speed_net/TopSpeed/Menu/Dialogs/Dialog.cs
 msgid "This dialog is not cancelable. You need to choose an option."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Game/Menu/About.cs
+msgid ""
+"This game remake version is developed by Sujan Rai from Blind Tech Nexus "
+"under the public license."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/RoomTexts.cs
@@ -4973,6 +5119,10 @@ msgstr ""
 msgid "Vehicle not saved"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
+msgid "View Players"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
 msgid "View game rules"
@@ -5015,10 +5165,6 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Main.cs
 msgid "Volume settings"
-msgstr ""
-
-#: top_speed_net/TopSpeed/Multiplayer/Rooms/Browser.cs
-msgid "Waiting for the room host to accept your request."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Issues/Issue.cs
@@ -5208,14 +5354,6 @@ msgid ""
 "certain areas, such as the pit stop menu. When checked, it works everywhere."
 msgstr ""
 
-#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
-msgid "Who is currently present in this game room"
-msgstr ""
-
-#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
-msgid "Who is online"
-msgstr ""
-
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "X minus"
 msgstr ""
@@ -5239,6 +5377,7 @@ msgstr ""
 #: top_speed_net/TopSpeed/Game/Menu/Action.cs
 #: top_speed_net/TopSpeed/Game/Settings/Input.cs
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Session.cs
 msgid "Yes"
 msgstr ""
@@ -5271,16 +5410,16 @@ msgstr ""
 msgid "Yes, replace it"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+#, csharp-format
+msgid "You accepted {0} into your room."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 #, csharp-format
 msgid ""
 "You already have a vehicle saved as \"{0}\". What do you want to do with the "
 "downloaded \"{1}\"?"
-msgstr ""
-
-#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
-#, csharp-format
-msgid "You accepted {0} into your room."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Updates/Check.cs
@@ -5292,6 +5431,7 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Draft.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Menus.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Rules.cs
 msgid "You are not currently inside a game room."
 msgstr ""
@@ -5642,6 +5782,14 @@ msgstr ""
 msgid "its downloaded copy is no longer loaded, so there is nothing to save"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+msgid "join request answer"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+msgid "join request cancellation"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Helpers.cs
 msgid "keyboard"
 msgstr ""
@@ -5858,6 +6006,14 @@ msgstr ""
 msgid "remove bot request"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "remove from the room"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
+msgid "rename call sign"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/Selection/VehicleSource.cs
 #, csharp-format
 msgid "required sound not found, will use built in fallback: {0}"
@@ -5894,6 +6050,14 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Browser.cs
 msgid "room list request"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
+msgid "room name change request"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "room player action"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/TrackSelection.cs
@@ -6135,7 +6299,22 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
 #, csharp-format
+msgid "{0} banned {1} from this room."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+#, csharp-format
+msgid "{0} cancelled the request."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+#, csharp-format
 msgid "{0} changed ready state."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+#, csharp-format
+msgid "{0} changed their call sign."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -6151,6 +6330,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 #, csharp-format
 msgid "{0} has no shortcuts."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+#, csharp-format
+msgid "{0} is the new admin for this room."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
@@ -6235,6 +6419,11 @@ msgstr ""
 msgid "{0} players"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+#, csharp-format
+msgid "{0} removed {1} from this room."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultFmt.cs
 #, csharp-format
@@ -6283,6 +6472,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Browser.cs
 #, csharp-format
 msgid "{0}, room is full"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Data/VehicleCatalogOrdering.cs
+#, csharp-format
+msgid "{0}, {1}"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Browser.cs

@@ -7,6 +7,19 @@ namespace TopSpeed.Vehicles
 {
     public sealed class OfficialVehicleSpec
     {
+        // All official vehicles are 10 km/h faster than their original tuning.
+        // Keeping the increase here means the client menu, player physics, bot
+        // physics, and the server all see exactly the same top speed.
+        public const float TopSpeedIncreaseKph = 10f;
+        public const float MotorcycleTopSpeedIncreaseKph = 2.7f;
+
+        private static bool IsMotorcycle(CarType carType)
+        {
+            return carType == CarType.Vehicle10
+                || carType == CarType.Vehicle11
+                || carType == CarType.Vehicle12;
+        }
+
         public OfficialVehicleSpec(
             CarType carType,
             string name,
@@ -97,7 +110,50 @@ namespace TopSpeed.Vehicles
             Name = name;
             HasWipers = hasWipers;
             SurfaceTractionFactor = surfaceTractionFactor;
-            TopSpeed = topSpeed;
+            TopSpeed = topSpeed + TopSpeedIncreaseKph;
+
+            // The extra 10 km/h must be reachable in top gear, so the rev range
+            // is stretched by the same proportion. Unlike lengthening the gear
+            // ratios, this leaves the rpm at any given road speed unchanged, so
+            // acceleration and engine braking keep their original character.
+            // Motorcycles use a smaller stretch: their free-rev behavior is
+            // tuned tightly and their top gear already sits close to the target.
+            var speedGainKph = IsMotorcycle(carType) ? MotorcycleTopSpeedIncreaseKph : TopSpeedIncreaseKph;
+            var revLimiterStretch = ResolveRevLimiterStretch(
+                gearRatios,
+                revLimiter,
+                tireCircumferenceM,
+                finalDriveRatio,
+                speedGainKph);
+            revLimiter *= revLimiterStretch;
+            maxRpm = Math.Max(maxRpm, revLimiter + 50f);
+            if (autoShiftRpm > 0f)
+                autoShiftRpm *= revLimiterStretch;
+
+            // A little more torque keeps the top gear pulling at the higher
+            // road speed instead of merely raising the rev ceiling.
+            var torqueScale = primaryTransmissionType switch
+            {
+                TransmissionType.Manual => IsMotorcycle(carType) ? 1.0f : 1.08f,
+                TransmissionType.Dct => 1.06f,
+                _ => 1.12f
+            };
+            peakTorqueNm *= torqueScale;
+            idleTorqueNm *= torqueScale;
+            redlineTorqueNm *= torqueScale;
+
+            // The faster motorcycle spec lets the engine gain more speed during
+            // a free rev, so overrun friction is raised a little. The transfer
+            // efficiency is reduced by the same factor so the real closed-
+            // throttle decel (which includes it) stays where it was tuned.
+            if (IsMotorcycle(carType))
+            {
+                engineBraking *= 1.10f;
+                var transferEfficiency = engineBrakeTransferEfficiency >= 0f
+                    ? engineBrakeTransferEfficiency
+                    : 0.66f;
+                engineBrakeTransferEfficiency = transferEfficiency * 0.9091f;
+            }
             IdleFreq = idleFreq;
             TopFreq = topFreq;
             ShiftFreq = shiftFreq;
@@ -275,6 +331,29 @@ namespace TopSpeed.Vehicles
         public bool ShiftOnDemand { get; }
         public AutomaticDrivelineTuning AutomaticTuning { get; }
         public TransmissionPolicy TransmissionPolicy { get; }
+
+        // Gear ratios stay exactly as tuned; the rev range gains the fraction
+        // needed for the top gear's rev-limited speed to move up by 10 km/h.
+        private static float ResolveRevLimiterStretch(
+            float[]? gearRatios,
+            float revLimiter,
+            float tireCircumferenceM,
+            float finalDriveRatio,
+            float speedGainKph)
+        {
+            if (gearRatios == null || gearRatios.Length == 0)
+                return 1f;
+
+            var topGearRatio = gearRatios[gearRatios.Length - 1];
+            if (topGearRatio <= 0f || revLimiter <= 0f || tireCircumferenceM <= 0f || finalDriveRatio <= 0f || speedGainKph <= 0f)
+                return 1f;
+
+            var topGearSpeedKph = (revLimiter / 60f) * tireCircumferenceM / (topGearRatio * finalDriveRatio) * 3.6f;
+            if (topGearSpeedKph <= 0f)
+                return 1f;
+
+            return (topGearSpeedKph + speedGainKph) / topGearSpeedKph;
+        }
 
         private static float ResolveDefaultEngineDisplacementLiters(CarType carType)
         {

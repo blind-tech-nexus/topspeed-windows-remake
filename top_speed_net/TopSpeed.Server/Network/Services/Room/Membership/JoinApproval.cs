@@ -18,6 +18,12 @@ namespace TopSpeed.Server.Network
             // outside the room until the host answers.
             public void RequestJoin(PlayerConnection player, GameRoom room)
             {
+                if (IsPlayerBanned(room, player))
+                {
+                    _owner.SendProtocolMessage(player, ProtocolMessageCode.RoomJoinDeclined, LocalizationService.Mark("You are banned from this room."));
+                    return;
+                }
+
                 // Re-requests (an impatient double click, or a client retry) must not stack prompts in
                 // front of the host: keep the original request and its timeout, and stay quiet.
                 room.PendingJoinRequests.TryGetValue(player.Id, out var pending);
@@ -25,8 +31,9 @@ namespace TopSpeed.Server.Network
                     && (DateTime.UtcNow - pending.RequestedUtc).TotalSeconds < JoinRequestTimeoutSeconds;
                 var requestedUtc = alreadyWaiting && pending != null ? pending.RequestedUtc : DateTime.UtcNow;
 
-                // A player can be waiting on one room at a time.
-                CancelPendingJoins(player.Id);
+                // A player can be waiting on one room at a time. A re-request for
+                // this same room must not cancel its own pending prompt.
+                CancelPendingJoins(player.Id, exceptRoomId: room.Id);
 
                 var host = ResolveRoomHost(room);
                 if (host == null)
@@ -57,6 +64,24 @@ namespace TopSpeed.Server.Network
                     player.Id,
                     GetRoomParticipantCount(room),
                     room.PlayersToStart));
+            }
+
+            // Removes a pending request at the requester's own request and tells the
+            // host to dismiss the matching prompt.
+            public void CancelJoin(PlayerConnection player, PacketRoomJoinCancel cancel)
+            {
+                if (!_owner._rooms.TryGetValue(cancel.RoomId, out var room))
+                    return;
+                if (!room.PendingJoinRequests.TryGetValue(player.Id, out var pending))
+                    return;
+
+                room.PendingJoinRequests.Remove(player.Id);
+                NotifyHostJoinCancelled(room, player.Id, pending.PlayerName);
+                _owner._logger.Info(LocalizationService.Format(
+                    LocalizationService.Mark("Join request cancelled by player: room={0} \"{1}\", player={2}."),
+                    room.Id,
+                    room.Name,
+                    player.Id));
             }
 
             // Applies the host's accept/decline answer to a pending request.
@@ -133,15 +158,22 @@ namespace TopSpeed.Server.Network
 
             // Drops every pending request from a player who reconnected, left, or disconnected so no
             // host is left holding a prompt for someone who can no longer join.
-            public void CancelPendingJoins(uint playerId)
+            public void CancelPendingJoins(uint playerId, uint exceptRoomId = 0)
             {
                 if (playerId == 0)
                     return;
 
                 foreach (var room in _owner._rooms.Values)
                 {
-                    if (room.PendingJoinRequests.Count > 0)
-                        room.PendingJoinRequests.Remove(playerId);
+                    if (room.Id == exceptRoomId)
+                        continue;
+                    if (room.PendingJoinRequests.Count == 0)
+                        continue;
+                    if (!room.PendingJoinRequests.TryGetValue(playerId, out var pending))
+                        continue;
+
+                    room.PendingJoinRequests.Remove(playerId);
+                    NotifyHostJoinCancelled(room, playerId, pending.PlayerName);
                 }
             }
 
@@ -171,6 +203,7 @@ namespace TopSpeed.Server.Network
                     if (!_owner._players.TryGetValue(entry.Value, out var requester))
                         continue;
 
+                    NotifyHostJoinCancelled(entry.Key, requester.Id, BuildRoomParticipantName(requester));
                     DeclineJoin(requester);
                     _owner._logger.Info(LocalizationService.Format(
                         LocalizationService.Mark("Join request expired: room={0} \"{1}\", player={2}."),
@@ -198,13 +231,59 @@ namespace TopSpeed.Server.Network
                 foreach (var playerId in waiting)
                 {
                     if (_owner._players.TryGetValue(playerId, out var requester))
+                    {
+                        NotifyHostJoinCancelled(room, requester.Id, BuildRoomParticipantName(requester));
                         DeclineJoin(requester);
+                    }
                     _owner._logger.Info(LocalizationService.Format(
                         LocalizationService.Mark("Join request cancelled: room={0} \"{1}\", player={2}, reason=room_unavailable."),
                         room.Id,
                         room.Name,
                         playerId));
                 }
+            }
+
+            // Re-sends every pending request to the current host. Used when host
+            // control moves so requests do not expire unseen.
+            public void NotifyHostPendingJoins(GameRoom room)
+            {
+                if (room == null || room.PendingJoinRequests.Count == 0)
+                    return;
+
+                var host = ResolveRoomHost(room);
+                if (host == null)
+                    return;
+
+                foreach (var pending in room.PendingJoinRequests.Values)
+                {
+                    _owner.SendStream(
+                        host,
+                        PacketSerializer.WriteRoomJoinRequest(new PacketRoomJoinRequest
+                        {
+                            RoomId = room.Id,
+                            PlayerId = pending.PlayerId,
+                            PlayerName = pending.PlayerName
+                        }),
+                        PacketStream.Room);
+                }
+            }
+
+            // Tells the host that a prompt no longer needs an answer.
+            private void NotifyHostJoinCancelled(GameRoom room, uint playerId, string playerName)
+            {
+                var host = ResolveRoomHost(room);
+                if (host == null)
+                    return;
+
+                _owner._notify.ToHost(
+                    room,
+                    PacketSerializer.WriteRoomJoinCancelled(new PacketRoomJoinCancelled
+                    {
+                        RoomId = room.Id,
+                        PlayerId = playerId,
+                        PlayerName = playerName ?? string.Empty
+                    }),
+                    PacketStream.Room);
             }
 
             // Resolves the connected host of a room, or null when the room has no reachable host.

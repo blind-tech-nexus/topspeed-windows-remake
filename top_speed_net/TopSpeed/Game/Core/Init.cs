@@ -144,6 +144,7 @@ namespace TopSpeed.Game
             _multiplayerCoordinator.ConfigureMenuCloseHandlers();
             RegisterGlobalShortcutActions();
             ApplySavedShortcutBindings();
+            ApplyGameWindowTitle();
             _settings.AudioVolumes ??= new AudioVolumeSettings();
             _settings.SyncAudioCategoriesFromMusicVolume();
             ApplyAudioSettings();

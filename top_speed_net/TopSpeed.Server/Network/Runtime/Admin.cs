@@ -2,12 +2,127 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TopSpeed.Localization;
+using TopSpeed.Protocol;
 using TopSpeed.Server.Config;
+using TopSpeed.Server.Protocol;
 
 namespace TopSpeed.Server.Network
 {
     internal sealed partial class RaceServer
     {
+        public ServerRoomInfo[] GetRoomSnapshots()
+        {
+            lock (_lock)
+            {
+                var rooms = _rooms.Values.OrderBy(room => room.Id).ToArray();
+                var result = new ServerRoomInfo[rooms.Length];
+                for (var i = 0; i < rooms.Length; i++)
+                {
+                    var room = rooms[i];
+                    var members = new List<ServerRoomMemberInfo>(room.PlayerIds.Count);
+                    foreach (var id in room.PlayerIds.OrderBy(id => id))
+                    {
+                        if (!_players.TryGetValue(id, out var player))
+                            continue;
+                        members.Add(new ServerRoomMemberInfo(
+                            GetPlayerDisplayName(player),
+                            player.PlayerNumber,
+                            id == room.HostId));
+                    }
+
+                    result[i] = new ServerRoomInfo(
+                        room.Id,
+                        room.Name,
+                        room.RaceState,
+                        room.PlayersToStart,
+                        members.ToArray());
+                }
+
+                return result;
+            }
+        }
+
+        public bool KickPlayer(string query, out string kickedName)
+        {
+            kickedName = string.Empty;
+            if (string.IsNullOrWhiteSpace(query))
+                return false;
+
+            PlayerConnection? target;
+            lock (_lock)
+            {
+                target = FindPlayer(query);
+                if (target == null)
+                    return false;
+                kickedName = GetPlayerDisplayName(target);
+            }
+
+            var targetId = target.Id;
+            ExecuteOnServerLoop(() =>
+            {
+                if (!_players.TryGetValue(targetId, out var current))
+                    return;
+                RemoveConnection(
+                    current,
+                    notifyRoom: true,
+                    sendDisconnectPacket: true,
+                    reason: "host_kick",
+                    disconnectMessage: LocalizationService.Mark("You were kicked from the server by the host."),
+                    announcePresenceDisconnect: true);
+            }, waitForCompletion: true);
+            return true;
+        }
+
+        public int BroadcastToAll(string message)
+        {
+            var text = (message ?? string.Empty).Trim();
+            if (text.Length == 0)
+                return 0;
+
+            var recipients = 0;
+            ExecuteOnServerLoop(() =>
+            {
+                var payload = PacketSerializer.WriteProtocolMessage(new PacketProtocolMessage
+                {
+                    Code = ProtocolMessageCode.Chat,
+                    Message = text
+                });
+                _notify.ToAll(payload, PacketStream.Chat);
+                recipients = _players.Count;
+            }, waitForCompletion: true);
+            return recipients;
+        }
+
+        // Matches by player id, call sign, or the 1-based number shown by the
+        // "players" command. Callers must hold _lock.
+        private PlayerConnection? FindPlayer(string query)
+        {
+            var trimmed = query.Trim();
+            if (trimmed.Length == 0)
+                return null;
+
+            if (uint.TryParse(trimmed, out var parsedId)
+                && _players.TryGetValue(parsedId, out var byId))
+                return byId;
+
+            if (int.TryParse(trimmed, out var displayNumber))
+            {
+                foreach (var player in _players.Values)
+                {
+                    if (player.PlayerNumber + 1 == displayNumber)
+                        return player;
+                }
+            }
+
+            foreach (var player in _players.Values)
+            {
+                if (string.Equals(player.Name, trimmed, StringComparison.OrdinalIgnoreCase))
+                    return player;
+            }
+
+            return null;
+        }
+
         public void SetMotd(string motd)
         {
             var normalized = motd ?? string.Empty;

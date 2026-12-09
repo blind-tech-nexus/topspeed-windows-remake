@@ -70,6 +70,28 @@ namespace TopSpeed.Network
             return buffer;
         }
 
+        public static byte[] WriteRoomJoinCancel(uint roomId)
+        {
+            var buffer = WritePacketHeader(Command.RoomJoinCancel, 4);
+            var writer = new PacketWriter(buffer);
+            writer.WriteByte(ProtocolConstants.Version);
+            writer.WriteByte((byte)Command.RoomJoinCancel);
+            writer.WriteUInt32(roomId);
+            return buffer;
+        }
+
+        public static byte[] WriteRoomPlayerAction(uint roomId, uint playerId, RoomMemberAction action)
+        {
+            var buffer = WritePacketHeader(Command.RoomPlayerAction, 4 + 4 + 1);
+            var writer = new PacketWriter(buffer);
+            writer.WriteByte(ProtocolConstants.Version);
+            writer.WriteByte((byte)Command.RoomPlayerAction);
+            writer.WriteUInt32(roomId);
+            writer.WriteUInt32(playerId);
+            writer.WriteByte((byte)action);
+            return buffer;
+        }
+
         public static byte[] WriteRoomSetName(string roomName)
         {
             var buffer = WritePacketHeader(Command.RoomSetName, ProtocolConstants.MaxRoomNameLength);

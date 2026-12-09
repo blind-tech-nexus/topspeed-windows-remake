@@ -10,6 +10,8 @@ namespace TopSpeed.Input
         public const int MinVoiceInputGainPercent = 0;
         public const int MaxVoiceInputGainPercent = 400;
         public const int DefaultVoiceInputGainPercent = 200;
+        public const int MaxGameWindowTitleLength = 20;
+        public const string DefaultGameWindowTitle = "Top speed";
 
         public DriveSettings()
         {
@@ -69,6 +71,7 @@ namespace TopSpeed.Input
         public bool MenuAutoFocus { get; set; }
         public bool MenuWrapNavigation { get; set; }
         public string MenuSoundPreset { get; set; } = "1";
+        public string GameWindowTitle { get; set; } = DefaultGameWindowTitle;
         public bool MenuNavigatePanning { get; set; }
         public bool MenuDigitActivation { get; set; }
         public bool PlayLogoAtStartup { get; set; }
@@ -167,6 +170,7 @@ namespace TopSpeed.Input
             MenuAutoFocus = true;
             MenuWrapNavigation = true;
             MenuSoundPreset = "1";
+            GameWindowTitle = DefaultGameWindowTitle;
             MenuNavigatePanning = false;
             MenuDigitActivation = false;
             PlayLogoAtStartup = true;

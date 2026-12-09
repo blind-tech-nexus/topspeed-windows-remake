@@ -105,7 +105,8 @@ namespace TopSpeed.Core.Multiplayer
                 SubjectPlayerId = packet.SubjectPlayerId,
                 SubjectPlayerNumber = packet.SubjectPlayerNumber,
                 SubjectPlayerState = packet.SubjectPlayerState,
-                SubjectPlayerName = packet.SubjectPlayerName ?? string.Empty
+                SubjectPlayerName = packet.SubjectPlayerName ?? string.Empty,
+                ActorPlayerName = packet.ActorPlayerName ?? string.Empty
             };
         }
 

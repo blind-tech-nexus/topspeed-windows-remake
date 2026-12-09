@@ -82,6 +82,12 @@ namespace TopSpeed.Localization
                 try
                 {
                     using var stream = File.OpenRead(moFile);
+                    // A truncated or half-written catalog must never reach the
+                    // gettext parser; treating it as absent falls back to source
+                    // text instead of crashing or showing garbage.
+                    if (!HasValidHeader(stream))
+                        continue;
+                    stream.Position = 0;
                     return new Catalog(stream, ResolveCulture(candidate));
                 }
                 catch
@@ -91,6 +97,22 @@ namespace TopSpeed.Localization
             }
 
             return null;
+        }
+
+        // GNU gettext .mo files start with magic 0x950412de (little-endian) or
+        // 0xde120495 (big-endian), followed by a revision and offsets.
+        private static bool HasValidHeader(Stream stream)
+        {
+            if (stream == null || stream.Length < 12)
+                return false;
+
+            var header = new byte[4];
+            var read = stream.Read(header, 0, header.Length);
+            if (read != header.Length)
+                return false;
+
+            var magic = (uint)(header[0] | (header[1] << 8) | (header[2] << 16) | (header[3] << 24));
+            return magic == 0x950412deu || magic == 0xde120495u;
         }
 
         private static IEnumerable<string> BuildLanguageCandidates(string? languageCode)

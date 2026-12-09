@@ -147,7 +147,14 @@ namespace TopSpeed.Protocol
         // Room host -> server: accept or decline a pending join request.
         RoomJoinDecision = 88,
         // Room host -> server: rename the room without changing its membership.
-        RoomSetName = 89
+        RoomSetName = 89,
+        // Player who is waiting for a host decision -> server: withdraw the request.
+        RoomJoinCancel = 90,
+        // Server -> room host: a pending request was withdrawn, timed out, or the
+        // requester left. The host dismisses the matching prompt.
+        RoomJoinCancelled = 91,
+        // Room host -> server: promote, remove, or ban a room member.
+        RoomPlayerAction = 92
     }
 
     public enum ProtocolMessageCode : byte
@@ -199,7 +206,20 @@ namespace TopSpeed.Protocol
         RacePaused = 18,
         RaceResumed = 19,
         ParticipantRenamed = 20,
-        RoomNameChanged = 21
+        RoomNameChanged = 21,
+        // A room admin removed the player. ActorPlayerName holds the admin.
+        ParticipantRemoved = 22,
+        // A room admin banned the player from this room. ActorPlayerName holds
+        // the admin.
+        ParticipantBanned = 23
+    }
+
+    public enum RoomMemberAction : byte
+    {
+        None = 0,
+        MakeAdmin = 1,
+        Remove = 2,
+        Ban = 3
     }
 
     public enum RoomRaceState : byte

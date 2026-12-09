@@ -43,6 +43,11 @@ namespace TopSpeed.Windowing.WinForms
             _window.Close();
         }
 
+        public void SetTitle(string title)
+        {
+            _window.SetTitle(title);
+        }
+
         public void ShowTextInput(string? initialText)
         {
             _window.ShowTextInput(initialText);

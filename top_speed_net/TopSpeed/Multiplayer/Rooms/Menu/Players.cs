@@ -2,11 +2,14 @@ using System;
 using System.Collections.Generic;
 using TopSpeed.Localization;
 using TopSpeed.Menu;
+using TopSpeed.Protocol;
 
 namespace TopSpeed.Core.Multiplayer
 {
     internal sealed partial class MultiplayerCoordinator
     {
+        private const string RoomPlayerActionsScreenId = "room_player_actions_main";
+
         private void RebuildRoomPlayersMenu()
         {
             var items = new List<MenuItem>();
@@ -24,15 +27,17 @@ namespace TopSpeed.Core.Multiplayer
             }
             else
             {
-                foreach (var player in players)
+                for (var i = 0; i < players.Length; i++)
                 {
-                    var name = string.IsNullOrWhiteSpace(player.Name)
-                        ? LocalizationService.Format(LocalizationService.Mark("Player {0}"), player.PlayerNumber + 1)
-                        : player.Name;
+                    var player = players[i];
+                    if (player == null)
+                        continue;
+
+                    var name = ResolveRoomParticipantName(player);
                     var label = player.PlayerId == _state.Rooms.CurrentRoom.HostPlayerId
                         ? LocalizationService.Format(LocalizationService.Mark("{0}, host"), name)
                         : name;
-                    items.Add(new MenuItem(label, MenuAction.None));
+                    items.Add(new MenuItem(label, MenuAction.None, onActivate: () => OpenRoomPlayerActionsMenu(player)));
                 }
             }
 
@@ -44,6 +49,109 @@ namespace TopSpeed.Core.Multiplayer
         {
             RebuildRoomPlayersMenu();
             _menu.Push(MultiplayerMenuKeys.RoomPlayers);
+        }
+
+        private void OpenRoomPlayerActionsMenu(RoomParticipant player)
+        {
+            var room = _state.Rooms.CurrentRoom;
+            if (!room.InRoom)
+                return;
+
+            var name = ResolveRoomParticipantName(player);
+            var items = new List<MenuItem>
+            {
+                new MenuItem(
+                    LocalizationService.Format(LocalizationService.Mark("Player: {0}"), name),
+                    MenuAction.None)
+            };
+
+            var session = SessionOrNull();
+            var localPlayerId = session?.PlayerId ?? 0u;
+            if (room.IsHost && player.PlayerId != localPlayerId && player.PlayerId != room.HostPlayerId)
+            {
+                var target = player;
+                items.Add(new MenuItem(
+                    LocalizationService.Mark("Make room admin"),
+                    MenuAction.None,
+                    onActivate: () => ConfirmRoomMemberAction(target, RoomMemberAction.MakeAdmin)));
+                items.Add(new MenuItem(
+                    LocalizationService.Mark("remove from the room"),
+                    MenuAction.None,
+                    onActivate: () => ConfirmRoomMemberAction(target, RoomMemberAction.Remove)));
+                items.Add(new MenuItem(
+                    LocalizationService.Mark("Ban for this room"),
+                    MenuAction.None,
+                    onActivate: () => ConfirmRoomMemberAction(target, RoomMemberAction.Ban)));
+            }
+
+            items.Add(new MenuItem(LocalizationService.Mark("Go back"), MenuAction.None, flags: MenuItemFlags.Close));
+
+            _menu.SetScreens(
+                MultiplayerMenuKeys.RoomPlayerActions,
+                new[]
+                {
+                    new MenuView(
+                        RoomPlayerActionsScreenId,
+                        items,
+                        LocalizationService.Mark("Player options"),
+                        spec: ScreenSpec.Back)
+                },
+                RoomPlayerActionsScreenId);
+            _menu.Push(MultiplayerMenuKeys.RoomPlayerActions);
+        }
+
+        private void ConfirmRoomMemberAction(RoomParticipant player, RoomMemberAction action)
+        {
+            if (action == RoomMemberAction.MakeAdmin)
+            {
+                SendRoomMemberAction(player, action);
+                return;
+            }
+
+            var name = ResolveRoomParticipantName(player);
+            var title = action == RoomMemberAction.Ban
+                ? LocalizationService.Format(LocalizationService.Mark("Ban {0} from this room?"), name)
+                : LocalizationService.Format(LocalizationService.Mark("Remove {0} from this room?"), name);
+            _questions.Show(new Question(
+                title,
+                LocalizationService.Mark("This cannot be undone."),
+                QuestionId.Cancel,
+                result =>
+                {
+                    if (result == QuestionId.Yes)
+                        SendRoomMemberAction(player, action);
+                },
+                new QuestionButton(QuestionId.Yes, LocalizationService.Mark("Yes"), null, QuestionButtonFlags.Default),
+                new QuestionButton(QuestionId.No, LocalizationService.Mark("No"))));
+        }
+
+        private void SendRoomMemberAction(RoomParticipant player, RoomMemberAction action)
+        {
+            var session = SessionOrNull();
+            var room = _state.Rooms.CurrentRoom;
+            if (session == null || !room.InRoom)
+            {
+                _speech.Speak(LocalizationService.Mark("Not connected to a server."));
+                return;
+            }
+
+            if (!TrySend(
+                    session.SendRoomPlayerAction(room.RoomId, player.PlayerId, action),
+                    LocalizationService.Mark("room player action")))
+                return;
+
+            if (string.Equals(_menu.CurrentId, MultiplayerMenuKeys.RoomPlayerActions, StringComparison.Ordinal)
+                && _menu.CanPop)
+            {
+                _menu.PopToPrevious();
+            }
+        }
+
+        private static string ResolveRoomParticipantName(RoomParticipant player)
+        {
+            return string.IsNullOrWhiteSpace(player.Name)
+                ? LocalizationService.Format(LocalizationService.Mark("Player {0}"), player.PlayerNumber + 1)
+                : player.Name;
         }
     }
 }

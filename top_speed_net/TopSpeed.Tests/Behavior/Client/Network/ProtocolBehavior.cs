@@ -100,7 +100,8 @@ public sealed class ProtocolBehaviorTests
             SubjectPlayerId = 7,
             SubjectPlayerNumber = 1,
             SubjectPlayerState = PlayerState.AwaitingStart,
-            SubjectPlayerName = "alice"
+            SubjectPlayerName = "alice",
+            ActorPlayerName = "host-b"
         };
 
         var payload = ClientPacketSerializer.WriteRoomEvent(roomEvent);
@@ -111,7 +112,8 @@ public sealed class ProtocolBehaviorTests
             + 2;
         var expectedPayload =
             4 + 4 + 4 + 4 + 1 + 4 + 1 + 1 + 1 + 1 + 1 + expectedTrackPayload + 4 + 4 +
-            ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength;
+            ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength +
+            ProtocolConstants.MaxPlayerNameLength;
         payload.Length.Should().Be(2 + expectedPayload);
 
         ClientPacketSerializer.TryReadRoomEvent(payload, out var parsed).Should().BeTrue();
@@ -123,6 +125,7 @@ public sealed class ProtocolBehaviorTests
         parsed.TrackName.Should().Be(roomEvent.TrackName);
         parsed.SubjectPlayerId.Should().Be(roomEvent.SubjectPlayerId);
         parsed.SubjectPlayerNumber.Should().Be(roomEvent.SubjectPlayerNumber);
+        parsed.ActorPlayerName.Should().Be(roomEvent.ActorPlayerName);
     }
 
     [Fact]

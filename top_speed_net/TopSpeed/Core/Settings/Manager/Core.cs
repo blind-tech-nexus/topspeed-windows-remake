@@ -28,8 +28,57 @@ namespace TopSpeed.Core.Settings
         public SettingsManager(string? settingsPath = null)
         {
             _settingsPath = string.IsNullOrWhiteSpace(settingsPath)
-                ? Path.Combine(AppContext.BaseDirectory, SettingsFileName)
+                ? ResolveDefaultSettingsPath()
                 : settingsPath!;
+        }
+
+        // Settings are user data, so they live under the user's roaming profile
+        // instead of next to the executable. Writing them into Program Files is
+        // rejected for standard users on Windows 11, and an upgrade installer
+        // cannot replace a settings file the running game still has open.
+        private static string ResolveDefaultSettingsPath()
+        {
+            try
+            {
+                return AppData.File(SettingsFileName);
+            }
+            catch (IOException)
+            {
+                return Path.Combine(AppContext.BaseDirectory, SettingsFileName);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Path.Combine(AppContext.BaseDirectory, SettingsFileName);
+            }
+        }
+
+        // Older builds kept settings next to the executable. Adopt those once so
+        // an upgrade never looks like a fresh install.
+        private void MigrateLegacySettingsIfNeeded()
+        {
+            try
+            {
+                if (File.Exists(_settingsPath))
+                    return;
+
+                var legacyPath = Path.Combine(AppContext.BaseDirectory, SettingsFileName);
+                if (string.Equals(legacyPath, _settingsPath, StringComparison.OrdinalIgnoreCase))
+                    return;
+                if (!File.Exists(legacyPath))
+                    return;
+
+                var directory = Path.GetDirectoryName(_settingsPath);
+                if (!string.IsNullOrWhiteSpace(directory))
+                    Directory.CreateDirectory(directory);
+
+                File.Copy(legacyPath, _settingsPath, overwrite: false);
+            }
+            catch (IOException)
+            {
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
         }
     }
 }

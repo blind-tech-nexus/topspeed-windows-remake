@@ -24,6 +24,7 @@ namespace TopSpeed.Core.Multiplayer
         public byte SubjectPlayerNumber;
         public PlayerState SubjectPlayerState;
         public string SubjectPlayerName = string.Empty;
+        public string ActorPlayerName = string.Empty;
     }
 }
 

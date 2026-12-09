@@ -63,6 +63,31 @@ namespace TopSpeed.Core.Settings
             if (ui.ConfirmExit.HasValue)
                 settings.ConfirmExit = ui.ConfirmExit.Value;
 
+            if (ui.GameWindowTitle != null)
+            {
+                var windowTitle = ui.GameWindowTitle.Trim();
+                if (windowTitle.Length == 0)
+                {
+                    settings.GameWindowTitle = DriveSettings.DefaultGameWindowTitle;
+                }
+                else if (windowTitle.Length > DriveSettings.MaxGameWindowTitleLength)
+                {
+                    settings.GameWindowTitle = windowTitle
+                        .Substring(0, DriveSettings.MaxGameWindowTitleLength)
+                        .TrimEnd();
+                    issues.Add(new SettingsIssue(
+                        SettingsIssueSeverity.Warning,
+                        "ui.gameWindowTitle",
+                        LocalizationService.Format(
+                            LocalizationService.Mark("The game window title was shortened to {0} characters."),
+                            DriveSettings.MaxGameWindowTitleLength)));
+                }
+                else
+                {
+                    settings.GameWindowTitle = windowTitle;
+                }
+            }
+
             if (ui.MenuSoundPreset == null)
                 return;
 

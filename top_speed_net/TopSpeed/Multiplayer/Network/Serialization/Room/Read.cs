@@ -39,6 +39,22 @@ namespace TopSpeed.Network
             return true;
         }
 
+        public static bool TryReadRoomJoinCancelled(byte[] data, out PacketRoomJoinCancelled packet)
+        {
+            packet = new PacketRoomJoinCancelled();
+            if (data.Length < 2 + 4 + 4 + ProtocolConstants.MaxPlayerNameLength)
+                return false;
+            if (data[0] != ProtocolConstants.Version || data[1] != (byte)Command.RoomJoinCancelled)
+                return false;
+            var reader = new PacketReader(data);
+            reader.ReadByte();
+            reader.ReadByte();
+            packet.RoomId = reader.ReadUInt32();
+            packet.PlayerId = reader.ReadUInt32();
+            packet.PlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
+            return true;
+        }
+
         public static bool TryReadRoomList(byte[] data, out PacketRoomList packet)
         {
             packet = new PacketRoomList();
@@ -178,6 +194,7 @@ namespace TopSpeed.Network
                 packet.SubjectPlayerNumber = reader.ReadByte();
                 packet.SubjectPlayerState = (PlayerState)reader.ReadByte();
                 packet.SubjectPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
+                packet.ActorPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
                 return true;
             }
             catch (ArgumentOutOfRangeException)

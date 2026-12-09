@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -23,11 +24,17 @@ namespace TopSpeed
     internal static class Program
     {
         private static int _exceptionHandled;
+        // The installer checks these names before replacing files. Keeping the
+        // mutex objects alive for the process lifetime is what makes the check
+        // work.
+        private static readonly List<Mutex?> InstanceMutexes = new List<Mutex?>();
 
         [STAThread]
         private static void Main()
         {
             RegisterGlobalExceptionHandlers();
+            InstanceMutexes.Add(CreateInstanceMutex("TopSpeedGameMutex"));
+            InstanceMutexes.Add(CreateInstanceMutex(@"Global\TopSpeedGameMutex"));
 
             try
             {
@@ -125,6 +132,22 @@ namespace TopSpeed
             private static extern uint timeEndPeriod(uint uPeriod);
         }
 #endif
+
+        private static Mutex? CreateInstanceMutex(string name)
+        {
+            try
+            {
+                return new Mutex(initiallyOwned: false, name);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return null;
+            }
+            catch (IOException)
+            {
+                return null;
+            }
+        }
 
         private static void HandleException(Exception exception)
         {

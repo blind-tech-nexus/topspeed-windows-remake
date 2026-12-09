@@ -123,6 +123,18 @@ namespace TopSpeed.Server.Protocol
             return buffer;
         }
 
+        public static byte[] WriteRoomJoinCancelled(PacketRoomJoinCancelled packet)
+        {
+            var buffer = WritePacketHeader(Command.RoomJoinCancelled, 4 + 4 + ProtocolConstants.MaxPlayerNameLength);
+            var writer = new PacketWriter(buffer);
+            writer.WriteByte(ProtocolConstants.Version);
+            writer.WriteByte((byte)Command.RoomJoinCancelled);
+            writer.WriteUInt32(packet.RoomId);
+            writer.WriteUInt32(packet.PlayerId);
+            writer.WriteFixedString(packet.PlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
+            return buffer;
+        }
+
         public static byte[] WriteRoomList(PacketRoomList list)
         {
             var count = Math.Min(list.Rooms.Length, ProtocolConstants.MaxRoomListEntries);
@@ -229,7 +241,8 @@ namespace TopSpeed.Server.Protocol
         public static byte[] WriteRoomEvent(PacketRoomEvent evt)
         {
             var payload = 4 + 4 + 4 + 4 + 1 + 4 + 1 + 1 + 1 + 1 + 1 + 4 + 4 +
-                ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength
+                ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength +
+                ProtocolConstants.MaxPlayerNameLength
                 + MeasureTrackRef(NormalizeTrackRef(evt.Track, evt.TrackName));
             var buffer = WritePacketHeader(Command.RoomEvent, payload);
             var writer = new PacketWriter(buffer);
@@ -254,6 +267,7 @@ namespace TopSpeed.Server.Protocol
             writer.WriteByte(evt.SubjectPlayerNumber);
             writer.WriteByte((byte)evt.SubjectPlayerState);
             writer.WriteFixedString(evt.SubjectPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
+            writer.WriteFixedString(evt.ActorPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
             return buffer;
         }
 
