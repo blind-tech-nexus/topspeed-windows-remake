@@ -110,6 +110,15 @@ namespace TopSpeed.Core.Multiplayer.Chat
                         ResolvePlayerName(roomEvent));
 
                 case RoomEventKind.ParticipantRenamed:
+                    if (!string.IsNullOrWhiteSpace(roomEvent.PreviousPlayerName)
+                        && !string.IsNullOrWhiteSpace(roomEvent.SubjectPlayerName))
+                    {
+                        return LocalizationService.Format(
+                            LocalizationService.Mark("{0} changed their name to {1}."),
+                            roomEvent.PreviousPlayerName.Trim(),
+                            roomEvent.SubjectPlayerName.Trim());
+                    }
+
                     return LocalizationService.Format(
                         LocalizationService.Mark("{0} changed their call sign."),
                         ResolvePlayerName(roomEvent));

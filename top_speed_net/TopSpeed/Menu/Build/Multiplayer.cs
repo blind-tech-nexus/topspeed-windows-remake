@@ -83,6 +83,26 @@ namespace TopSpeed.Menu
             return EmptyBackMenu("multiplayer_online_players", LocalizationService.Mark("Online players"));
         }
 
+        private MenuScreen BuildSideMessengerMenu()
+        {
+            return EmptyBackMenu("multiplayer_side_messenger", LocalizationService.Mark("Side messenger"));
+        }
+
+        private MenuScreen BuildSideMessengerChatMenu()
+        {
+            return EmptyBackMenu("multiplayer_side_messenger_chat", LocalizationService.Mark("Conversation"));
+        }
+
+        private MenuScreen BuildSideMessengerMessageMenu()
+        {
+            return EmptyBackMenu("multiplayer_side_messenger_message", LocalizationService.Mark("Message options"));
+        }
+
+        private MenuScreen BuildSideMessengerForwardMenu()
+        {
+            return EmptyBackMenu("multiplayer_side_messenger_forward", LocalizationService.Mark("Forward message"));
+        }
+
         private MenuScreen BuildMultiplayerRoomOptionsMenu()
         {
             return EmptyMenu("multiplayer_room_options");

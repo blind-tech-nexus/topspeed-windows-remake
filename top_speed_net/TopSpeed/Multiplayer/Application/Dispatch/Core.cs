@@ -55,6 +55,7 @@ namespace TopSpeed.Game
                 RegisterLive();
                 RegisterVoice();
                 RegisterChat();
+                RegisterSideMessages();
             }
 
             private readonly struct QueuedPacket

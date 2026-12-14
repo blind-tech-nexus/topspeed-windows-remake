@@ -65,6 +65,7 @@ namespace TopSpeed.Server
             ConsoleSink.WriteLine(LocalizationService.Mark("Options:"));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --port <number>         Server port (1-65535)."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --max-players <number>  Max connected players (1-255)."));
+            ConsoleSink.WriteLine(LocalizationService.Mark("  --server-name <name>    Server name shown on the local network."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --motd <text>           Message of the day."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --log-level <levels>    Comma-separated levels: error,warning,info,debug,all."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --log <levels>          Alias for --log-level."));
@@ -157,6 +158,12 @@ namespace TopSpeed.Server
             var motd = GetArgumentValue(args, "--motd");
             if (!string.IsNullOrWhiteSpace(motd))
                 settings.Motd = motd.Trim();
+
+            var serverName = GetArgumentValue(args, "--server-name");
+            if (string.IsNullOrWhiteSpace(serverName))
+                serverName = GetArgumentValue(args, "--name");
+            if (!string.IsNullOrWhiteSpace(serverName))
+                settings.Name = serverName.Trim();
         }
 
         private static bool TryGetIntArg(string[] args, string key, out int value)

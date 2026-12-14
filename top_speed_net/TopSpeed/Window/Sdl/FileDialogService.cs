@@ -59,6 +59,38 @@ namespace TopSpeed.Windowing.Sdl
                 initialFolder,
                 allowMany: false);
         }
+
+        public void PickMessengerFile(Action<string?> onCompleted)
+        {
+            if (onCompleted == null)
+                throw new ArgumentNullException(nameof(onCompleted));
+
+            var filters = new[]
+            {
+                new DialogFileFilter(
+                    TopSpeed.Localization.LocalizationService.Translate(
+                        TopSpeed.Localization.LocalizationService.Mark("Supported files")),
+                    TopSpeed.Protocol.SideMessageRules.BuildOpenFilePattern(dotted: false)),
+                new DialogFileFilter(
+                    TopSpeed.Localization.LocalizationService.Translate(
+                        TopSpeed.Localization.LocalizationService.Mark("All files")),
+                    "*")
+            };
+
+            FileDialogs.ShowOpenFile(
+                result =>
+                {
+                    if (result == null || result.WasCancelled || result.Paths.Length == 0)
+                    {
+                        onCompleted(null);
+                        return;
+                    }
+
+                    onCompleted(result.Paths[0]);
+                },
+                _window.NativeHandle,
+                filters);
+        }
     }
 }
 

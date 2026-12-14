@@ -242,7 +242,7 @@ namespace TopSpeed.Server.Protocol
         {
             var payload = 4 + 4 + 4 + 4 + 1 + 4 + 1 + 1 + 1 + 1 + 1 + 4 + 4 +
                 ProtocolConstants.MaxRoomNameLength + 4 + 1 + 1 + ProtocolConstants.MaxPlayerNameLength +
-                ProtocolConstants.MaxPlayerNameLength
+                ProtocolConstants.MaxPlayerNameLength + ProtocolConstants.MaxPlayerNameLength
                 + MeasureTrackRef(NormalizeTrackRef(evt.Track, evt.TrackName));
             var buffer = WritePacketHeader(Command.RoomEvent, payload);
             var writer = new PacketWriter(buffer);
@@ -268,6 +268,7 @@ namespace TopSpeed.Server.Protocol
             writer.WriteByte((byte)evt.SubjectPlayerState);
             writer.WriteFixedString(evt.SubjectPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
             writer.WriteFixedString(evt.ActorPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
+            writer.WriteFixedString(evt.PreviousPlayerName ?? string.Empty, ProtocolConstants.MaxPlayerNameLength);
             return buffer;
         }
 

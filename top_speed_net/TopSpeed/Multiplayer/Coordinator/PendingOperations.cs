@@ -45,6 +45,8 @@ namespace TopSpeed.Core.Multiplayer
                 return false;
             }
 
+            UpdateSideMessengerAttachments();
+
             if (UpdateTrackPackageUploadOperation())
                 return true;
 

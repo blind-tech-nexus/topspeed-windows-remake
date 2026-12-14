@@ -46,5 +46,20 @@ namespace TopSpeed.Core.Multiplayer
             OpenLoadoutExitConfirmation();
             return true;
         }
+
+        // Leaving the conversation stops an in-progress recording so the
+        // microphone is never left open behind another screen.
+        private bool HandleSideMessengerChatClose(CloseEvent _)
+        {
+            if (Messenger.Recording || !string.IsNullOrWhiteSpace(Messenger.RecordedVoicePath))
+                CancelSideMessageVoiceRecording();
+            _sideMessageVoicePlayer.Stop();
+            Messenger.ClearComposer();
+
+            // The player list underneath must reflect who is online now that the
+            // user is going back to it.
+            RequestSideMessengerPlayersRefresh();
+            return false;
+        }
     }
 }

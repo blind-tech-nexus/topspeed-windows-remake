@@ -248,6 +248,7 @@ namespace TopSpeed.Server.Network
                 _owner._endpointIndex.Remove(player.EndPoint.ToString());
                 _owner._endpointEpochIndex.TryRemove(player.EndPoint.ToString(), out _);
                 _owner._players.Remove(player.Id);
+                _owner._sideMessenger.OnPlayerRemoved(player.Id);
                 _owner._logger.Info(LocalizationService.Format(
                     LocalizationService.Mark("Connection removed: player={0}, endpoint={1}, room={2}, reason={3}, mappedReason={4}, mappedState={5}."),
                     player.Id,

@@ -51,6 +51,18 @@ namespace TopSpeed.Core.Multiplayer
         void HandleOnlinePlayers(PacketOnlinePlayers onlinePlayers);
         void HandleProtocolMessage(PacketProtocolMessage message);
         void HandlePlayerRenamed(string newName);
+
+        // Private side messenger packets.
+        void HandleSideMessageDelivery(PacketSideMessage message);
+        void HandleSideMessageHistoryBegin(PacketSideMessageHistoryBegin begin);
+        void HandleSideMessageHistoryEnd(uint peerId);
+        void HandleSideMessageDeleted(uint peerId, uint messageId);
+        void HandleSideMessageAttachmentProgress(PacketSideMessageAttachmentProgress progress);
+        void HandleSideMessageAttachmentChunk(PacketSideMessageAttachmentChunk chunk);
+        void HandleSideMessageAttachmentEnd(PacketSideMessageAttachmentEnd end);
+        void HandleSideMessageAttachmentCancel(PacketSideMessageAttachmentCancel cancel);
+        void HandleSideMessageSeenState(PacketSideMessageSeenState seen);
+
         void PlayConnectedSound();
         void StartConnectingSoundPulse();
         void StopConnectingSoundPulse();

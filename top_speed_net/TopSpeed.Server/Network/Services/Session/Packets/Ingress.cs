@@ -23,6 +23,7 @@ namespace TopSpeed.Server.Network
             RegisterVoicePackets();
             RegisterRoomPackets();
             RegisterChatPackets();
+            _sideMessenger.RegisterPackets(_pktReg);
         }
 
     }

@@ -18,6 +18,9 @@ namespace TopSpeed.Menu
         public bool SuppressPostActivateAnnouncement { get; }
         public MenuItemFlags Flags { get; }
         public bool Hidden { get; set; }
+        // Invoked whenever this item becomes the focused item. Chat screens use
+        // it to mark a received message as seen.
+        public Action? OnFocus { get; }
         public bool IsCloseItem => (Flags & MenuItemFlags.Close) != 0;
         public bool IsHidden => Hidden;
         public bool HasActions => _actions.Length > 0;
@@ -32,6 +35,7 @@ namespace TopSpeed.Menu
             string? hint = null,
             MenuItemFlags flags = MenuItemFlags.None,
             Func<string?>? hintProvider = null,
+            Action? onFocus = null,
             params MenuItemAction[] actions)
         {
             _text = text;
@@ -39,6 +43,7 @@ namespace TopSpeed.Menu
             Action = action;
             NextMenuId = nextMenuId;
             OnActivate = onActivate;
+            OnFocus = onFocus;
             SuppressPostActivateAnnouncement = suppressPostActivateAnnouncement;
             Hint = hint;
             _hintProvider = hintProvider;
@@ -56,6 +61,7 @@ namespace TopSpeed.Menu
             string? hint = null,
             MenuItemFlags flags = MenuItemFlags.None,
             Func<string?>? hintProvider = null,
+            Action? onFocus = null,
             params MenuItemAction[] actions)
         {
             _text = string.Empty;
@@ -63,6 +69,7 @@ namespace TopSpeed.Menu
             Action = action;
             NextMenuId = nextMenuId;
             OnActivate = onActivate;
+            OnFocus = onFocus;
             SuppressPostActivateAnnouncement = suppressPostActivateAnnouncement;
             Hint = hint;
             _hintProvider = hintProvider;

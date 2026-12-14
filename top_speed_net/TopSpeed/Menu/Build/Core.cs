@@ -76,6 +76,10 @@ namespace TopSpeed.Menu
             _menu.Register(BuildMultiplayerRoomPlayersMenu());
             _menu.Register(BuildMultiplayerRoomPlayerActionsMenu());
             _menu.Register(BuildMultiplayerOnlinePlayersMenu());
+            _menu.Register(BuildSideMessengerMenu());
+            _menu.Register(BuildSideMessengerChatMenu());
+            _menu.Register(BuildSideMessengerMessageMenu());
+            _menu.Register(BuildSideMessengerForwardMenu());
             _menu.Register(BuildMultiplayerRoomOptionsMenu());
             _menu.Register(BuildMultiplayerRoomGameRulesMenu());
             _menu.Register(BuildMultiplayerRoomTrackTypeMenu());

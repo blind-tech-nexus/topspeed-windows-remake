@@ -15,6 +15,7 @@ namespace TopSpeed.Core.Multiplayer
         {
             _state.Rooms.ApplyOnlinePlayers(onlinePlayers);
             _roomUi.HandleOnlinePlayers();
+            HandleSideMessengerPlayers();
         }
     }
 }

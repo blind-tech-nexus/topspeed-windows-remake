@@ -33,12 +33,19 @@ namespace TopSpeed.Data
         {
             var vehicle = VehicleCatalog.Vehicles[vehicleIndex];
             var requirement = ResolveGearRequirementText(vehicle);
+            var speed = LocalizationService.Format(
+                LocalizationService.Mark("maximum speed {0} kilometers per hour"),
+                (int)Math.Round(vehicle.TopSpeed));
             return string.IsNullOrEmpty(requirement)
-                ? vehicle.Name
-                : LocalizationService.Format(
+                ? LocalizationService.Format(
                     LocalizationService.Mark("{0}, {1}"),
                     vehicle.Name,
-                    requirement);
+                    speed)
+                : LocalizationService.Format(
+                    LocalizationService.Mark("{0}, {1}, {2}"),
+                    vehicle.Name,
+                    requirement,
+                    speed);
         }
 
         // A car that only accepts one kind of gearbox says so in the list, so a

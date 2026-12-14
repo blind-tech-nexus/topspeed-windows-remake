@@ -147,8 +147,17 @@ namespace TopSpeed.Server.Network
                 var trackName = _rooms.Count == 1
                     ? _rooms.Values.First().TrackName
                     : (_rooms.Count > 1 ? LocalizationService.Mark("multiple") : string.Empty);
-                return new ServerSnapshot(SnapshotServerName, _config.Port, _config.MaxPlayers, _players.Count, raceStarted, trackSelected, trackName);
+                return new ServerSnapshot(ResolveServerName(), _config.Port, _config.MaxPlayers, _players.Count, raceStarted, trackSelected, trackName);
             }
+        }
+
+        private string ResolveServerName()
+        {
+            var configured = (_config.Name ?? string.Empty).Trim();
+            if (configured.Length == 0)
+                return SnapshotServerName;
+            // The local network discovery response carries a 32 character name.
+            return configured.Length > 32 ? configured.Substring(0, 32) : configured;
         }
 
         public void Dispose()

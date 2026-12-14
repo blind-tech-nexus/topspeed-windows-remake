@@ -379,6 +379,9 @@ namespace TopSpeed.Protocol
         // Room event actor (for example the admin who removed or banned a
         // participant). Empty for events that have no actor.
         public string ActorPlayerName = string.Empty;
+        // Previous call sign for a rename event. Lets every listener announce
+        // "old changed their name to new" instead of just the new name.
+        public string PreviousPlayerName = string.Empty;
     }
 
     public sealed class PacketRoomRaceStateChanged

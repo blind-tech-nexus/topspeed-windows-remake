@@ -92,6 +92,7 @@ namespace TopSpeed.Server.Network
                 return;
             }
 
+            var previousName = (player.Name ?? string.Empty).Trim();
             player.Name = validation.NormalizedName;
             SendStream(player, PacketSerializer.WritePlayerRename(player.Name), PacketStream.Control);
 
@@ -104,7 +105,8 @@ namespace TopSpeed.Server.Network
                     player.Id,
                     player.PlayerNumber,
                     player.State,
-                    player.Name);
+                    player.Name,
+                    previousName: previousName);
                 _notify.BroadcastRoomState(room);
             }
         }

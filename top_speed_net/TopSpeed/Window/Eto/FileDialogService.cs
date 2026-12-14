@@ -64,5 +64,35 @@ namespace TopSpeed.Windowing.Eto
                 onCompleted(selectedFolder);
             });
         }
+
+        public void PickMessengerFile(Action<string?> onCompleted)
+        {
+            if (onCompleted == null)
+                throw new ArgumentNullException(nameof(onCompleted));
+
+            Application.Instance.AsyncInvoke(() =>
+            {
+                string? selectedPath = null;
+                using (var dialog = new OpenFileDialog())
+                {
+                    dialog.Title = LocalizationService.Translate(LocalizationService.Mark("Select a file to send"));
+                    dialog.Filters.Add(new FileFilter(
+                        LocalizationService.Translate(LocalizationService.Mark("Supported files")),
+                        SplitPattern(TopSpeed.Protocol.SideMessageRules.BuildOpenFilePattern(dotted: true))));
+                    dialog.Filters.Add(new FileFilter(LocalizationService.Translate(LocalizationService.Mark("All files")), ".*"));
+
+                    if (dialog.ShowDialog(_window.MainForm) == DialogResult.Ok)
+                        selectedPath = dialog.FileName;
+                }
+
+                _window.ReleaseAllKeys();
+                onCompleted(selectedPath);
+            });
+        }
+
+        private static string[] SplitPattern(string pattern)
+        {
+            return (pattern ?? string.Empty).Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries);
+        }
     }
 }

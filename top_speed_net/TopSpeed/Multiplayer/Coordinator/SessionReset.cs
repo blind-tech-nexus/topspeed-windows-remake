@@ -50,6 +50,7 @@ namespace TopSpeed.Core.Multiplayer
             SetClientState(MultiplayerClientState.Disconnected);
             _state.Chat.History.Clear();
             _state.Communicator.Reset();
+            ResetSideMessengerSession();
             RebuildLobbyMenu();
             RebuildCreateRoomMenu();
             RebuildSavedServersMenu();

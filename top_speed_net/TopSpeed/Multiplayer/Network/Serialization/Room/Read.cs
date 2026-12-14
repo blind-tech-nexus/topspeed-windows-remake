@@ -195,6 +195,7 @@ namespace TopSpeed.Network
                 packet.SubjectPlayerState = (PlayerState)reader.ReadByte();
                 packet.SubjectPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
                 packet.ActorPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
+                packet.PreviousPlayerName = reader.ReadFixedString(ProtocolConstants.MaxPlayerNameLength);
                 return true;
             }
             catch (ArgumentOutOfRangeException)

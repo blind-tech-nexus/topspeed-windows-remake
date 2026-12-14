@@ -57,6 +57,14 @@ namespace TopSpeed.Core.Multiplayer
             if (!room.InRoom)
                 return;
 
+            // Only the room admin may open another player's options. Everyone
+            // else is told why the selection did nothing.
+            if (!room.IsHost)
+            {
+                _speech.Speak(LocalizationService.Mark("You can't change options of this room."));
+                return;
+            }
+
             var name = ResolveRoomParticipantName(player);
             var items = new List<MenuItem>
             {
@@ -67,7 +75,7 @@ namespace TopSpeed.Core.Multiplayer
 
             var session = SessionOrNull();
             var localPlayerId = session?.PlayerId ?? 0u;
-            if (room.IsHost && player.PlayerId != localPlayerId && player.PlayerId != room.HostPlayerId)
+            if (player.PlayerId != localPlayerId && player.PlayerId != room.HostPlayerId)
             {
                 var target = player;
                 items.Add(new MenuItem(
@@ -84,8 +92,8 @@ namespace TopSpeed.Core.Multiplayer
                     onActivate: () => ConfirmRoomMemberAction(target, RoomMemberAction.Ban)));
             }
 
-            items.Add(new MenuItem(LocalizationService.Mark("Go back"), MenuAction.None, flags: MenuItemFlags.Close));
-
+            // ScreenSpec.Back appends the single "Go back" item. Adding another
+            // one here produced two identical entries.
             _menu.SetScreens(
                 MultiplayerMenuKeys.RoomPlayerActions,
                 new[]

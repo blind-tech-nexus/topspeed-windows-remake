@@ -13,6 +13,7 @@ namespace TopSpeed.Core.Multiplayer
         private const string MultiplayerChatShortcutActionId = "multiplayer_chat";
         private const string MultiplayerRoomChatShortcutActionId = "multiplayer_room_chat";
         private const string MultiplayerRoomRulesShortcutActionId = "multiplayer_room_rules";
+        private const string MultiplayerSideMessengerShortcutActionId = "multiplayer_side_messenger_open";
         private const string MultiplayerBufferPreviousItemShortcutActionId = "multiplayer_buffer_prev_item";
         private const string MultiplayerBufferNextItemShortcutActionId = "multiplayer_buffer_next_item";
         private const string MultiplayerBufferFirstItemShortcutActionId = "multiplayer_buffer_first_item";
@@ -56,7 +57,11 @@ namespace TopSpeed.Core.Multiplayer
             MultiplayerMenuKeys.RoomTrackCustom,
             MultiplayerMenuKeys.RoomTrackLocalCustom,
             MultiplayerMenuKeys.LoadoutVehicle,
-            MultiplayerMenuKeys.LoadoutTransmission
+            MultiplayerMenuKeys.LoadoutTransmission,
+            MultiplayerMenuKeys.SideMessenger,
+            MultiplayerMenuKeys.SideMessengerChat,
+            MultiplayerMenuKeys.SideMessengerMessage,
+            MultiplayerMenuKeys.SideMessengerForward
         };
 
         internal void ConfigureMenuCloseHandlersCore()
@@ -105,6 +110,14 @@ namespace TopSpeed.Core.Multiplayer
                 ShortcutModifiers.None,
                 AnnounceCurrentRoomGameRules,
                 () => IsInRoomCore);
+
+            _menu.RegisterShortcutAction(
+                MultiplayerSideMessengerShortcutActionId,
+                LocalizationService.Mark("Open side messenger"),
+                LocalizationService.Mark("Opens the private side messenger so you can message any connected player."),
+                Key.M,
+                new ShortcutModifiers(shift: false, control: true, alt: false),
+                OpenSideMessenger);
 
             _menu.RegisterShortcutAction(
                 MultiplayerBufferPreviousItemShortcutActionId,
@@ -294,6 +307,7 @@ namespace TopSpeed.Core.Multiplayer
 #endif
                     MultiplayerChatShortcutActionId,
                     MultiplayerRoomChatShortcutActionId,
+                    MultiplayerSideMessengerShortcutActionId,
                     MultiplayerBufferPreviousItemShortcutActionId,
                     MultiplayerBufferNextItemShortcutActionId,
                     MultiplayerBufferFirstItemShortcutActionId,
@@ -337,6 +351,7 @@ namespace TopSpeed.Core.Multiplayer
                 LocalizationService.Mark("Room controls"));
 
             _menu.SetClose(MultiplayerMenuKeys.LoadoutVehicle, HandleLoadoutVehicleClose);
+            _menu.SetClose(MultiplayerMenuKeys.SideMessengerChat, HandleSideMessengerChatClose);
         }
 
         private static void NoOpShortcutAction()

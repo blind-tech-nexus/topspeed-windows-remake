@@ -8,6 +8,7 @@ namespace TopSpeed.Server.Config
         public int Port { get; set; } = 28630;
         public int DiscoveryPort { get; set; } = 28631;
         public int MaxPlayers { get; set; } = 64;
+        public string Name { get; set; } = string.Empty;
         public string Motd { get; set; } = string.Empty;
         [JsonPropertyName("features")]
         public ServerFeaturesSettings Features { get; set; } = new ServerFeaturesSettings();

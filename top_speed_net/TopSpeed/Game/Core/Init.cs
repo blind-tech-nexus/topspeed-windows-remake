@@ -116,6 +116,7 @@ namespace TopSpeed.Game
                 speech,
                 _settings,
                 _multiplayerConnector,
+                _fileDialogs,
                 BeginPromptTextInput,
                 text => _clipboard.TrySetText(text),
                 SaveSettings,

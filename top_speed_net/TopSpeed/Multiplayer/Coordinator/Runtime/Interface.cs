@@ -1,3 +1,5 @@
+using TopSpeed.Protocol;
+
 namespace TopSpeed.Core.Multiplayer
 {
     internal sealed partial class MultiplayerCoordinator
@@ -130,6 +132,55 @@ namespace TopSpeed.Core.Multiplayer
         uint IMultiplayerRuntime.GetCurrentRaceEffectiveGameRules()
         {
             return GetCurrentRaceEffectiveGameRules();
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageDelivery(PacketSideMessage message)
+        {
+            ApplySideMessageDelivery(message);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageHistoryBegin(PacketSideMessageHistoryBegin begin)
+        {
+            ApplySideMessageHistoryBegin(begin);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageHistoryEnd(uint peerId)
+        {
+            ApplySideMessageHistoryEnd(peerId);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageDeleted(uint peerId, uint messageId)
+        {
+            ApplySideMessageDeleted(peerId, messageId);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageAttachmentProgress(PacketSideMessageAttachmentProgress progress)
+        {
+            if (progress != null)
+                ApplySideMessageAttachmentProgress(progress);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageAttachmentChunk(PacketSideMessageAttachmentChunk chunk)
+        {
+            if (chunk != null)
+                ApplySideMessageAttachmentChunk(chunk);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageAttachmentEnd(PacketSideMessageAttachmentEnd end)
+        {
+            if (end != null)
+                ApplySideMessageAttachmentEnd(end);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageAttachmentCancel(PacketSideMessageAttachmentCancel cancel)
+        {
+            ApplySideMessageAttachmentCancel(cancel);
+        }
+
+        void IMultiplayerRuntime.HandleSideMessageSeenState(PacketSideMessageSeenState seen)
+        {
+            if (seen != null)
+                ApplySideMessageSeen(seen.PeerId, seen.MessageId, seen.SeenUtcTicks);
         }
     }
 }

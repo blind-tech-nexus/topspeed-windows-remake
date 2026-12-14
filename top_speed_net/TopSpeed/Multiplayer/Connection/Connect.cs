@@ -154,17 +154,29 @@ namespace TopSpeed.Core.Multiplayer
             PlayNetworkSound("connected.ogg");
 
             var welcome = LocalizationService.Mark("Connected to server.");
-            if (!string.IsNullOrWhiteSpace(result.Motd))
-            {
-                welcome = LocalizationService.Format(
-                    LocalizationService.Mark("{0} Message of the day: {1}."),
-                    welcome,
-                    result.Motd);
-            }
             _speech.Speak(welcome);
             _menu.FadeOutMenuMusic();
             _menu.ShowRoot(MultiplayerMenuKeys.Lobby);
             _enterMenuState();
+            ShowMotdDialog(result.Motd);
+        }
+
+        // The server's message of the day is shown once per connection, as a
+        // dialog the player dismisses with the OK button.
+        private void ShowMotdDialog(string? motd)
+        {
+            var text = (motd ?? string.Empty).Trim();
+            if (text.Length == 0)
+                return;
+
+            var dialog = new Dialog(
+                LocalizationService.Mark("Message of the day"),
+                text,
+                QuestionId.Ok,
+                null,
+                null,
+                new DialogButton(QuestionId.Ok, LocalizationService.Mark("OK"), null, DialogButtonFlags.Default));
+            _dialogs.Show(dialog);
         }
 
         private void ShowCompatibilityDialog(CompatibilityNotice notice)

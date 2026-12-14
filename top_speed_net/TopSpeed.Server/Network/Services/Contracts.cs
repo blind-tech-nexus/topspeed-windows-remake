@@ -73,7 +73,7 @@ namespace TopSpeed.Server.Network
         void SendRoomGet(PlayerConnection player, GameRoom? room);
         void BroadcastRoomState(GameRoom room);
         void RoomLifecycle(GameRoom room, RoomEventKind kind);
-        void RoomParticipant(GameRoom room, RoomEventKind kind, uint playerId, byte playerNumber, PlayerState state, string name, string actorName = "");
+        void RoomParticipant(GameRoom room, RoomEventKind kind, uint playerId, byte playerNumber, PlayerState state, string name, string actorName = "", string previousName = "");
         void ReplayRoomEventsTo(PlayerConnection player, GameRoom room, uint afterSequence);
         void ToRoom(GameRoom room, byte[] payload, PacketStream stream);
         void ToRoom(GameRoom room, byte[] payload, PacketStream stream, PacketDeliveryKind delivery);
@@ -103,6 +103,12 @@ namespace TopSpeed.Server.Network
     internal interface IChatService
     {
         void RegisterPackets(ServerPktReg registry);
+    }
+
+    internal interface ISideMessageService
+    {
+        void RegisterPackets(ServerPktReg registry);
+        void OnPlayerRemoved(uint playerId);
     }
 
     internal interface IMediaService

@@ -9,6 +9,7 @@ namespace TopSpeed.Core.Multiplayer
         public CoordinatorChatState Chat { get; } = new CoordinatorChatState();
         public CommunicatorState Communicator { get; } = new CommunicatorState();
         public CoordinatorSavedServersState SavedServers { get; } = new CoordinatorSavedServersState();
+        public SideMessengerState SideMessenger { get; } = new SideMessengerState();
     }
 }
 

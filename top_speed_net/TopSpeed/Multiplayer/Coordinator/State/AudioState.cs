@@ -19,6 +19,8 @@ namespace TopSpeed.Core.Multiplayer
         public SoundAsset? RoomChatSound;
         public SoundAsset? BufferSwitchSound;
         public SoundAsset? CommunicatorFrequencyAdjustSound;
+        public SoundAsset? MessageSendSound;
+        public SoundAsset? MessageReceiveSound;
     }
 }
 

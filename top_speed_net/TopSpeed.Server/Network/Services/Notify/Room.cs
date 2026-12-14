@@ -127,7 +127,7 @@ namespace TopSpeed.Server.Network
                 ToRoom(room, payload, PacketStream.Room);
             }
 
-            public void RoomParticipant(GameRoom room, RoomEventKind kind, uint playerId, byte playerNumber, PlayerState state, string name, string actorName = "")
+            public void RoomParticipant(GameRoom room, RoomEventKind kind, uint playerId, byte playerNumber, PlayerState state, string name, string actorName = "", string previousName = "")
             {
                 var evt = CreateRoomEvent(room, kind);
                 evt.SubjectPlayerId = playerId;
@@ -135,6 +135,7 @@ namespace TopSpeed.Server.Network
                 evt.SubjectPlayerState = state;
                 evt.SubjectPlayerName = name ?? string.Empty;
                 evt.ActorPlayerName = actorName ?? string.Empty;
+                evt.PreviousPlayerName = previousName ?? string.Empty;
                 var payload = PacketSerializer.WriteRoomEvent(evt);
                 RoomEventJournal.Record(room, Command.RoomEvent, evt.EventSequence, payload, PacketStream.Room);
 

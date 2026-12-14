@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 06:53+0545\n"
+"POT-Creation-Date: 2026-12-10 15:21+0545\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,6 +51,14 @@ msgstr ""
 msgid ""
 "A new version of Top Speed was detected. Your current version is {0}. The "
 "new version is {1}. Would you like to download the update?"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Flow.cs
+msgid "A player"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+msgid "A received file could not be saved."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Core/Settings/Manager/Apply/Network.cs
@@ -104,6 +112,12 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Speech.cs
 msgid "Adjust the speech rate for the current backend."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Window/Eto/FileDialogService.cs
+#: top_speed_net/TopSpeed/Window/Sdl/FileDialogService.cs
+#: top_speed_net/TopSpeed/Window/WinForms/FileDialogService.cs
+msgid "All files"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
@@ -160,8 +174,16 @@ msgstr ""
 msgid "Apostrophe"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Application"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Applications"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Archive"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Session.cs
@@ -221,10 +243,15 @@ msgstr ""
 msgid "At this rate the crash sound is becoming your theme music."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Attachment"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
 msgid "Attempting to connect, please wait..."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
 #: top_speed_net/TopSpeed/Menu/Build/Options/Main.cs
 msgid "Audio"
 msgstr ""
@@ -486,6 +513,8 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/TrackPackages/UploadProgress.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Delete.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
 msgid "Cancel"
 msgstr ""
 
@@ -499,6 +528,18 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Create.cs
 msgid "Cancel room creation"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Cancel sending this message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Cancel voice message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Cancel voice recording"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Rename.cs
@@ -559,6 +600,12 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Dialogs/Choice.cs
 msgid "Choice"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid ""
+"Choose a document, picture, audio file, or video file to send. Files up to "
+"200 megabytes are supported."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Menu/Device.cs
@@ -924,6 +971,15 @@ msgid ""
 "stop."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
+msgid "Conversation"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "Conversation with {0}"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Menu/About.cs
 msgid "Copied to clipboard."
 msgstr ""
@@ -1169,7 +1225,13 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 #: top_speed_net/TopSpeed/Multiplayer/SavedServers/Menu.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Delete.cs
 msgid "Delete"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Delete.cs
+msgid "Delete this message?"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/SavedServers/Delete.cs
@@ -1241,10 +1303,20 @@ msgstr ""
 msgid "Download update"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "Download {0}"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Updates/Dialog.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/TrackPackages/DownloadProgress.cs
 #, csharp-format
 msgid "Downloaded size: {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+#, csharp-format
+msgid "Downloaded {0} to {1}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Application/TrackPackages/DownloadProgress.cs
@@ -1253,6 +1325,15 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Updates/Dialog.cs
 msgid "Downloading update..."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Downloads this file to your Downloads folder."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "Draft: {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
@@ -1295,6 +1376,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
 msgid "Edit the proxy URL used for update package downloads."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Empty message"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Audio.cs
@@ -1395,6 +1480,10 @@ msgstr ""
 msgid "Enter the game window title, up to {0} characters."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Enter the message text, then choose Send message."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 msgid "Enter the new room name."
 msgstr ""
@@ -1450,6 +1539,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 msgid "Even the walls were probably tired of this by the end."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Excel spreadsheet"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -1525,6 +1618,10 @@ msgstr ""
 msgid "Failed to send {0}. Please check your connection."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "Failed to start the file transfer. Please check your connection."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Application/Communicator/Runtime/MediaLocal.cs
 msgid "Failed to stream communicator media to the server."
 msgstr ""
@@ -1550,6 +1647,10 @@ msgstr ""
 msgid "Fiat 500"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "File"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Updates/Dialog.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/TrackPackages/DownloadProgress.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/TrackPackages/UploadProgress.cs
@@ -1560,6 +1661,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Core/Selection/SourceBase.cs
 #, csharp-format
 msgid "File: {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+#, csharp-format
+msgid "Files must be between 1 byte and {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -1585,6 +1691,15 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
 msgid "Ford Mustang 1969"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Forward"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+msgid "Forward message"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Core/TrackList.cs
@@ -1679,7 +1794,6 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Runtime/Screen/Core.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/Race/Runtime.cs
-#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 msgid "Go back"
 msgstr ""
 
@@ -1922,9 +2036,18 @@ msgstr ""
 msgid "Ireland"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Delete.cs
+msgid ""
+"It is removed from your side of the conversation. This cannot be undone."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/TrackList.cs
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
 msgid "Italy"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "JSON file"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
@@ -2364,8 +2487,34 @@ msgstr ""
 msgid "Mercedes Sprinter"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+#, csharp-format
+msgid "Message forwarded to {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
+msgid "Message of the day"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Message options"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+msgid "Message ready. Choose Send message."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+msgid "Message sent."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Options/Audio.cs
 msgid "Microphone input gain"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "Microphone permission is required to record a voice message."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
@@ -2621,14 +2770,24 @@ msgstr ""
 msgid "No media file selected."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "No messages"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
 #: top_speed_net/TopSpeed/Multiplayer/Chat/Buffers.cs
 #: top_speed_net/TopSpeed/Multiplayer/Coordinator/Chat/Screens.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 msgid "No messages yet."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Draft.cs
 msgid "No option changes to apply."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "No other players are connected right now."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/PitAreaWarning.cs
@@ -2647,6 +2806,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Panels/RadioPanel/Playback.cs
 msgid "No radio media loaded."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/VoiceRecorder.cs
+msgid "No recording is in progress."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Network/Connect/Connector/Connect.cs
@@ -2722,6 +2885,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Name.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/TrackPackages/Catalog.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/VehiclePackages/LoadoutCatalog.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Delete.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 msgid "Not connected to a server."
 msgstr ""
 
@@ -2774,6 +2942,7 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
 msgid "OK"
 msgstr ""
 
@@ -2809,6 +2978,10 @@ msgstr ""
 msgid "Online server events"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+msgid "Only text messages can be forwarded."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/LoadoutExit.cs
 msgid "Only the host can cancel the current game."
 msgstr ""
@@ -2834,12 +3007,20 @@ msgstr ""
 msgid "Only you are connected right now."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "Open a conversation before sending a file."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 msgid "Open global chat"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 msgid "Open room chat"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
+msgid "Open side messenger"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
@@ -2858,6 +3039,11 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 msgid "Opens frequency input for the channel."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
+msgid ""
+"Opens the private side messenger so you can message any connected player."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
@@ -2888,6 +3074,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 msgid "Outstanding run! New personal record."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "PDF document"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
@@ -2936,6 +3126,7 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 #: top_speed_net/TopSpeed/Input/Drive/Bind.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
 msgid "Pause"
 msgstr ""
 
@@ -2954,6 +3145,10 @@ msgstr ""
 msgid "Percentage: {0}%"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Photo"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Ping.cs
 msgid "Ping check already in progress."
 msgstr ""
@@ -2968,6 +3163,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/PitStop.cs
 msgid "Pitting this time"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "Play"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
@@ -3003,6 +3202,8 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 #, csharp-format
 msgid "Player {0}"
 msgstr ""
@@ -3014,6 +3215,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
 msgid "Players in room"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Plays or pauses this voice message."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
@@ -3046,6 +3251,10 @@ msgstr ""
 msgid "Portugal"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "PowerPoint presentation"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
 msgid "Preparing to race"
 msgstr ""
@@ -3057,6 +3266,10 @@ msgstr ""
 #: top_speed_net/TopSpeed/Menu/Build/Helpers.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Menus.cs
 msgid "Press ENTER to change."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Press ENTER to choose a file."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Create.cs
@@ -3073,6 +3286,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Helpers.cs
 msgid "Press ENTER to toggle."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Press ENTER to type a message."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
@@ -3332,6 +3549,11 @@ msgstr ""
 msgid "Received media is empty."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+#, csharp-format
+msgid "Received {0}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Application/Reconnect.cs
 msgid "Reconnected to server."
 msgstr ""
@@ -3352,6 +3574,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
 msgid "Reconnection is in progress. Disconnecting now."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "Recording. Choose Stop voice recording when you are finished."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Pit/PitStopMenu.cs
@@ -3377,6 +3603,28 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 msgid "Replace vehicle?"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Replied message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Reply"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Reply cancelled."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+#, csharp-format
+msgid "Replying to {0}. Write your reply."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "Replying to {0}: {1}. Activate to cancel the reply."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Drive/Bind.cs
@@ -3671,6 +3919,10 @@ msgid ""
 "include 'dct'."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Seen"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
 #, csharp-format
 msgid ""
@@ -3717,6 +3969,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Menu/Build/Drive/Vehicles.cs
 #: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
 msgid "Select a custom vehicle"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Window/Eto/FileDialogService.cs
+#: top_speed_net/TopSpeed/Window/WinForms/FileDialogService.cs
+msgid "Select a file to send"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Window/Eto/FileDialogService.cs
@@ -3781,6 +4038,45 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Semicolon"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "Send"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Send files"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Send message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
+msgid "Send private messages, voice messages, and files to a connected player."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Send voice message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+#, csharp-format
+msgid "Send {0}?"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+msgid "Sending cancelled."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+#, csharp-format
+msgid "Sending {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+#, csharp-format
+msgid "Sent {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -3935,6 +4231,10 @@ msgstr ""
 msgid "Shortcuts in {0} were reset to defaults."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "Show the replied message"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Panels/RadioPanel/Playback.cs
 #: top_speed_net/TopSpeed/Drive/Panels/RadioPanel/Selection.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/Communicator/Runtime/MediaLocal.cs
@@ -3945,6 +4245,17 @@ msgstr ""
 #: top_speed_net/TopSpeed/Drive/Panels/RadioPanel/Selection.cs
 #: top_speed_net/TopSpeed/Multiplayer/Application/Communicator/Runtime/MediaLocal.cs
 msgid "Shuffle mode on."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Flow.cs
+#, csharp-format
+msgid "Side Messenger: {0} sent you a message."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Multiplayer.cs
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Side messenger"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
@@ -4125,6 +4436,10 @@ msgstr ""
 msgid "Stop the game"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Stop voice recording"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Drive/Tracks.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/TrackSelection.cs
 msgid "Street adventure"
@@ -4140,6 +4455,12 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 msgid "Summary of your latest time trial run:"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Window/Eto/FileDialogService.cs
+#: top_speed_net/TopSpeed/Window/Sdl/FileDialogService.cs
+#: top_speed_net/TopSpeed/Window/WinForms/FileDialogService.cs
+msgid "Supported files"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Volume.cs
@@ -4190,6 +4511,10 @@ msgstr ""
 msgid "Swipe up to change."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Swipe up to choose a file."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Create.cs
 msgid "Swipe up to enter a room name."
 msgstr ""
@@ -4204,6 +4529,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Helpers.cs
 msgid "Swipe up to toggle."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Swipe up to type a message."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Drive.cs
@@ -4244,12 +4573,24 @@ msgstr ""
 msgid "Tab"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Text document"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Mapping/Handler/Controller.cs
 msgid "That control is already in use."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 msgid "That crash count takes real effort, and not the good kind."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "That file name cannot be sent."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "That file type is not supported by the messenger."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Mapping/Handler/Keyboard.cs
@@ -4270,6 +4611,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Shortcuts/Mapping.cs
 msgid "That shortcut is already in use in this shortcut group."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+msgid "That transfer is no longer running."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -4359,6 +4704,14 @@ msgid ""
 "this error before continuing."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+msgid "The file could not be downloaded."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+msgid "The file is no longer available on this device."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 msgid "The following are the details of all players."
 msgstr ""
@@ -4410,6 +4763,19 @@ msgstr ""
 msgid "The mechanics are going to need a very long evening."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+msgid "The message was shortened to the maximum length."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "The microphone could not be started."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+#, csharp-format
+msgid "The microphone could not be started: {0}"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/Settings/Manager/Apply/Core.cs
 msgid ""
 "The network section is missing. Defaults were used for network settings."
@@ -4426,6 +4792,23 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Core/Settings/Manager/Apply/Core.cs
 msgid "The race section is missing. Defaults were used for race settings."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "The recorded voice message cannot be sent."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "The recording could not be saved."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/VoiceRecorder.cs
+msgid "The recording is too short to send."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+#, csharp-format
+msgid "The replied message is: {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Menu/Help.cs
@@ -4451,6 +4834,18 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/TrackPackages/Build/Errors.cs
 msgid "The selected custom track is invalid."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "The selected file could not be read."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "The selected file does not exist."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+msgid "The selected file path is invalid."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Panels/RadioPanel/Playlist.cs
@@ -4529,6 +4924,15 @@ msgstr ""
 msgid "The track gave you several chances, and you used them creatively."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+#, csharp-format
+msgid "The transfer of {0} expired."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/MediaPump.cs
+msgid "The transfer was stopped."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Core/Settings/Manager/Apply/Core.cs
 msgid "The ui section is missing. Defaults were used for menu settings."
 msgstr ""
@@ -4566,6 +4970,14 @@ msgstr ""
 msgid "The value '{0}' for the key '{1}' could not be parsed as Boolean. {2}"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "The voice message could not be played."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "The voice message is no longer available on this device."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Protocol/RoomTexts.cs
 msgid "There are no bots to remove."
 msgstr ""
@@ -4598,6 +5010,10 @@ msgstr ""
 msgid ""
 "This permanently deletes the vehicle saved as \"{0}\" and puts the "
 "downloaded \"{1}\" there instead. Are you sure?"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "This player"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Network/Connect/Connector/Poll.cs
@@ -4819,6 +5235,10 @@ msgstr ""
 msgid "Turns voice activation mode on or off."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+msgid "Type a message before sending."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Menu/Device.cs
 msgid "Unable to activate the selected controller."
 msgstr ""
@@ -4939,6 +5359,14 @@ msgstr ""
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 #, csharp-format
 msgid "Unknown weather key '{0}'."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Unread messages"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Unseen"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Network/DisconnectMapping.cs
@@ -5119,6 +5547,10 @@ msgstr ""
 msgid "Vehicle not saved"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Video"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs
 msgid "View Players"
 msgstr ""
@@ -5152,6 +5584,20 @@ msgstr ""
 #: top_speed_net/TopSpeed/Game/Settings/Audio.cs
 #, csharp-format
 msgid "Voice input set to {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "Voice message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid "Voice message cancelled."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Voice.cs
+msgid ""
+"Voice message recorded. Choose Send voice message or Cancel voice message."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Speech.cs
@@ -5188,6 +5634,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 msgid "Weather transition seconds must be finite and non-negative."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Web document"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Menu/Wizard.cs
@@ -5354,6 +5804,20 @@ msgid ""
 "certain areas, such as the pit stop menu. When checked, it works everywhere."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Word document"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "Write your message to {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+#, csharp-format
+msgid "Write your message to {0}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "X minus"
 msgstr ""
@@ -5410,6 +5874,10 @@ msgstr ""
 msgid "Yes, replace it"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "You"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 #, csharp-format
 msgid "You accepted {0} into your room."
@@ -5448,6 +5916,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Updates/Install.cs
 msgid "You can download the update again or install manually."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/Players.cs
+msgid "You can't change options of this room."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -5501,6 +5973,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Input/Mapping/Handler/Keyboard.cs
 #, csharp-format
 msgid "You pressed {0}. Choose a modifier option."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "You replied {0}: {1}, sent at {2}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -5585,6 +6062,14 @@ msgstr ""
 msgid "Z plus"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "a message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Actions.cs
+msgid "a message that is no longer available"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
 msgid "add bot request"
 msgstr ""
@@ -5612,6 +6097,7 @@ msgid "automatic"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 msgid "available"
 msgstr ""
 
@@ -5621,6 +6107,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Speech.cs
 msgid "braille"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "cancelled"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Items/CheckBox.cs
@@ -5690,12 +6180,21 @@ msgstr ""
 msgid "engine_displacement_l must be between {0} and {1} liters."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "failed"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
 msgid "finished"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Drive.cs
 msgid "fixed distance"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "forwarded from {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
@@ -5857,6 +6356,27 @@ msgstr ""
 msgid "max_rpm must be greater than or equal to idle_rpm."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Data/VehicleCatalogOrdering.cs
+#, csharp-format
+msgid "maximum speed {0} kilometers per hour"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Composer.cs
+msgid "message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Delete.cs
+msgid "message delete request"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Forwarding.cs
+msgid "message forward request"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "message history request"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
 msgid "metric"
 msgstr ""
@@ -5912,6 +6432,7 @@ msgid "one-on-one"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 msgid "online players request"
 msgstr ""
 
@@ -5969,6 +6490,14 @@ msgstr ""
 msgid "playing"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "preparing to race"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Discovery.cs
+msgid "race in progress"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/LoadoutExit.cs
 msgid "race preparation withdrawal"
 msgstr ""
@@ -5986,6 +6515,7 @@ msgid "race without bots"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Online.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 msgid "racing"
 msgstr ""
 
@@ -6062,6 +6592,15 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/TrackSelection.cs
 msgid "room state refresh request"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "sending"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "sending, {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
@@ -6156,6 +6695,14 @@ msgstr ""
 msgid "this menu"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "this message"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "this player"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 msgid "tire wear off"
 msgstr ""
@@ -6219,6 +6766,11 @@ msgstr ""
 msgid "track upload start"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Discovery.cs
+#, csharp-format
+msgid "track {0}"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Settings/Issues.cs
 msgid "unknown"
 msgstr ""
@@ -6229,6 +6781,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 msgid "worn tires"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+msgid "your message"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
@@ -6281,11 +6837,6 @@ msgstr ""
 msgid "{0} MHz"
 msgstr ""
 
-#: top_speed_net/TopSpeed/Multiplayer/Connection/Connect.cs
-#, csharp-format
-msgid "{0} Message of the day: {1}."
-msgstr ""
-
 #: top_speed_net/TopSpeed/Multiplayer/Network/Connect/Connector/Connect.cs
 #: top_speed_net/TopSpeed/Multiplayer/Network/Connect/Connector/Poll.cs
 #, csharp-format
@@ -6302,6 +6853,11 @@ msgstr ""
 msgid "{0} banned {1} from this room."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#, csharp-format
+msgid "{0} bytes"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/JoinRequests.cs
 #, csharp-format
 msgid "{0} cancelled the request."
@@ -6315,6 +6871,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
 #, csharp-format
 msgid "{0} changed their call sign."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
+#, csharp-format
+msgid "{0} changed their name to {1}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
@@ -6347,6 +6908,11 @@ msgstr ""
 msgid "{0} key '{1}': {2}"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#, csharp-format
+msgid "{0} kilobytes"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Options/Rules.cs
 #, csharp-format
 msgid "{0} lap"
@@ -6360,6 +6926,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
 #, csharp-format
 msgid "{0} left the current room."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#, csharp-format
+msgid "{0} megabytes"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
@@ -6389,6 +6960,11 @@ msgstr ""
 msgid "{0} must be between {1} and {2}."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/Connection/Discovery.cs
+#, csharp-format
+msgid "{0} of {1} players"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
 #, csharp-format
 msgid "{0} panel"
@@ -6400,6 +6976,7 @@ msgid "{0} people are connected."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Settings/VolumeShortcuts.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 #, csharp-format
 msgid "{0} percent"
 msgstr ""
@@ -6422,6 +6999,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Multiplayer/Chat/HistoryText.cs
 #, csharp-format
 msgid "{0} removed {1} from this room."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "{0} replied you: {1}, received at {2}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Text/SessionText.cs
@@ -6475,6 +7057,7 @@ msgid "{0}, room is full"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Data/VehicleCatalogOrdering.cs
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
 #, csharp-format
 msgid "{0}, {1}"
 msgstr ""
@@ -6484,9 +7067,29 @@ msgstr ""
 msgid "{0}, {1} game with {2} people, maximum {3} players"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "{0}, {1}, received at {2}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Screens.cs
+#, csharp-format
+msgid "{0}, {1}, sent at {2}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Drive/Session/Systems/PlayerInfo.cs
 #, csharp-format
 msgid "{0}, {1}, using {2}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Data/VehicleCatalogOrdering.cs
+#, csharp-format
+msgid "{0}, {1}, {2}"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Multiplayer/SideMessenger/Media.cs
+#, csharp-format
+msgid "{0}. The file is sent to {1}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs

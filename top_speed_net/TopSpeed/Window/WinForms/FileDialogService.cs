@@ -64,6 +64,36 @@ namespace TopSpeed.Windowing.WinForms
             InvokeDialog(ShowDialog, "RadioFolderPicker");
         }
 
+        public void PickMessengerFile(Action<string?> onCompleted)
+        {
+            if (onCompleted == null)
+                throw new ArgumentNullException(nameof(onCompleted));
+
+            void ShowDialog()
+            {
+                string? selectedPath = null;
+                using (var dialog = new OpenFileDialog())
+                {
+                    dialog.CheckFileExists = true;
+                    dialog.CheckPathExists = true;
+                    dialog.Multiselect = false;
+                    dialog.Title = LocalizationService.Translate(LocalizationService.Mark("Select a file to send"));
+                    dialog.Filter =
+                        LocalizationService.Translate(LocalizationService.Mark("Supported files")) + "|" + TopSpeed.Protocol.SideMessageRules.BuildOpenFilePattern(dotted: true)
+                        + "|" + LocalizationService.Translate(LocalizationService.Mark("All files")) + "|*.*";
+
+                    var owner = GetDialogOwner();
+                    var result = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
+                    if (result == DialogResult.OK)
+                        selectedPath = dialog.FileName;
+                }
+
+                onCompleted(selectedPath);
+            }
+
+            InvokeDialog(ShowDialog, "MessengerFilePicker");
+        }
+
         private static void InvokeDialog(Action showDialog, string threadName)
         {
             var ownerWindow = GetDialogOwnerForm();

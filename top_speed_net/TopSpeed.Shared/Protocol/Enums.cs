@@ -154,7 +154,53 @@ namespace TopSpeed.Protocol
         // requester left. The host dismisses the matching prompt.
         RoomJoinCancelled = 91,
         // Room host -> server: promote, remove, or ban a room member.
-        RoomPlayerAction = 92
+        RoomPlayerAction = 92,
+        // Client -> server: a private text message that is not tied to a room.
+        SideMessageSend = 93,
+        // Client -> server: ask for the stored history of a private conversation.
+        SideMessageHistoryRequest = 94,
+        // Server -> client: the next stored conversation is about to be replayed.
+        SideMessageHistoryBegin = 95,
+        // Server -> client: the stored conversation replay is complete.
+        SideMessageHistoryEnd = 96,
+        // Server -> client: one private message (new or replayed from history).
+        SideMessageDelivery = 97,
+        // Client -> server: remove a message from the local side of a conversation.
+        SideMessageDelete = 98,
+        // Server -> client: acknowledge a delete with the owning conversation.
+        SideMessageDeleted = 99,
+        // Client -> server: copy an existing message to another player.
+        SideMessageForward = 100,
+        // Client -> server: start a private attachment transfer (voice or file).
+        SideMessageAttachmentBegin = 101,
+        // Client -> server: one private attachment chunk.
+        SideMessageAttachmentChunk = 102,
+        // Client -> server: the private attachment transfer is complete.
+        SideMessageAttachmentEnd = 103,
+        // Server -> client (sender): upload progress for a private attachment.
+        SideMessageAttachmentProgress = 104,
+        // Client -> server: abort a private attachment transfer.
+        SideMessageAttachmentCancel = 105,
+        // Client -> server: a received private message was focused, so the
+        // sender can show "Seen".
+        SideMessageSeen = 106,
+        // Server -> sender: the recipient has seen messages up to this one.
+        SideMessageSeenState = 107
+    }
+
+    public enum SideMessageKind : byte
+    {
+        Text = 0,
+        Voice = 1,
+        File = 2
+    }
+
+    public enum SideMessageState : byte
+    {
+        Delivered = 0,
+        Sending = 1,
+        Cancelled = 2,
+        Failed = 3
     }
 
     public enum ProtocolMessageCode : byte

@@ -141,6 +141,65 @@ namespace TopSpeed.Core.Multiplayer
                 return null;
             }
         }
+
+        internal void PlayMessageSendSound()
+        {
+            PlayOtherSound("message-send.ogg");
+        }
+
+        internal void PlayMessageReceiveSound()
+        {
+            PlayOtherSound("message-receive.ogg");
+        }
+
+        // The messenger cues live in Sounds/other instead of Sounds/network.
+        private void PlayOtherSound(string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName))
+                return;
+
+            SoundAsset? handle;
+            if (string.Equals(fileName, "message-send.ogg", StringComparison.OrdinalIgnoreCase))
+                handle = GetOtherSound(ref _state.Audio.MessageSendSound, fileName);
+            else if (string.Equals(fileName, "message-receive.ogg", StringComparison.OrdinalIgnoreCase))
+                handle = GetOtherSound(ref _state.Audio.MessageReceiveSound, fileName);
+            else
+                handle = null;
+
+            if (handle == null)
+                return;
+
+            try
+            {
+                _audio.PlayOneShot(handle, AudioEngineOptions.UiBusName, configure: sound =>
+                {
+                    sound.SetVolumePercent(_settings, AudioVolumeCategory.OnlineServerEvents, 100);
+                });
+            }
+            catch
+            {
+            }
+        }
+
+        private SoundAsset? GetOtherSound(ref SoundAsset? cache, string fileName)
+        {
+            if (cache != null)
+                return cache;
+
+            var path = Path.Combine(AssetPaths.SoundsRoot, "other", fileName ?? string.Empty);
+            if (!_audio.TryResolvePath(path, out var fullPath))
+                return null;
+
+            try
+            {
+                cache = _audio.LoadAsset(fullPath, streamFromDisk: false);
+                return cache;
+            }
+            catch
+            {
+                return null;
+            }
+        }
     }
 }
 

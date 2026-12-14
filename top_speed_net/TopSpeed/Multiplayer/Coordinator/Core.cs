@@ -36,6 +36,7 @@ namespace TopSpeed.Core.Multiplayer
         private readonly SpeechService _speech;
         private readonly DriveSettings _settings;
         private readonly MultiplayerConnector _connector;
+        private readonly IFileDialogs _fileDialogs;
         private readonly Action<string, string?, SpeechService.SpeakFlag, bool, Action<TextInputResult>> _promptTextInput;
         private readonly Func<string, bool> _trySetClipboardText;
         private readonly Action _saveSettings;
@@ -61,6 +62,7 @@ namespace TopSpeed.Core.Multiplayer
             SpeechService speech,
             DriveSettings settings,
             MultiplayerConnector connector,
+            IFileDialogs fileDialogs,
             Action<string, string?, SpeechService.SpeakFlag, bool, Action<TextInputResult>> promptTextInput,
             Func<string, bool> trySetClipboardText,
             Action saveSettings,
@@ -78,6 +80,7 @@ namespace TopSpeed.Core.Multiplayer
             _speech = speech ?? throw new ArgumentNullException(nameof(speech));
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
             _connector = connector ?? throw new ArgumentNullException(nameof(connector));
+            _fileDialogs = fileDialogs ?? throw new ArgumentNullException(nameof(fileDialogs));
             _promptTextInput = promptTextInput ?? throw new ArgumentNullException(nameof(promptTextInput));
             _trySetClipboardText = trySetClipboardText ?? throw new ArgumentNullException(nameof(trySetClipboardText));
             _saveSettings = saveSettings ?? throw new ArgumentNullException(nameof(saveSettings));
@@ -89,6 +92,7 @@ namespace TopSpeed.Core.Multiplayer
             _setLocalMultiplayerLoadout = setLocalMultiplayerLoadout ?? throw new ArgumentNullException(nameof(setLocalMultiplayerLoadout));
             _lifetime = new RuntimeLifetime(_state);
             _roomReducer = new RoomPacketReducer(_state);
+            _sideMessageVoicePlayer = new SideMessengerVoicePlayer(_audio, _settings);
             _connectionFlow = new ConnectionFlow(this);
             _roomsFlow = new RoomsFlow(this);
             _savedServersFlow = new SavedServersFlow(this);

@@ -13,6 +13,8 @@ namespace TopSpeed.Core.Multiplayer
             {
                 new MenuItem(LocalizationService.Mark("Create a new game room"), MenuAction.None, onActivate: OpenCreateRoomMenu),
                 new MenuItem(LocalizationService.Mark("Join an existing game"), MenuAction.None, onActivate: OpenRoomBrowser),
+                new MenuItem(LocalizationService.Mark("Side messenger"), MenuAction.None, onActivate: OpenSideMessenger,
+                    hintProvider: () => LocalizationService.Mark("Send private messages, voice messages, and files to a connected player.")),
                 new MenuItem(LocalizationService.Mark("View Players"), MenuAction.None, onActivate: OpenOnlinePlayersMenu),
                 new MenuItem(LocalizationService.Mark("Options"), MenuAction.None, nextMenuId: "options_main"),
                 new MenuItem(LocalizationService.Mark("Disconnect from server"), MenuAction.None, flags: MenuItemFlags.Close)

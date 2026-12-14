@@ -257,6 +257,7 @@ namespace TopSpeed.Server.Commands
                 new List<OptionItem>
                 {
                     new OptionItem("language", LocalizationService.Mark("Language"), OptionValueType.Choice, EditLanguage, CurrentLanguageLabel),
+                    new OptionItem("server_name", LocalizationService.Mark("Server name"), OptionValueType.Text, EditServerName, () => FormatServerName(_settings.Name)),
                     new OptionItem("motd", LocalizationService.Mark("Message of the day"), OptionValueType.Text, EditMotd, () => FormatMotd(_settings.Motd)),
                     new OptionItem("server_port", LocalizationService.Mark("Server port"), OptionValueType.Numeric, EditServerPort, () => _settings.Port.ToString()),
                     new OptionItem("discovery_port", LocalizationService.Mark("Discovery port"), OptionValueType.Numeric, EditDiscoveryPort, () => _settings.DiscoveryPort.ToString()),
@@ -419,6 +420,32 @@ namespace TopSpeed.Server.Commands
             ConsoleSink.WriteLine(LocalizationService.Format(
                 LocalizationService.Mark("Server architecture remains {0}."),
                 ServerUpdateConfig.FormatRuntimeOptionLabel(selected)));
+        }
+
+        private void EditServerName()
+        {
+            var prompt = LocalizationService.Format(
+                LocalizationService.Mark("Enter the server name shown on the local network (max {0} chars, empty uses the default name):"),
+                ProtocolConstants.MaxRoomNameLength);
+            if (!CommandInput.TryPromptText(prompt, ProtocolConstants.MaxRoomNameLength, allowEmpty: true, out var name))
+            {
+                DisableCommands(LocalizationService.Mark("Standard input is no longer available. Server commands are disabled."));
+                return;
+            }
+
+            _settings.Name = name ?? string.Empty;
+            _server.SetServerName(_settings.Name);
+            SaveSettings();
+            ConsoleSink.WriteLine(LocalizationService.Format(
+                LocalizationService.Mark("Server name updated to {0}."),
+                FormatServerName(_settings.Name)));
+        }
+
+        private static string FormatServerName(string name)
+        {
+            return string.IsNullOrWhiteSpace(name)
+                ? LocalizationService.Mark("the default name")
+                : name;
         }
 
         private void EditMotd()

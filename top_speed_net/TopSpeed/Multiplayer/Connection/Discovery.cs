@@ -41,12 +41,41 @@ namespace TopSpeed.Core.Multiplayer
             foreach (var server in servers)
             {
                 var info = server;
-                var label = $"{info.Address}:{info.Port}";
+                var label = FormatDiscoveredServerLabel(info);
                 items.Add(new MenuItem(label, MenuAction.None, onActivate: () => SelectDiscoveredServer(info), suppressPostActivateAnnouncement: true));
             }
 
             _menu.UpdateItems(MultiplayerMenuKeys.DiscoveredServers, items);
             _menu.Push(MultiplayerMenuKeys.DiscoveredServers);
+        }
+
+        // The server operator can name a server, so the local network list shows
+        // that name instead of a raw address and port. The address is only used
+        // when the server did not broadcast a name.
+        private static string FormatDiscoveredServerLabel(ServerInfo info)
+        {
+            var name = (info.Name ?? string.Empty).Trim();
+            var label = name.Length == 0
+                ? $"{info.Address}:{info.Port}"
+                : name;
+
+            var players = LocalizationService.Format(
+                LocalizationService.Mark("{0} of {1} players"),
+                info.PlayerCount,
+                info.MaxPlayers);
+
+            var track = string.Empty;
+            if (info.RaceStarted)
+                track = LocalizationService.Translate(LocalizationService.Mark("race in progress"));
+            else if (info.TrackSelected && !string.IsNullOrWhiteSpace(info.TrackName))
+                track = LocalizationService.Format(
+                    LocalizationService.Mark("track {0}"),
+                    info.TrackName.Trim());
+
+            if (string.IsNullOrWhiteSpace(track))
+                return $"{label}, {players}";
+
+            return $"{label}, {players}, {track}";
         }
 
         private void SelectDiscoveredServer(ServerInfo server)

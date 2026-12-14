@@ -50,6 +50,10 @@ namespace TopSpeed.Core.Multiplayer
         public static readonly MenuId SavedServers = new MenuId("multiplayer_saved_servers");
         public static readonly MenuId SavedServerForm = new MenuId("multiplayer_saved_server_form");
         public static readonly MenuId DiscoveredServers = new MenuId("multiplayer_servers");
+        public static readonly MenuId SideMessenger = new MenuId("multiplayer_side_messenger");
+        public static readonly MenuId SideMessengerChat = new MenuId("multiplayer_side_messenger_chat");
+        public static readonly MenuId SideMessengerMessage = new MenuId("multiplayer_side_messenger_message");
+        public static readonly MenuId SideMessengerForward = new MenuId("multiplayer_side_messenger_forward");
     }
 
     internal static class MultiplayerScreenKeys

@@ -72,11 +72,14 @@ namespace TopSpeed.Server
             if (settings.CheckForUpdatesOnStartup && updater.RunInteractiveCheck())
                 return 0;
 
+            PromptForServerName(settings, store, args, logger);
+
             var config = new RaceServerConfig
             {
                 Port = settings.Port,
                 DiscoveryPort = settings.DiscoveryPort,
                 MaxPlayers = settings.MaxPlayers,
+                Name = settings.Name,
                 Motd = settings.Motd,
                 Features = settings.Features.Clone(),
                 Moderation = settings.Moderation.Clone()

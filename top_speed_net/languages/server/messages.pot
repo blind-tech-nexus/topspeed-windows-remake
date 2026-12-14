@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 06:54+0545\n"
+"POT-Creation-Date: 2026-12-10 15:21+0545\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,6 +41,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "  --port <number>         Server port (1-65535)."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --server-name <name>    Server name shown on the local network."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
@@ -86,6 +90,22 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Allow duplicate call signs"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Application"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Archive"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Attachment"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Audio"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
@@ -205,6 +225,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Updates/Runner.cs
 msgid "Checking for update..."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Text.cs
+msgid "Choose another player to message."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
@@ -480,8 +504,33 @@ msgstr ""
 msgid "Enter server port (1-65535):"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Program.Name.cs
+#, csharp-format
+msgid ""
+"Enter the server name shown on the local network (max {0} characters). Press "
+"ENTER to keep {1}:"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Name.cs
+#, csharp-format
+msgid ""
+"Enter the server name shown on the local network (max {0} characters). Press "
+"ENTER to use the default name:"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid ""
+"Enter the server name shown on the local network (max {0} chars, empty uses "
+"the default name):"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Issues/Issue.cs
 msgid "Error"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Excel spreadsheet"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/VehiclePackages/Build.cs
@@ -518,6 +567,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
 msgid "Fiat 500"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "File"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Finish.cs
@@ -750,6 +803,10 @@ msgstr ""
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 #, csharp-format
 msgid "Invalid weather value '{0}' for key '{1}'."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "JSON file"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
@@ -1030,12 +1087,24 @@ msgstr ""
 msgid "Only host can do this."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Text.cs
+msgid "Only text messages can be forwarded."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Open server options menu."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "Options:"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "PDF document"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Photo"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/JoinApproval.cs
@@ -1077,6 +1146,7 @@ msgstr ""
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Online.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Ready.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Players/Core.cs
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages.cs
 #, csharp-format
 msgid "Player {0}"
 msgstr ""
@@ -1088,6 +1158,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
 msgid "Porsche 911 GT3 RS"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "PowerPoint presentation"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
@@ -1465,6 +1539,25 @@ msgid "Server language set to {0}."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Server name"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Name.cs
+#, csharp-format
+msgid "Server name set to {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Server name updated to {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Name.cs
+#, csharp-format
+msgid "Server name: {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Server options:"
 msgstr ""
 
@@ -1593,6 +1686,26 @@ msgstr ""
 msgid "Text chat is disabled on this server."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Text document"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Attachments.cs
+msgid "That attachment is too large."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Attachments.cs
+msgid "That file type is not supported by the messenger."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Text.cs
+msgid "That message is no longer available to forward."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Text.cs
+msgid "That player is no longer connected."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Membership/Moderation.cs
 msgid "That player is not in your room."
 msgstr ""
@@ -1603,6 +1716,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Control.cs
 msgid "The current game is not paused."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Text.cs
+msgid "The message is empty or too long."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/RoomTexts.cs
@@ -1663,6 +1780,10 @@ msgstr ""
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Packets/Core.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Recovery.cs
 msgid "This server is full."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Attachments.cs
+msgid "Too many file transfers are already in progress."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Core/Load/Sections.cs
@@ -1923,8 +2044,21 @@ msgstr ""
 msgid "Vehicle file path is empty."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Video"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Voice chat"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages.cs
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Voice message"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Network/Services/SideMessages/Attachments.cs
+msgid "Voice messages must be an audio file."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Lifecycle.cs
@@ -1960,6 +2094,14 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 msgid "Weather transition seconds must be finite and non-negative."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Web document"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+msgid "Word document"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Updates/Runner.cs
@@ -2300,6 +2442,11 @@ msgid ""
 "[transmission_cvt]."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#: top_speed_net/TopSpeed.Server/Program.Name.cs
+msgid "the default name"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Validation/Tires.cs
 msgid "tire_aspect must be between 5 and 150."
 msgstr ""
@@ -2353,6 +2500,11 @@ msgstr ""
 msgid "{0} B"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#, csharp-format
+msgid "{0} bytes"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Control.cs
 #, csharp-format
 msgid "{0} canceled the current game."
@@ -2400,6 +2552,11 @@ msgstr ""
 msgid "{0} is ready."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#, csharp-format
+msgid "{0} kilobytes"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Ready.cs
 #, csharp-format
 msgid "{0} left race preparation."
@@ -2408,6 +2565,11 @@ msgstr ""
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Lifecycle.cs
 #, csharp-format
 msgid "{0} lost connection. Waiting for reconnect."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Shared/Protocol/SideMessageRules.cs
+#, csharp-format
+msgid "{0} megabytes"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Policy/PolicyValidation.cs

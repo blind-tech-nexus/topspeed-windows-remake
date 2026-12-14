@@ -34,6 +34,7 @@ namespace TopSpeed.Menu
                 return;
 
             var item = _items[_index];
+            item.OnFocus?.Invoke();
             var displayText = item.GetDisplayText();
             _speech.Speak(displayText, speakFlag);
             ScheduleHint(item, _index, displayText);

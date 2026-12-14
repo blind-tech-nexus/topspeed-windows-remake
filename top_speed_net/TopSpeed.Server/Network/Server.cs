@@ -36,6 +36,7 @@ namespace TopSpeed.Server.Network
         private readonly ILiveService _live;
         private readonly IVoiceService _voice;
         private readonly IChatService _chat;
+        private readonly SideMessenger _sideMessenger;
         private readonly INotifyService _notify;
         private readonly Dictionary<uint, PlayerConnection> _players = new Dictionary<uint, PlayerConnection>();
         private readonly Dictionary<string, uint> _endpointIndex = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
@@ -103,6 +104,7 @@ namespace TopSpeed.Server.Network
             _live = new Live(this);
             _voice = new Voice(this);
             _chat = new Chat(this);
+            _sideMessenger = new SideMessenger(this);
             _notify = new Notify(this);
             RegisterPackets();
             _transport.PacketReceived += OnPacket;

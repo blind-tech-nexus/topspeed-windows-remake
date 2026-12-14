@@ -129,6 +129,14 @@ namespace TopSpeed.Server.Network
             ExecuteOnServerLoop(() => _config.Motd = normalized, waitForCompletion: true);
         }
 
+        public void SetServerName(string name)
+        {
+            var normalized = (name ?? string.Empty).Trim();
+            if (normalized.Length > ProtocolConstants.MaxRoomNameLength)
+                normalized = normalized.Substring(0, ProtocolConstants.MaxRoomNameLength);
+            ExecuteOnServerLoop(() => _config.Name = normalized, waitForCompletion: true);
+        }
+
         public void SetMaxPlayers(int maxPlayers)
         {
             ExecuteOnServerLoop(() => _config.MaxPlayers = maxPlayers, waitForCompletion: true);
